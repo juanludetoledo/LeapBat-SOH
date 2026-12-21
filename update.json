@@ -1,11 +1,11 @@
 {
-  "codigo": 16,
-  "version": "0.16",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.16.apk",
+  "codigo": 17,
+  "version": "0.17",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.17.apk",
   "notas": {
-    "es": "Nueva pestaña OBD: lee SOH, celdas (máx/mín/media), temperaturas, tensión y corriente con un adaptador OBD-II Bluetooth (ELM327).",
-    "en": "New OBD tab: reads SOH, cells (max/min/avg), temperatures, voltage and current with an OBD-II Bluetooth adapter (ELM327).",
-    "pt": "Novo separador OBD: lê SOH, células (máx/mín/média), temperaturas, tensão e corrente com um adaptador OBD-II Bluetooth (ELM327).",
-    "zh": "新增 OBD 选项卡：通过 OBD-II 蓝牙适配器（ELM327）读取 SOH、电芯（最高/最低/平均）、温度、电压和电流。"
+    "es": "El modo OBD ahora conecta también con adaptadores Bluetooth LE (BLE), como el Vgate iCar Pro BLE, además de los clásicos.",
+    "en": "OBD mode now also connects to Bluetooth LE (BLE) adapters, like the Vgate iCar Pro BLE, besides classic ones.",
+    "pt": "O modo OBD agora também liga a adaptadores Bluetooth LE (BLE), como o Vgate iCar Pro BLE, além dos clássicos.",
+    "zh": "OBD 模式现在也支持蓝牙 LE（BLE）适配器，如 Vgate iCar Pro BLE，以及经典蓝牙适配器。"
   }
 }

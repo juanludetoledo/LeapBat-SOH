@@ -365,6 +365,20 @@ public class MainActivity extends Activity {
         return t.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n").replace("\r", "");
     }
 
+    private void emiteObd(String clave, double v, int[] hay) {
+        if (Double.isNaN(v)) aJs("{\"t\":\"obd\",\"k\":\"" + clave + "\",\"v\":null}");
+        else { hay[0]++; aJs("{\"t\":\"obd\",\"k\":\"" + clave + "\",\"v\":" + v + "}"); }
+    }
+
+    @Override public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
+        super.onRequestPermissionsResult(code, perms, res);
+        if (code == 90 && res.length > 0 && res[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            aJs("{\"t\":\"blepok\"}");
+        } else if (code == 90) {
+            aJs("{\"t\":\"blepno\"}");
+        }
+    }
+
     private final class Puente {
         @JavascriptInterface public void leer(final boolean seguido) {
             runOnUiThread(new Runnable() { @Override public void run() {
@@ -574,27 +588,51 @@ public class MainActivity extends Activity {
         /** Lista de adaptadores Bluetooth emparejados (JSON). */
         @JavascriptInterface public String dispositivosBt() { return Obd.emparejados(); }
 
-        /** Lee la batería por el adaptador OBD-Bluetooth indicado (MAC). */
-        @JavascriptInterface public void leeObd(final String mac) {
+        /** Escanea adaptadores BLE cercanos (pide permiso de ubicación si hace falta). */
+        @JavascriptInterface public void buscaBle() {
+            if (android.os.Build.VERSION.SDK_INT >= 23
+                    && checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                runOnUiThread(new Runnable() { @Override public void run() {
+                    requestPermissions(new String[]{android.Manifest.permission.ACCESS_FINE_LOCATION}, 90);
+                } });
+                aJs("{\"t\":\"blepem\"}");
+                return;
+            }
             new Thread(new Runnable() { @Override public void run() {
-                final Obd o = new Obd();
+                aJs("{\"t\":\"bleest\",\"c\":\"buscando\"}");
+                ObdBle.escanear(MainActivity.this, 6000, new ObdBle.Encontrado() {
+                    @Override public void dispositivo(String n, String m) {
+                        aJs("{\"t\":\"ble\",\"n\":\"" + jsonEsc(n) + "\",\"m\":\"" + m + "\"}");
+                    }
+                });
+                aJs("{\"t\":\"blefin\"}");
+            } }, "ble-scan").start();
+        }
+
+        /** Lee la batería por el adaptador OBD-Bluetooth (tipo "ble" o "spp"). */
+        @JavascriptInterface public void leeObd(final String mac, final String tipo) {
+            new Thread(new Runnable() { @Override public void run() {
+                final int[] hay = {0};
                 final Obd.Paso log = new Obd.Paso() { @Override public void linea(String s) {
                     aJs("{\"t\":\"obdlog\",\"l\":\"" + jsonEsc(s) + "\"}");
                 } };
                 try {
                     aJs("{\"t\":\"obdestado\",\"c\":\"conectando\"}");
-                    o.conectar(mac, log);
-                    aJs("{\"t\":\"obdestado\",\"c\":\"leyendo\"}");
-                    int hay = 0;
-                    for (Obd.P p : Obd.PARAMS) {
-                        double v = o.lee(p, log);
-                        if (Double.isNaN(v)) aJs("{\"t\":\"obd\",\"k\":\"" + p.clave + "\",\"v\":null}");
-                        else { hay++; aJs("{\"t\":\"obd\",\"k\":\"" + p.clave + "\",\"v\":" + v + "}"); }
+                    if ("ble".equals(tipo)) {
+                        ObdBle o = new ObdBle(MainActivity.this);
+                        try { o.conectar(mac, log); aJs("{\"t\":\"obdestado\",\"c\":\"leyendo\"}");
+                            for (Obd.P p : Obd.PARAMS) emiteObd(p.clave, o.lee(p, log), hay);
+                        } finally { o.cerrar(); }
+                    } else {
+                        Obd o = new Obd();
+                        try { o.conectar(mac, log); aJs("{\"t\":\"obdestado\",\"c\":\"leyendo\"}");
+                            for (Obd.P p : Obd.PARAMS) emiteObd(p.clave, o.lee(p, log), hay);
+                        } finally { o.cerrar(); }
                     }
-                    aJs("{\"t\":\"obdfin\",\"hay\":" + hay + "}");
+                    aJs("{\"t\":\"obdfin\",\"hay\":" + hay[0] + "}");
                 } catch (Exception e) {
                     aJs("{\"t\":\"obderr\",\"m\":\"" + jsonEsc(e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName()) + "\"}");
-                } finally { o.cerrar(); }
+                }
             } }, "obd").start();
         }
 

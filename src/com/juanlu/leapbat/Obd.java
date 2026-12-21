@@ -103,21 +103,25 @@ public final class Obd {
         try {
             String r = manda(p.did, 2500);
             if (log != null) log.linea(p.did + " -> " + r);
-            byte[] data = extrae(r, p.did);
-            if (data == null) return Double.NaN;
-            long raw = 0;
-            for (int i = 0; i < p.len; i++) {
-                int idx = p.ini + i;
-                if (idx >= data.length) return Double.NaN;
-                raw = (raw << 8) | (data[idx] & 0xFF);
-            }
-            if (p.signo) { // complemento a dos
-                long bits = (long) p.len * 8;
-                long m = 1L << (bits - 1);
-                if ((raw & m) != 0) raw -= (1L << bits);
-            }
-            return raw * p.mul / p.div;
+            return escala(p, extrae(r, p.did));
         } catch (Exception e) { return Double.NaN; }
+    }
+
+    /** Aplica longitud, byte inicial, signo y escala a los bytes de datos. NaN si faltan. */
+    public static double escala(P p, byte[] data) {
+        if (data == null) return Double.NaN;
+        long raw = 0;
+        for (int i = 0; i < p.len; i++) {
+            int idx = p.ini + i;
+            if (idx >= data.length) return Double.NaN;
+            raw = (raw << 8) | (data[idx] & 0xFF);
+        }
+        if (p.signo) {
+            long bits = (long) p.len * 8;
+            long m = 1L << (bits - 1);
+            if ((raw & m) != 0) raw -= (1L << bits);
+        }
+        return raw * p.mul / p.div;
     }
 
     /** Del texto de respuesta del ELM327 saca los bytes de datos tras "62"+DID. null si error. */

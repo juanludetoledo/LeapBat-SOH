@@ -40,12 +40,13 @@ Con un adaptador **OBD-II Bluetooth** enchufado al coche, lee a fondo la BMS:
 
 Un **adaptador OBD-II Bluetooth con chip ELM327** (Bluetooth clásico, no solo BLE). Son baratos (unos **10–15 €**). Valen, por ejemplo:
 
+- **Vgate iCar Pro BLE 4.0** ✅ (el recomendado y probado con esta app)
 - **Vgate iCar Pro** (Bluetooth 3.0 / clásico)
 - **Viecar 4.0**
 - **vLinker / VCar Pro**
 - Cualquier **ELM327 v1.5 Bluetooth** genérico
 
-> ⚠️ Evita los que son **solo BLE (Bluetooth 4.0 Low Energy) o solo para iPhone**: esta app usa Bluetooth clásico (SPP). Los económicos “Android/Bluetooth” normales funcionan.
+La app conecta tanto con adaptadores **BLE (Bluetooth 4.0 Low Energy)** como **clásicos (SPP)**, así que vale casi cualquier ELM327.
 
 El conector **OBD-II** del Leapmotor está **abajo a la izquierda del salpicadero**.
 
@@ -57,6 +58,8 @@ El conector **OBD-II** del Leapmotor está **abajo a la izquierda del salpicader
 2. Abre LeapBat-SOH y ve a la pestaña **OBD**.
 3. Pulsa **Elegir adaptador** y selecciónalo de la lista.
 4. Pulsa **Leer por OBD**.
+
+Los adaptadores **BLE no hace falta emparejarlos** en los ajustes: aparecen al pulsar **Buscar adaptador**. La primera vez la app pedirá **permiso de ubicación** (Android lo exige para buscar por Bluetooth); acéptalo y vuelve a pulsar Buscar. Los adaptadores **clásicos** sí se emparejan antes en los ajustes de Bluetooth (PIN 1234/0000).
 
 Verás el **SOH** en grande, la rejilla de **celdas** (máx/mín/media y cuál es la más floja) y el resto de datos. Debajo queda un **registro en bruto** por si algún valor hay que ajustar.
 
