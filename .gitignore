@@ -1,0 +1,10 @@
+# La clave de firma NUNCA va al repo
+firma/
+*.jks
+*.keystore
+clave.txt
+# Temporales de compilación
+build/
+*.dex
+tools/
+*.idsig
