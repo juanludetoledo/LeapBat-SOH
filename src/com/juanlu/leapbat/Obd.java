@@ -1,0 +1,156 @@
+package com.juanlu.leapbat;
+
+import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothDevice;
+import android.bluetooth.BluetoothSocket;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.UUID;
+
+/**
+ * Lector de la batería por un adaptador OBD-II Bluetooth (ELM327).
+ * Habla con la ECU de la BMS (cabecera 722) con servicio UDS 0x22 (ReadDataByIdentifier).
+ * Perfil de DIDs y escalas: C11 (mismo que el C10). SOLO LECTURA (servicio 0x22).
+ */
+public final class Obd {
+    public static final UUID SPP = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB");
+
+    /** Un parámetro de la BMS: clave, DID (hex), nº de bytes, byte inicial, con signo, escala, unidad. */
+    public static final class P {
+        public final String clave, did, unidad; public final int len, ini; public final boolean signo;
+        public final double mul, div;
+        P(String c, String d, int l, int i, boolean s, double m, double v, String u) {
+            clave = c; did = d; len = l; ini = i; signo = s; mul = m; div = v; unidad = u;
+        }
+    }
+
+    // Parámetros relevantes de la batería (del perfil C11). Orden = orden de lectura.
+    public static final P[] PARAMS = {
+        new P("soh",     "2201F2", 2, 0, false, 1000, 10000, "%"),
+        new P("socUser", "2201F1", 2, 0, false, 1000, 10000, "%"),
+        new P("socAvg",  "2201F0", 2, 0, false, 1000, 10000, "%"),
+        new P("socMin",  "2201EE", 2, 0, false, 1000, 10000, "%"),
+        new P("socMax",  "2201EF", 2, 0, false, 1000, 10000, "%"),
+        new P("vpack",   "2201A0", 4, 0, false, 10,   10000, "V"),
+        new P("current", "2201B2", 4, 0, true,  10,   10000, "A"),
+        new P("cvMax",   "2201A2", 2, 0, false, 10,   10000, "V"),
+        new P("cvMin",   "2201A1", 2, 0, false, 10,   10000, "V"),
+        new P("cvAvg",   "220200", 2, 0, false, 10,   10000, "V"),
+        new P("cvMaxIdx","2201A4", 1, 0, false, 1,    1,     ""),
+        new P("cvMinIdx","2201A3", 1, 0, false, 1,    1,     ""),
+        new P("tMax",    "2201A6", 1, 0, true,  1,    1,     "\u00b0C"),
+        new P("tMin",    "2201A5", 1, 0, true,  1,    1,     "\u00b0C"),
+        new P("tAvg",    "220223", 1, 0, true,  1,    1,     "\u00b0C"),
+        new P("tMaxIdx", "2201A8", 1, 0, false, 1,    1,     ""),
+        new P("tMinIdx", "2201A7", 1, 0, false, 1,    1,     ""),
+        new P("tInlet",  "2201A9", 1, 0, true,  1,    1,     "\u00b0C"),
+        new P("tOutlet", "2201AA", 1, 0, true,  1,    1,     "\u00b0C"),
+        new P("remEner", "22023F", 4, 0, false, 1,    1,     ""),
+        new P("v12",     "220113", 1, 0, false, 10,   100,   "V")
+    };
+
+    private BluetoothSocket sock;
+    private InputStream in;
+    private OutputStream out;
+
+    public interface Paso { void linea(String s); }
+
+    /** Lista de dispositivos Bluetooth emparejados, como JSON [{"n":nombre,"m":mac}]. */
+    public static String emparejados() {
+        StringBuilder s = new StringBuilder("[");
+        try {
+            BluetoothAdapter a = BluetoothAdapter.getDefaultAdapter();
+            if (a == null) return "[]";
+            boolean primero = true;
+            for (BluetoothDevice d : a.getBondedDevices()) {
+                if (!primero) s.append(',');
+                primero = false;
+                String n = d.getName(); if (n == null) n = d.getAddress();
+                s.append("{\"n\":\"").append(n.replace("\\","\\\\").replace("\"","\\\""))
+                 .append("\",\"m\":\"").append(d.getAddress()).append("\"}");
+            }
+        } catch (Exception e) { /* sin permiso o sin BT */ }
+        return s.append("]").toString();
+    }
+
+    /** Abre la conexión con el adaptador (por MAC) e inicializa el ELM327. */
+    public void conectar(String mac, Paso log) throws Exception {
+        BluetoothAdapter a = BluetoothAdapter.getDefaultAdapter();
+        if (a == null) throw new Exception("Este equipo no tiene Bluetooth");
+        if (!a.isEnabled()) throw new Exception("El Bluetooth est\u00e1 apagado");
+        try { a.cancelDiscovery(); } catch (Exception e) {}
+        BluetoothDevice d = a.getRemoteDevice(mac);
+        try {
+            sock = d.createRfcommSocketToServiceRecord(SPP);
+            sock.connect();
+        } catch (Exception e1) {
+            // Algunos clones necesitan el canal 1 por reflexi\u00f3n.
+            try {
+                sock = (BluetoothSocket) d.getClass().getMethod("createRfcommSocket", int.class).invoke(d, 1);
+                sock.connect();
+            } catch (Exception e2) { throw new Exception("No se pudo conectar al adaptador: " + e1.getMessage()); }
+        }
+        in = sock.getInputStream(); out = sock.getOutputStream();
+        // Inicializaci\u00f3n ELM327: eco off, sin saltos, sin espacios, sin cabeceras, ISO 15765 (CAN 11bit/500k).
+        for (String cmd : new String[]{"ATZ","ATE0","ATL0","ATS0","ATH0","ATSP6","ATST64","ATSH722"}) {
+            String r = manda(cmd, 2500);
+            if (log != null) log.linea(cmd + " -> " + r);
+        }
+    }
+
+    /** Lee un parámetro: devuelve el valor ya escalado, o NaN si no hay respuesta válida. */
+    public double lee(P p, Paso log) {
+        try {
+            String r = manda(p.did, 2500);
+            if (log != null) log.linea(p.did + " -> " + r);
+            byte[] data = extrae(r, p.did);
+            if (data == null) return Double.NaN;
+            long raw = 0;
+            for (int i = 0; i < p.len; i++) {
+                int idx = p.ini + i;
+                if (idx >= data.length) return Double.NaN;
+                raw = (raw << 8) | (data[idx] & 0xFF);
+            }
+            if (p.signo) { // complemento a dos
+                long bits = (long) p.len * 8;
+                long m = 1L << (bits - 1);
+                if ((raw & m) != 0) raw -= (1L << bits);
+            }
+            return raw * p.mul / p.div;
+        } catch (Exception e) { return Double.NaN; }
+    }
+
+    /** Del texto de respuesta del ELM327 saca los bytes de datos tras "62"+DID. null si error. */
+    static byte[] extrae(String resp, String did) {
+        if (resp == null) return null;
+        String h = resp.toUpperCase().replaceAll("[^0-9A-F]", "");
+        // Respuesta positiva: 0x62 + los dos bytes del DID (p. ej. 01F2) + datos.
+        String cab = "62" + did.substring(2); // did = "2201F2" -> "01F2"
+        int k = h.indexOf(cab);
+        if (k < 0) return null;
+        String datos = h.substring(k + cab.length());
+        int n = datos.length() / 2;
+        byte[] b = new byte[n];
+        for (int i = 0; i < n; i++) b[i] = (byte) Integer.parseInt(datos.substring(i*2, i*2+2), 16);
+        return b;
+    }
+
+    private String manda(String cmd, int msTimeout) throws Exception {
+        out.write((cmd + "\r").getBytes()); out.flush();
+        StringBuilder s = new StringBuilder();
+        long fin = System.currentTimeMillis() + msTimeout;
+        byte[] buf = new byte[256];
+        while (System.currentTimeMillis() < fin) {
+            if (in.available() > 0) {
+                int n = in.read(buf);
+                if (n > 0) { s.append(new String(buf, 0, n)); if (s.indexOf(">") >= 0) break; }
+            } else { Thread.sleep(15); }
+        }
+        return s.toString().replace(">", "").trim();
+    }
+
+    public void cerrar() {
+        try { if (sock != null) sock.close(); } catch (Exception e) {}
+        sock = null; in = null; out = null;
+    }
+}

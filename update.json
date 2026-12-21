@@ -1,11 +1,11 @@
 {
-  "codigo": 15,
-  "version": "0.15",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.15.apk",
+  "codigo": 16,
+  "version": "0.16",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.16.apk",
   "notas": {
-    "es": "Lee la batería por la interfaz externa del coche (ICarControlExternal) y se suscribe con un listener. Muestra los valores en bruto para calibrar.",
-    "en": "Reads the battery via the car's external interface (ICarControlExternal) and subscribes with a listener. Shows raw values for calibration.",
-    "pt": "Lê a bateria pela interface externa do carro (ICarControlExternal) e subscreve com um listener. Mostra valores em bruto para calibrar.",
-    "zh": "通过车辆外部接口（ICarControlExternal）并注册监听读取电池。显示原始数值以便校准。"
+    "es": "Nueva pestaña OBD: lee SOH, celdas (máx/mín/media), temperaturas, tensión y corriente con un adaptador OBD-II Bluetooth (ELM327).",
+    "en": "New OBD tab: reads SOH, cells (max/min/avg), temperatures, voltage and current with an OBD-II Bluetooth adapter (ELM327).",
+    "pt": "Novo separador OBD: lê SOH, células (máx/mín/média), temperaturas, tensão e corrente com um adaptador OBD-II Bluetooth (ELM327).",
+    "zh": "新增 OBD 选项卡：通过 OBD-II 蓝牙适配器（ELM327）读取 SOH、电芯（最高/最低/平均）、温度、电压和电流。"
   }
 }

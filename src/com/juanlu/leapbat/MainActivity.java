@@ -571,6 +571,33 @@ public class MainActivity extends Activity {
             } });
         }
 
+        /** Lista de adaptadores Bluetooth emparejados (JSON). */
+        @JavascriptInterface public String dispositivosBt() { return Obd.emparejados(); }
+
+        /** Lee la batería por el adaptador OBD-Bluetooth indicado (MAC). */
+        @JavascriptInterface public void leeObd(final String mac) {
+            new Thread(new Runnable() { @Override public void run() {
+                final Obd o = new Obd();
+                final Obd.Paso log = new Obd.Paso() { @Override public void linea(String s) {
+                    aJs("{\"t\":\"obdlog\",\"l\":\"" + jsonEsc(s) + "\"}");
+                } };
+                try {
+                    aJs("{\"t\":\"obdestado\",\"c\":\"conectando\"}");
+                    o.conectar(mac, log);
+                    aJs("{\"t\":\"obdestado\",\"c\":\"leyendo\"}");
+                    int hay = 0;
+                    for (Obd.P p : Obd.PARAMS) {
+                        double v = o.lee(p, log);
+                        if (Double.isNaN(v)) aJs("{\"t\":\"obd\",\"k\":\"" + p.clave + "\",\"v\":null}");
+                        else { hay++; aJs("{\"t\":\"obd\",\"k\":\"" + p.clave + "\",\"v\":" + v + "}"); }
+                    }
+                    aJs("{\"t\":\"obdfin\",\"hay\":" + hay + "}");
+                } catch (Exception e) {
+                    aJs("{\"t\":\"obderr\",\"m\":\"" + jsonEsc(e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName()) + "\"}");
+                } finally { o.cerrar(); }
+            } }, "obd").start();
+        }
+
         @JavascriptInterface public boolean tema() { return getPreferences(0).getBoolean("noche", false); }
 
         @JavascriptInterface public void ponTema(final boolean noche) {
