@@ -146,6 +146,12 @@ public class MainActivity extends Activity {
             if (!s.coche.listo()) { s.linea("CARCONTROL fallo: " + motivo[0]); s.evento("{\"t\":\"cc\",\"ok\":false}"); return; }
         }
         CarData c = s.coche;
+        // Tras registrar el listener, esperamos a que el coche empuje los datos del CAN.
+        for (int t = 0; t < 8 && !s.parado(); t++) {
+            if (c.empujadosHasta() > 0) break;
+            try { Thread.sleep(1000); } catch (InterruptedException e) { return; }
+        }
+        s.linea("CARCONTROL externo: " + c.empujadosHasta() + " datos empujados por el listener");
         // Cada opcode: código, nombre, y valor en bruto tal cual lo da el coche (para calibrar).
         int[][] ops = {
             {CarData.SOH, 0}, {CarData.SOH1, 1}, {CarData.SOC, 2}, {CarData.VOLT, 3}, {CarData.CURR, 4},
@@ -158,9 +164,11 @@ public class MainActivity extends Activity {
         int hay = 0;
         for (int j = 0; j < ops.length; j++) {
             String v = c.dato(ops[j][0]);
-            crudo.append(ops[j][0]).append(' ').append(nom[j]).append(" = ").append(v == null ? "(vacío)" : v).append("\\n");
+            String src = c.origen(ops[j][0]);
+            crudo.append('[').append(src).append("] ").append(ops[j][0]).append(' ').append(nom[j])
+                 .append(" = ").append(v == null ? "(vacío)" : v).append("\\n");
             if (v != null) hay++;
-            s.linea("CC " + ops[j][0] + " " + nom[j] + " = " + v);
+            s.linea("CC [" + src + "] " + ops[j][0] + " " + nom[j] + " = " + v);
         }
         s.evento("{\"t\":\"cc\",\"ok\":true,\"hay\":" + hay + ",\"crudo\":\"" + jsonEsc(crudo.toString()) + "\"}");
     }

@@ -1,11 +1,11 @@
 {
-  "codigo": 14,
-  "version": "0.14",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.14.apk",
+  "codigo": 15,
+  "version": "0.15",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.15.apk",
   "notas": {
-    "es": "Lee la batería sin adaptador OBD, por el servicio interno de la pantalla. Muestra los valores en bruto para calibrar.",
-    "en": "Reads the battery with no OBD adapter, via the screen's internal service. Shows raw values for calibration.",
-    "pt": "Lê a bateria sem adaptador OBD, pelo serviço interno do ecrã. Mostra valores em bruto para calibrar.",
-    "zh": "无需 OBD 适配器，通过车机内部服务读取电池。显示原始数值以便校准。"
+    "es": "Lee la batería por la interfaz externa del coche (ICarControlExternal) y se suscribe con un listener. Muestra los valores en bruto para calibrar.",
+    "en": "Reads the battery via the car's external interface (ICarControlExternal) and subscribes with a listener. Shows raw values for calibration.",
+    "pt": "Lê a bateria pela interface externa do carro (ICarControlExternal) e subscreve com um listener. Mostra valores em bruto para calibrar.",
+    "zh": "通过车辆外部接口（ICarControlExternal）并注册监听读取电池。显示原始数值以便校准。"
   }
 }
