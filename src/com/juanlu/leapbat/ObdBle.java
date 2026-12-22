@@ -19,14 +19,15 @@ import java.util.concurrent.TimeUnit;
 /**
  * Lector de la batería por un adaptador OBD-II Bluetooth LE (BLE/GATT), como el Vgate iCar Pro BLE.
  * Descubre una característica de escritura y otra de notificación (sirve para los ELM327 BLE
- * habituales: servicios FFE0/FFE1, FFF0/FFF1-FFF2, etc.). SOLO LECTURA (UDS servicio 0x22).
+ * habituales: servicios FFE0/FFE1, FFF0/FFF1-FFF2, 18F0...). SOLO LECTURA (UDS servicio 0x22).
  */
 public final class ObdBle {
     private static final UUID CCCD = UUID.fromString("00002902-0000-1000-8000-00805F9B34FB");
+    // Servicios "serie sobre BLE" conocidos de los ELM327, por orden de preferencia.
+    private static final String[] SERV_SERIE = {"ffe0", "fff0", "18f0", "ffe5"};
 
     public interface Encontrado { void dispositivo(String nombre, String mac); }
 
-    /** Escanea adaptadores BLE cercanos durante 'ms' milisegundos. */
     public static void escanear(Context ctx, int ms, final Encontrado cb) {
         BluetoothAdapter a = BluetoothAdapter.getDefaultAdapter();
         if (a == null || !a.isEnabled()) return;
@@ -42,10 +43,8 @@ public final class ObdBle {
                 cb.dispositivo(n == null ? "(sin nombre)" : n, d.getAddress());
             }
         };
-        try {
-            sc.startScan(cbk);
-            try { Thread.sleep(ms); } catch (InterruptedException e) {}
-        } finally { try { sc.stopScan(cbk); } catch (Exception e) {} }
+        try { sc.startScan(cbk); try { Thread.sleep(ms); } catch (InterruptedException e) {} }
+        finally { try { sc.stopScan(cbk); } catch (Exception e) {} }
     }
 
     private final Context ctx;
@@ -53,6 +52,7 @@ public final class ObdBle {
     private BluetoothGattCharacteristic chWrite, chNotify;
     private final LinkedBlockingQueue<byte[]> rx = new LinkedBlockingQueue<byte[]>();
     private final CountDownLatch listo = new CountDownLatch(1);
+    private volatile CountDownLatch latchWrite;
     private volatile String fallo;
 
     public ObdBle(Context c) { ctx = c; }
@@ -60,36 +60,44 @@ public final class ObdBle {
     private final BluetoothGattCallback cb = new BluetoothGattCallback() {
         @Override public void onConnectionStateChange(BluetoothGatt g, int status, int nuevo) {
             if (nuevo == BluetoothGatt.STATE_CONNECTED) g.discoverServices();
-            else if (nuevo == BluetoothGatt.STATE_DISCONNECTED) { if (chNotify == null) { fallo = "Desconectado"; listo.countDown(); } }
+            else if (nuevo == BluetoothGatt.STATE_DISCONNECTED) { if (chNotify == null) { fallo = "Se desconectó antes de descubrir servicios"; listo.countDown(); } }
         }
         @Override public void onServicesDiscovered(BluetoothGatt g, int status) {
             try {
-                // Elegir el par escritura/notificación. Preferimos servicios conocidos.
-                for (BluetoothGattService s : g.getServices()) {
-                    for (BluetoothGattCharacteristic c : s.getCharacteristics()) {
-                        int pr = c.getProperties();
-                        if (chNotify == null && (pr & BluetoothGattCharacteristic.PROPERTY_NOTIFY) != 0) chNotify = c;
-                        if (chWrite == null && (pr & (BluetoothGattCharacteristic.PROPERTY_WRITE
-                                | BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE)) != 0) chWrite = c;
+                // 1) Preferimos un servicio serie conocido.
+                for (String su : SERV_SERIE) {
+                    for (BluetoothGattService s : g.getServices()) {
+                        if (!s.getUuid().toString().toLowerCase().startsWith("0000" + su)) continue;
+                        for (BluetoothGattCharacteristic c : s.getCharacteristics()) escoge(c);
                     }
+                    if (chWrite != null && chNotify != null) break;
                 }
+                // 2) Si no, cualquier característica con notify + write.
+                if (chWrite == null || chNotify == null)
+                    for (BluetoothGattService s : g.getServices())
+                        for (BluetoothGattCharacteristic c : s.getCharacteristics()) escoge(c);
                 if (chWrite == null || chNotify == null) { fallo = "No es un adaptador compatible (sin canal serie BLE)"; listo.countDown(); return; }
                 g.setCharacteristicNotification(chNotify, true);
                 BluetoothGattDescriptor d = chNotify.getDescriptor(CCCD);
-                if (d != null) {
-                    d.setValue(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE);
-                    g.writeDescriptor(d);
-                } else { listo.countDown(); }
+                if (d != null) { d.setValue(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE); g.writeDescriptor(d); }
+                else listo.countDown();
             } catch (Exception e) { fallo = e.getMessage(); listo.countDown(); }
         }
-        @Override public void onDescriptorWrite(BluetoothGatt g, BluetoothGattDescriptor d, int status) {
-            listo.countDown(); // notificaciones activas: ya podemos hablar
+        @Override public void onDescriptorWrite(BluetoothGatt g, BluetoothGattDescriptor d, int status) { listo.countDown(); }
+        @Override public void onCharacteristicWrite(BluetoothGatt g, BluetoothGattCharacteristic c, int status) {
+            CountDownLatch l = latchWrite; if (l != null) l.countDown();
         }
         @Override public void onCharacteristicChanged(BluetoothGatt g, BluetoothGattCharacteristic c) {
-            byte[] v = c.getValue();
-            if (v != null && v.length > 0) rx.offer(v);
+            byte[] v = c.getValue(); if (v != null && v.length > 0) rx.offer(v);
         }
     };
+
+    private void escoge(BluetoothGattCharacteristic c) {
+        int pr = c.getProperties();
+        if (chNotify == null && (pr & BluetoothGattCharacteristic.PROPERTY_NOTIFY) != 0) chNotify = c;
+        if (chWrite == null && (pr & (BluetoothGattCharacteristic.PROPERTY_WRITE
+                | BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE)) != 0) chWrite = c;
+    }
 
     public void conectar(String mac, Obd.Paso log) throws Exception {
         BluetoothAdapter a = BluetoothAdapter.getDefaultAdapter();
@@ -99,43 +107,47 @@ public final class ObdBle {
         gatt = d.connectGatt(ctx, false, cb, BluetoothDevice.TRANSPORT_LE);
         if (!listo.await(12, TimeUnit.SECONDS)) throw new Exception("No respondió el adaptador BLE (tiempo agotado)");
         if (fallo != null) throw new Exception(fallo);
-        for (String cmd : new String[]{"ATZ","ATE0","ATL0","ATS0","ATH0","ATSP6","ATST64","ATSH722"}) {
+        // El canal ya está: limpiamos ruido inicial y reseteamos con calma.
+        Thread.sleep(300); drena();
+        if (log != null) log.linea("ATZ -> " + manda("ATZ", 3000));
+        Thread.sleep(700); drena();
+        if (log != null) log.linea("ATI -> " + manda("ATI", 2000));
+        for (String cmd : new String[]{"ATE0","ATL0","ATS0","ATH0","ATSP6","ATCAF1","ATAT1","ATST64","ATSH722"}) {
             String r = manda(cmd, 2500);
             if (log != null) log.linea(cmd + " -> " + r);
         }
+        // Prueba de enlace OBD estándar: si el coche contesta a 0100, el enlace va bien.
+        if (log != null) log.linea("0100 (prueba OBD) -> " + manda("0100", 3500));
     }
 
     public double lee(Obd.P p, Obd.Paso log) {
         try {
-            String r = manda(p.did, 2500);
+            String r = manda(p.did, 3000);
             if (log != null) log.linea(p.did + " -> " + r);
             return Obd.escala(p, Obd.extrae(r, p.did));
         } catch (Exception e) { return Double.NaN; }
     }
 
+    /** Vacía cualquier notificación pendiente. */
+    private void drena() { while (rx.poll() != null) { /* descarta */ } }
+
+    /** Envía un comando y espera su respuesta completa (hasta el prompt '>'), de forma secuencial. */
     private String manda(String cmd, int msTimeout) throws Exception {
-        rx.clear();
+        drena();
         byte[] datos = (cmd + "\r").getBytes();
+        latchWrite = new CountDownLatch(1);
         chWrite.setWriteType((chWrite.getProperties() & BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE) != 0
                 ? BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE : BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT);
-        // Trocear a 20 bytes por si el MTU es el mínimo.
-        int off = 0;
-        while (off < datos.length) {
-            int n = Math.min(20, datos.length - off);
-            byte[] trozo = new byte[n];
-            System.arraycopy(datos, off, trozo, 0, n);
-            chWrite.setValue(trozo);
-            gatt.writeCharacteristic(chWrite);
-            off += n;
-            if (off < datos.length) Thread.sleep(30);
-        }
+        chWrite.setValue(datos);
+        gatt.writeCharacteristic(chWrite);
+        latchWrite.await(1200, TimeUnit.MILLISECONDS); // esperar a que la escritura se confirme
         StringBuilder s = new StringBuilder();
         long fin = System.currentTimeMillis() + msTimeout;
         while (System.currentTimeMillis() < fin) {
             byte[] chunk = rx.poll(Math.max(1, fin - System.currentTimeMillis()), TimeUnit.MILLISECONDS);
             if (chunk != null) { s.append(new String(chunk)); if (s.indexOf(">") >= 0) break; }
         }
-        return s.toString().replace(">", "").trim();
+        return s.toString().replace(">", "").replace("\r", " ").replace("\n", " ").trim();
     }
 
     public void cerrar() {

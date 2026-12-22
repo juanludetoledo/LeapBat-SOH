@@ -1,11 +1,11 @@
 {
-  "codigo": 17,
-  "version": "0.17",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.17.apk",
+  "codigo": 18,
+  "version": "0.18",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.18.apk",
   "notas": {
-    "es": "El modo OBD ahora conecta también con adaptadores Bluetooth LE (BLE), como el Vgate iCar Pro BLE, además de los clásicos.",
-    "en": "OBD mode now also connects to Bluetooth LE (BLE) adapters, like the Vgate iCar Pro BLE, besides classic ones.",
-    "pt": "O modo OBD agora também liga a adaptadores Bluetooth LE (BLE), como o Vgate iCar Pro BLE, além dos clássicos.",
-    "zh": "OBD 模式现在也支持蓝牙 LE（BLE）适配器，如 Vgate iCar Pro BLE，以及经典蓝牙适配器。"
+    "es": "Comunicación BLE más robusta (lectura secuencial, arregla respuestas descolocadas) y prueba de enlace OBD (0100) para diagnosticar.",
+    "en": "More robust BLE communication (sequential reads, fixes mismatched responses) and an OBD link test (0100) for diagnostics.",
+    "pt": "Comunicação BLE mais robusta (leitura sequencial, corrige respostas trocadas) e teste de ligação OBD (0100) para diagnóstico.",
+    "zh": "更稳健的 BLE 通信（顺序读取，修复响应错位）以及用于诊断的 OBD 链路测试（0100）。"
   }
 }
