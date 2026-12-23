@@ -112,13 +112,21 @@ public final class ObdBle {
         if (log != null) log.linea("ATZ -> " + manda("ATZ", 3000));
         Thread.sleep(700); drena();
         if (log != null) log.linea("ATI -> " + manda("ATI", 2000));
-        for (String cmd : new String[]{"ATE0","ATL0","ATS0","ATH0","ATSP6","ATCAF1","ATAT1","ATST64","ATSH722"}) {
+        for (String cmd : new String[]{"ATE0","ATL0","ATS0","ATH0","ATSP6","ATCAF1","ATAT1","ATSTFF","ATSH722"}) {
             String r = manda(cmd, 2500);
             if (log != null) log.linea(cmd + " -> " + r);
         }
-        // Prueba de enlace OBD estándar: si el coche contesta a 0100, el enlace va bien.
+        // Prueba de enlace OBD estándar: si el coche contesta a 0100 (aunque sea negativo), el enlace va bien.
         if (log != null) log.linea("0100 (prueba OBD) -> " + manda("0100", 3500));
+        // Abrir sesión de diagnóstico extendida: muchas BMS solo dejan leer mode 22 dentro de sesión.
+        if (log != null) log.linea("1003 (sesion ext.) -> " + manda("1003", 3000));
+        if (log != null) log.linea("3E00 (tester) -> " + manda("3E00", 2000));
+        // Prueba UDS estándar (VIN): dice si alguna lectura mode 22 responde en 722.
+        if (log != null) log.linea("22F190 (prueba UDS) -> " + manda("22F190", 3500));
     }
+
+    /** Mantiene viva la sesión de diagnóstico (tester present). */
+    public void testerPresent() { try { manda("3E00", 1500); } catch (Exception e) {} }
 
     public double lee(Obd.P p, Obd.Paso log) {
         try {

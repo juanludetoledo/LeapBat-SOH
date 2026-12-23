@@ -92,11 +92,20 @@ public final class Obd {
         }
         in = sock.getInputStream(); out = sock.getOutputStream();
         // Inicializaci\u00f3n ELM327: eco off, sin saltos, sin espacios, sin cabeceras, ISO 15765 (CAN 11bit/500k).
-        for (String cmd : new String[]{"ATZ","ATE0","ATL0","ATS0","ATH0","ATSP6","ATST64","ATSH722"}) {
+        if (log != null) log.linea("ATZ -> " + manda("ATZ", 3000));
+        if (log != null) log.linea("ATI -> " + manda("ATI", 2000));
+        for (String cmd : new String[]{"ATE0","ATL0","ATS0","ATH0","ATSP6","ATCAF1","ATAT1","ATSTFF","ATSH722"}) {
             String r = manda(cmd, 2500);
             if (log != null) log.linea(cmd + " -> " + r);
         }
+        if (log != null) log.linea("0100 (prueba OBD) -> " + manda("0100", 3500));
+        if (log != null) log.linea("1003 (sesion ext.) -> " + manda("1003", 3000));
+        if (log != null) log.linea("3E00 (tester) -> " + manda("3E00", 2000));
+        if (log != null) log.linea("22F190 (prueba UDS) -> " + manda("22F190", 3500));
     }
+
+    /** Mantiene viva la sesión de diagnóstico (tester present). */
+    public void testerPresent() { try { manda("3E00", 1500); } catch (Exception e) {} }
 
     /** Lee un parámetro: devuelve el valor ya escalado, o NaN si no hay respuesta válida. */
     public double lee(P p, Paso log) {

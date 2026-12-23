@@ -1,11 +1,11 @@
 {
-  "codigo": 18,
-  "version": "0.18",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.18.apk",
+  "codigo": 19,
+  "version": "0.19",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.19.apk",
   "notas": {
-    "es": "Comunicación BLE más robusta (lectura secuencial, arregla respuestas descolocadas) y prueba de enlace OBD (0100) para diagnosticar.",
-    "en": "More robust BLE communication (sequential reads, fixes mismatched responses) and an OBD link test (0100) for diagnostics.",
-    "pt": "Comunicação BLE mais robusta (leitura sequencial, corrige respostas trocadas) e teste de ligação OBD (0100) para diagnóstico.",
-    "zh": "更稳健的 BLE 通信（顺序读取，修复响应错位）以及用于诊断的 OBD 链路测试（0100）。"
+    "es": "Abre una sesión de diagnóstico extendida (1003) con tester present antes de leer la BMS, y añade una prueba UDS (22F190).",
+    "en": "Opens an extended diagnostic session (1003) with tester present before reading the BMS, and adds a UDS probe (22F190).",
+    "pt": "Abre uma sessão de diagnóstico estendida (1003) com tester present antes de ler a BMS, e adiciona um teste UDS (22F190).",
+    "zh": "读取 BMS 前先开启扩展诊断会话（1003）并发送 tester present，并新增 UDS 探测（22F190）。"
   }
 }

@@ -621,12 +621,14 @@ public class MainActivity extends Activity {
                     if ("ble".equals(tipo)) {
                         ObdBle o = new ObdBle(MainActivity.this);
                         try { o.conectar(mac, log); aJs("{\"t\":\"obdestado\",\"c\":\"leyendo\"}");
-                            for (Obd.P p : Obd.PARAMS) emiteObd(p.clave, o.lee(p, log), hay);
+                            int i = 0;
+                            for (Obd.P p : Obd.PARAMS) { if (i++ % 6 == 0) o.testerPresent(); emiteObd(p.clave, o.lee(p, log), hay); }
                         } finally { o.cerrar(); }
                     } else {
                         Obd o = new Obd();
                         try { o.conectar(mac, log); aJs("{\"t\":\"obdestado\",\"c\":\"leyendo\"}");
-                            for (Obd.P p : Obd.PARAMS) emiteObd(p.clave, o.lee(p, log), hay);
+                            int i = 0;
+                            for (Obd.P p : Obd.PARAMS) { if (i++ % 6 == 0) o.testerPresent(); emiteObd(p.clave, o.lee(p, log), hay); }
                         } finally { o.cerrar(); }
                     }
                     aJs("{\"t\":\"obdfin\",\"hay\":" + hay[0] + "}");
