@@ -118,7 +118,7 @@ public final class Obd {
         try {
             manda("ATSH7DF", 1500);
             String r1 = manda("015B", 2500); if (log != null) log.linea("015B SOH -> " + r1);
-            Integer a = byteTras(r1, "415B"); if (a != null) soh = a * 100.0 / 255.0;
+            Integer a = byteTras(r1, "415B"); if (a != null) soh = a * (96.25 / 165.0); // calibrado: 0xA5(165)=96.25% medido en C10
             String r2 = manda("0146", 2500); if (log != null) log.linea("0146 temp -> " + r2);
             Integer t = byteTras(r2, "4146"); if (t != null) tamb = t - 40;
             manda("ATSH722", 1500);

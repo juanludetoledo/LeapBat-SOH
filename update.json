@@ -1,11 +1,11 @@
 {
-  "codigo": 22,
-  "version": "0.22",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.22.apk",
+  "codigo": 23,
+  "version": "0.23",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.23.apk",
   "notas": {
-    "es": "¡SOH del C10 por OBD! Lee la salud de la batería por el PID legislado 015B, saltándose la pasarela que bloquea el diagnóstico del fabricante.",
-    "en": "C10 SOH over OBD! Reads battery health via the legislated PID 015B, bypassing the gateway that blocks manufacturer diagnostics.",
-    "pt": "SOH do C10 por OBD! Lê a saúde da bateria pelo PID legislado 015B, contornando a gateway que bloqueia o diagnóstico do fabricante.",
-    "zh": "C10 通过 OBD 读取 SOH！用法定 PID 015B 读取电池健康度，绕过拦截厂商诊断的网关。"
+    "es": "SOH del C10 por OBD (PID 015B) calibrado con la lectura real (~96%). En otros C10 puede necesitar ajuste.",
+    "en": "C10 SOH over OBD (PID 015B) calibrated to the real reading (~96%). May need adjusting on other C10s.",
+    "pt": "SOH do C10 por OBD (PID 015B) calibrado com a leitura real (~96%). Noutros C10 pode precisar de ajuste.",
+    "zh": "C10 通过 OBD（PID 015B）读取 SOH，已按实测值（约 96%）校准。其他 C10 可能需微调。"
   }
 }
