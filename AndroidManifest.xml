@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.juanlu.leapbat" android:versionCode="19" android:versionName="0.19">
+    package="com.juanlu.leapbat" android:versionCode="20" android:versionName="0.20">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="28"/>
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="com.leapmotor.autosdk.server.USE_SERVICE"/>
@@ -9,6 +9,7 @@
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN"/>
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <application android:label="LeapBat-SOH" android:icon="@drawable/icono"
         android:theme="@style/Tema" android:allowBackup="false">
         <activity android:name=".MainActivity" android:exported="true"
@@ -18,5 +19,9 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <provider android:name=".ApkProvider"
+            android:authorities="com.juanlu.leapbat.apk"
+            android:exported="false"
+            android:grantUriPermissions="true"/>
     </application>
 </manifest>

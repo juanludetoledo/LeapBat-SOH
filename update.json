@@ -1,11 +1,11 @@
 {
-  "codigo": 19,
-  "version": "0.19",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.19.apk",
+  "codigo": 20,
+  "version": "0.20",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.20.apk",
   "notas": {
-    "es": "Abre una sesión de diagnóstico extendida (1003) con tester present antes de leer la BMS, y añade una prueba UDS (22F190).",
-    "en": "Opens an extended diagnostic session (1003) with tester present before reading the BMS, and adds a UDS probe (22F190).",
-    "pt": "Abre uma sessão de diagnóstico estendida (1003) com tester present antes de ler a BMS, e adiciona um teste UDS (22F190).",
-    "zh": "读取 BMS 前先开启扩展诊断会话（1003）并发送 tester present，并新增 UDS 探测（22F190）。"
+    "es": "Botón 'Instalar ahora' (actualiza sin USB, instalando encima) y barrido de diagnóstico OBD (VIN 0902 y búsqueda de la BMS en varias direcciones).",
+    "en": "'Install now' button (updates without USB, installs over) and OBD diagnostic sweep (VIN 0902 and BMS address search).",
+    "pt": "Botão 'Instalar agora' (atualiza sem USB) e varredura de diagnóstico OBD (VIN 0902 e procura do endereço da BMS).",
+    "zh": "新增"立即安装"（无需 U 盘，直接覆盖安装）以及 OBD 诊断扫描（VIN 0902 并搜索 BMS 地址）。"
   }
 }

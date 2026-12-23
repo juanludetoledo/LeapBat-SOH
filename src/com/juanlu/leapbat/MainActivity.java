@@ -365,6 +365,34 @@ public class MainActivity extends Activity {
         return t.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n").replace("\r", "");
     }
 
+    private void lanzaInstalador() {
+        runOnUiThread(new Runnable() { @Override public void run() {
+            try {
+                boolean puede = true;
+                if (android.os.Build.VERSION.SDK_INT >= 26) {
+                    try { puede = (Boolean) android.content.pm.PackageManager.class
+                            .getMethod("canRequestPackageInstalls").invoke(getPackageManager()); }
+                    catch (Exception e) { puede = true; }
+                }
+                if (!puede) {
+                    aJs("{\"t\":\"instperm\"}");
+                    try {
+                        startActivity(new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES",
+                                android.net.Uri.parse("package:" + getPackageName())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                    } catch (Exception e) { /* algunos equipos no tienen esa pantalla */ }
+                    return;
+                }
+                Intent i = new Intent(Intent.ACTION_VIEW);
+                i.setDataAndType(ApkProvider.uri(), "application/vnd.android.package-archive");
+                i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(i);
+                aJs("{\"t\":\"instok\"}");
+            } catch (Exception e) {
+                aJs("{\"t\":\"insterr\",\"m\":\"" + jsonEsc(e.getMessage() != null ? e.getMessage() : "No se pudo abrir el instalador") + "\"}");
+            }
+        } });
+    }
+
     private void emiteObd(String clave, double v, int[] hay) {
         if (Double.isNaN(v)) aJs("{\"t\":\"obd\",\"k\":\"" + clave + "\",\"v\":null}");
         else { hay[0]++; aJs("{\"t\":\"obd\",\"k\":\"" + clave + "\",\"v\":" + v + "}"); }
@@ -636,6 +664,28 @@ public class MainActivity extends Activity {
                     aJs("{\"t\":\"obderr\",\"m\":\"" + jsonEsc(e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName()) + "\"}");
                 }
             } }, "obd").start();
+        }
+
+        /** Descarga la nueva versión a la caché y lanza el instalador de Android (sin USB). */
+        @JavascriptInterface public void instalaActualiza(final String url) {
+            new Thread(new Runnable() { @Override public void run() {
+                try {
+                    aJs("{\"t\":\"instest\",\"c\":\"bajando\"}");
+                    java.io.File f = ApkProvider.fichero(MainActivity.this);
+                    java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+                    c.setInstanceFollowRedirects(true); c.setConnectTimeout(15000); c.setReadTimeout(30000); c.connect();
+                    if (c.getResponseCode() != 200) throw new IOException("HTTP " + c.getResponseCode());
+                    InputStream in = c.getInputStream();
+                    try {
+                        OutputStream o = new java.io.FileOutputStream(f);
+                        try { byte[] b = new byte[65536]; int rd; while ((rd = in.read(b)) > 0) o.write(b, 0, rd); }
+                        finally { o.close(); }
+                    } finally { in.close(); c.disconnect(); }
+                    lanzaInstalador();
+                } catch (Exception e) {
+                    aJs("{\"t\":\"insterr\",\"m\":\"" + jsonEsc(e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName()) + "\"}");
+                }
+            } }, "instala").start();
         }
 
         @JavascriptInterface public boolean tema() { return getPreferences(0).getBoolean("noche", false); }

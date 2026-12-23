@@ -102,6 +102,17 @@ public final class Obd {
         if (log != null) log.linea("1003 (sesion ext.) -> " + manda("1003", 3000));
         if (log != null) log.linea("3E00 (tester) -> " + manda("3E00", 2000));
         if (log != null) log.linea("22F190 (prueba UDS) -> " + manda("22F190", 3500));
+        if (log != null) {
+            log.linea("0902 VIN OBD (7DF) -> " + probarEn("7DF", "0902"));
+            for (String h : new String[]{"7E0","7E1","7E2","7E3","7E4","7E5","7E6","7E7","7DF","720","723","724","7A2"})
+                log.linea("[" + h + "] 2201F2 -> " + probarEn(h, "2201F2"));
+            manda("ATSH722", 1500);
+        }
+    }
+
+    private String probarEn(String header, String cmd) throws Exception {
+        manda("ATSH" + header, 1500);
+        return manda(cmd, 2500);
     }
 
     /** Mantiene viva la sesión de diagnóstico (tester present). */
