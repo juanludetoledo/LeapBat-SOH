@@ -3,9 +3,9 @@
   "version": "0.20",
   "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.20.apk",
   "notas": {
-    "es": "Botón 'Instalar ahora' (actualiza sin USB, instalando encima) y barrido de diagnóstico OBD (VIN 0902 y búsqueda de la BMS en varias direcciones).",
-    "en": "'Install now' button (updates without USB, installs over) and OBD diagnostic sweep (VIN 0902 and BMS address search).",
-    "pt": "Botão 'Instalar agora' (atualiza sem USB) e varredura de diagnóstico OBD (VIN 0902 e procura do endereço da BMS).",
-    "zh": "新增"立即安装"（无需 U 盘，直接覆盖安装）以及 OBD 诊断扫描（VIN 0902 并搜索 BMS 地址）。"
+    "es": "Botón «Instalar ahora» (actualiza sin USB, instalando encima) y barrido de diagnóstico OBD (VIN 0902 y búsqueda de la BMS en varias direcciones).",
+    "en": "«Install now» button (updates without USB, installs over) and OBD diagnostic sweep (VIN 0902 and BMS address search).",
+    "pt": "Botão «Instalar agora» (atualiza sem USB) e varredura de diagnóstico OBD (VIN 0902 e procura do endereço da BMS).",
+    "zh": "新增「立即安装」（无需 U 盘，直接覆盖安装）以及 OBD 诊断扫描（VIN 0902 并搜索 BMS 地址）。"
   }
 }
