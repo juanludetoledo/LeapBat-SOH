@@ -1,11 +1,11 @@
 {
-  "codigo": 21,
-  "version": "0.21",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.21.apk",
+  "codigo": 22,
+  "version": "0.22",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.22.apk",
   "notas": {
-    "es": "El UDS del fabricante va bloqueado por la pasarela del C10. Nueva prueba: PIDs OBD legislados (salud de batería 015B) por la vía funcional.",
-    "en": "Manufacturer UDS is blocked by the C10 gateway. New probe: legislated OBD PIDs (battery health 015B) via functional addressing.",
-    "pt": "O UDS do fabricante está bloqueado pela gateway do C10. Nova prova: PIDs OBD legislados (saúde da bateria 015B) por via funcional.",
-    "zh": "厂商 UDS 被 C10 网关拦截。新探测：功能寻址读取法定 OBD PID（电池健康 015B）。"
+    "es": "¡SOH del C10 por OBD! Lee la salud de la batería por el PID legislado 015B, saltándose la pasarela que bloquea el diagnóstico del fabricante.",
+    "en": "C10 SOH over OBD! Reads battery health via the legislated PID 015B, bypassing the gateway that blocks manufacturer diagnostics.",
+    "pt": "SOH do C10 por OBD! Lê a saúde da bateria pelo PID legislado 015B, contornando a gateway que bloqueia o diagnóstico do fabricante.",
+    "zh": "C10 通过 OBD 读取 SOH！用法定 PID 015B 读取电池健康度，绕过拦截厂商诊断的网关。"
   }
 }

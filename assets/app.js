@@ -81,18 +81,19 @@ function modelo(){var m=modeloActual(),a=auto();$('bC').textContent=T('coche')+'
  $('mMod').innerHTML=bt('m','',T('auto')+': '+(a||T('nid')),!MOD,'an')+Object.keys(GAMA).map(function(x){return bt('m',x,x,MOD===x)}).join('')+bt('m','?',T('otro'),MOD==='?');
  $('secBat').hidden=!GAMA[m];$('mBat').innerHTML=GAMA[m]?GAMA[m].map(function(x){return bt('b',x,nbat(x),BAT_KWH===x)}).join('')+bt('b','',T('nose'),kwh()===null):''}
 function guarda(){if(window.App)App.ponCoche(MOD+';'+BAT_KWH);modelo();sistema();datos()}
-var ODEC={soh:1,socUser:1,socAvg:1,socMin:1,socMax:1,vpack:1,current:1,cvMax:3,cvMin:3,cvAvg:3,tMax:0,tMin:0,tAvg:0,tInlet:0,tOutlet:0,v12:1,remEner:0,delta:0},
-OUNID={soh:'%',socUser:'%',socAvg:'%',socMin:'%',socMax:'%',vpack:'V',current:'A',cvMax:'V',cvMin:'V',cvAvg:'V',tMax:'\u00b0C',tMin:'\u00b0C',tAvg:'\u00b0C',tInlet:'\u00b0C',tOutlet:'\u00b0C',v12:'V',delta:'mV'};
+var ODEC={soh:1,sohLeg:1,tambObd:0,socUser:1,socAvg:1,socMin:1,socMax:1,vpack:1,current:1,cvMax:3,cvMin:3,cvAvg:3,tMax:0,tMin:0,tAvg:0,tInlet:0,tOutlet:0,v12:1,remEner:0,delta:0},
+OUNID={soh:'%',sohLeg:'%',tambObd:'\u00b0C',socUser:'%',socAvg:'%',socMin:'%',socMax:'%',vpack:'V',current:'A',cvMax:'V',cvMin:'V',cvAvg:'V',tMax:'\u00b0C',tMin:'\u00b0C',tAvg:'\u00b0C',tInlet:'\u00b0C',tOutlet:'\u00b0C',v12:'V',delta:'mV'};
 function onom(k){return (TXT[lang].ob||{})[k]||k}
 function ov(k){return OB[k]==null?null:OB[k]}
 function otxt(k){var v=ov(k);return v==null?'\u2013':num(v,ODEC[k]||0)+(OUNID[k]?' '+OUNID[k]:'')}
 function renderObd(){
  OB.delta=(OB.cvMax!=null&&OB.cvMin!=null)?(OB.cvMax-OB.cvMin)*1000:null;
  function card(k,big){var v=ov(k);return '<button class="'+(big?'g':'')+'"><span class="t">'+onom(k)+'</span><b>'+(v==null?'\u2013':num(v,ODEC[k]||0)+'<i>'+(OUNID[k]||'')+'</i>')+'</b></button>'}
- $('obdtar').innerHTML=card('soh',1)+card('socUser')+card('vpack')+card('current')+card('tAvg')+card('delta');
+ var big=ov('soh')!=null?'soh':(ov('sohLeg')!=null?'sohLeg':'soh');
+ $('obdtar').innerHTML=card(big,1)+card('socUser')+card('vpack')+card('current')+(ov('tAvg')!=null?card('tAvg'):card('tambObd'))+card('delta')+(ov('sohLeg')!=null?'<p class="nota">'+T('sohlegnota')+'</p>':'');
  function cn(k){return ov(k)==null?'':'<span class="x">'+T('celda')+' '+num(ov(k),0)+'</span>'}
  $('obdcel').innerHTML='<div class="tar"><button><span class="t">'+onom('cvMax')+'</span><b class="hi">'+otxt('cvMax')+'</b>'+cn('cvMaxIdx')+'</button><button><span class="t">'+onom('cvMin')+'</span><b class="lo">'+otxt('cvMin')+'</b>'+cn('cvMinIdx')+'</button><button><span class="t">'+onom('cvAvg')+'</span><b>'+otxt('cvAvg')+'</b></button><button><span class="t">'+onom('delta')+'</span><b>'+otxt('delta')+'</b></button></div>';
- $('obdls').innerHTML=['socAvg','socMin','socMax','tMax','tMin','tInlet','tOutlet','remEner','v12'].map(function(k){return '<div><dt>'+onom(k)+'</dt><dd>'+otxt(k)+'</dd></div>'}).join('')}
+ $('obdls').innerHTML=['sohLeg','tambObd','socAvg','socMin','socMax','tMax','tMin','tInlet','tOutlet','remEner','v12'].map(function(k){return '<div><dt>'+onom(k)+'</dt><dd>'+otxt(k)+'</dd></div>'}).join('')}
 function sistema(){$('ls').innerHTML=[['sver',SIS.version+' ('+SIS.codigo+')'],['spk',SIS.paquete],['scar',coche()],['sdis',SIS.equipo],['sand',SIS.android],['swv',SIS.webview],['span',innerWidth+' × '+innerHeight]].map(function(x){return '<div><dt>'+T(x[0])+'</dt><dd>'+String(x[1]).replace(/[&<]/g,'')+'</dd></div>'}).join('')}
 function diagnostico(){if(!window.App)return;$('secDx').hidden=false;$('dx').textContent='…';setTimeout(function(){$('dx').textContent=App.diagnostico()},30);pag='av';pagina();datos();$('secDx').scrollIntoView({block:'start'})}
 function registro(){$('reg').textContent=window.App?App.registro():''}

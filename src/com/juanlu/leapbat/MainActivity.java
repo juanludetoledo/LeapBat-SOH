@@ -651,12 +651,16 @@ public class MainActivity extends Activity {
                         try { o.conectar(mac, log); aJs("{\"t\":\"obdestado\",\"c\":\"leyendo\"}");
                             int i = 0;
                             for (Obd.P p : Obd.PARAMS) { if (i++ % 6 == 0) o.testerPresent(); emiteObd(p.clave, o.lee(p, log), hay); }
+                            double[] leg = o.leeLegislado(log);
+                            emiteObd("sohLeg", leg[0], hay); emiteObd("tambObd", leg[1], hay);
                         } finally { o.cerrar(); }
                     } else {
                         Obd o = new Obd();
                         try { o.conectar(mac, log); aJs("{\"t\":\"obdestado\",\"c\":\"leyendo\"}");
                             int i = 0;
                             for (Obd.P p : Obd.PARAMS) { if (i++ % 6 == 0) o.testerPresent(); emiteObd(p.clave, o.lee(p, log), hay); }
+                            double[] leg = o.leeLegislado(log);
+                            emiteObd("sohLeg", leg[0], hay); emiteObd("tambObd", leg[1], hay);
                         } finally { o.cerrar(); }
                     }
                     aJs("{\"t\":\"obdfin\",\"hay\":" + hay[0] + "}");

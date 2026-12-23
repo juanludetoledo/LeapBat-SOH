@@ -9,5 +9,5 @@ ID=com.juanlu.leapbat; S=""; [ "$1" = coche ] && { ID=net.vonforst.evmap; S=-coc
 aapt package -f --rename-manifest-package $ID -M AndroidManifest.xml -S res -A assets -I "$J" -F out/a.apk
 (cd out && aapt add a.apk classes.dex >/dev/null)
 zipalign -f 4 out/a.apk out/b.apk
-apksigner sign --ks firma/leapbat.jks --ks-pass file:firma/clave.txt --out LeapBat-SOH-v0.21$S.apk out/b.apk
-rm -rf out LeapBat-SOH-v0.21$S.apk.idsig; apksigner verify -v LeapBat-SOH-v0.21$S.apk | head -4
+apksigner sign --ks firma/leapbat.jks --ks-pass file:firma/clave.txt --out LeapBat-SOH-v0.22$S.apk out/b.apk
+rm -rf out LeapBat-SOH-v0.22$S.apk.idsig; apksigner verify -v LeapBat-SOH-v0.22$S.apk | head -4

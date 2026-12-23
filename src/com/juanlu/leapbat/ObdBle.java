@@ -121,23 +121,20 @@ public final class ObdBle {
         // Abrir sesión de diagnóstico extendida: muchas BMS solo dejan leer mode 22 dentro de sesión.
         if (log != null) log.linea("1003 (sesion ext.) -> " + manda("1003", 3000));
         if (log != null) log.linea("3E00 (tester) -> " + manda("3E00", 2000));
-        // Prueba UDS estándar (VIN): dice si alguna lectura mode 22 responde en 722.
-        if (log != null) log.linea("22F190 (prueba UDS) -> " + manda("22F190", 3500));
-        // Barrido: VIN OBD estándar (prueba que el puerto deja diagnóstico) y búsqueda de la BMS.
-        if (log != null) {
-            log.linea("0902 VIN OBD (7DF) -> " + probarEn("7DF", "0902"));
-            // El UDS del fabricante va bloqueado; probamos OBD legislado funcional (PID salud bateria 015B y afines).
-            log.linea("0100 legis (7DF) -> " + probarEn("7DF", "0100"));
-            for (String c : new String[]{"0120","0140","0160","015B","015D","0146","015C","015E"})
-                log.linea(c + " -> " + manda(c, 2500));
-            manda("ATSH722", 1500); // restaurar cabecera por defecto
-        }
     }
 
-    /** Fija una cabecera y envía un comando (para el barrido de diagnóstico). */
-    private String probarEn(String header, String cmd) throws Exception {
-        manda("ATSH" + header, 1500);
-        return manda(cmd, 2500);
+    /** Lee valores OBD legislados (funcional 7DF) que SÍ pasan la pasarela: SOH (015B) y temp. ambiente (0146). */
+    public double[] leeLegislado(Obd.Paso log) {
+        double soh = Double.NaN, tamb = Double.NaN;
+        try {
+            manda("ATSH7DF", 1500);
+            String r1 = manda("015B", 2500); if (log != null) log.linea("015B SOH -> " + r1);
+            Integer a = Obd.byteTras(r1, "415B"); if (a != null) soh = a * 100.0 / 255.0;
+            String r2 = manda("0146", 2500); if (log != null) log.linea("0146 temp -> " + r2);
+            Integer t = Obd.byteTras(r2, "4146"); if (t != null) tamb = t - 40;
+            manda("ATSH722", 1500);
+        } catch (Exception e) { /* sin legislado */ }
+        return new double[]{soh, tamb};
     }
 
     /** Mantiene viva la sesión de diagnóstico (tester present). */

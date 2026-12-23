@@ -101,19 +101,29 @@ public final class Obd {
         if (log != null) log.linea("0100 (prueba OBD) -> " + manda("0100", 3500));
         if (log != null) log.linea("1003 (sesion ext.) -> " + manda("1003", 3000));
         if (log != null) log.linea("3E00 (tester) -> " + manda("3E00", 2000));
-        if (log != null) log.linea("22F190 (prueba UDS) -> " + manda("22F190", 3500));
-        if (log != null) {
-            log.linea("0902 VIN OBD (7DF) -> " + probarEn("7DF", "0902"));
-            log.linea("0100 legis (7DF) -> " + probarEn("7DF", "0100"));
-            for (String c : new String[]{"0120","0140","0160","015B","015D","0146","015C","015E"})
-                log.linea(c + " -> " + manda(c, 2500));
-            manda("ATSH722", 1500);
-        }
     }
 
-    private String probarEn(String header, String cmd) throws Exception {
-        manda("ATSH" + header, 1500);
-        return manda(cmd, 2500);
+    /** Byte (entero) que sigue a un prefijo hex en la respuesta (p. ej. "415B" -> el byte de datos). */
+    public static Integer byteTras(String resp, String pref) {
+        if (resp == null) return null;
+        String h = resp.toUpperCase().replaceAll("[^0-9A-F]", "");
+        int k = h.indexOf(pref);
+        if (k < 0 || k + pref.length() + 2 > h.length()) return null;
+        try { return Integer.parseInt(h.substring(k + pref.length(), k + pref.length() + 2), 16); } catch (Exception e) { return null; }
+    }
+
+    /** Lee valores OBD legislados (funcional 7DF): SOH (015B) y temp. ambiente (0146). */
+    public double[] leeLegislado(Paso log) {
+        double soh = Double.NaN, tamb = Double.NaN;
+        try {
+            manda("ATSH7DF", 1500);
+            String r1 = manda("015B", 2500); if (log != null) log.linea("015B SOH -> " + r1);
+            Integer a = byteTras(r1, "415B"); if (a != null) soh = a * 100.0 / 255.0;
+            String r2 = manda("0146", 2500); if (log != null) log.linea("0146 temp -> " + r2);
+            Integer t = byteTras(r2, "4146"); if (t != null) tamb = t - 40;
+            manda("ATSH722", 1500);
+        } catch (Exception e) { }
+        return new double[]{soh, tamb};
     }
 
     /** Mantiene viva la sesión de diagnóstico (tester present). */
