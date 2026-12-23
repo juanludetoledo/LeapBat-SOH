@@ -104,8 +104,9 @@ public final class Obd {
         if (log != null) log.linea("22F190 (prueba UDS) -> " + manda("22F190", 3500));
         if (log != null) {
             log.linea("0902 VIN OBD (7DF) -> " + probarEn("7DF", "0902"));
-            for (String h : new String[]{"7E0","7E1","7E2","7E3","7E4","7E5","7E6","7E7","7DF","720","723","724","7A2"})
-                log.linea("[" + h + "] 2201F2 -> " + probarEn(h, "2201F2"));
+            log.linea("0100 legis (7DF) -> " + probarEn("7DF", "0100"));
+            for (String c : new String[]{"0120","0140","0160","015B","015D","0146","015C","015E"})
+                log.linea(c + " -> " + manda(c, 2500));
             manda("ATSH722", 1500);
         }
     }
