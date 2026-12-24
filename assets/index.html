@@ -25,9 +25,10 @@ nav{display:flex;margin:.7rem -.2rem 1rem}nav button{flex:1;margin:0 .2rem;paddi
 .tar .ex{grid-column:1/-1}.ex{background:var(--av);color:var(--avt);border-radius:.7rem;padding:.8rem 1.1rem;font-size:1.1rem}
 .niv{display:block;height:1rem;border-radius:.5rem;background:var(--p2);overflow:hidden;margin:.5rem 0 .7rem}.niv span{display:block;height:100%;background:var(--a)}
 .hi{color:var(--hi)}.lo{color:var(--lo)}
-#cel{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.6rem,1fr));grid-gap:.4rem;margin-top:1rem}
-#cel div{background:var(--p);border-radius:.4rem;padding:.35rem .45rem;font-variant-numeric:tabular-nums;border:3px solid transparent;font-size:1.1rem;font-weight:700}
-#cel small{display:block;color:var(--s);font-size:.8rem;font-weight:400}#cel .hi{border-color:var(--hi)}#cel .lo{border-color:var(--lo)}#cel .mk small:after{content:" ●"}
+#cel{margin-top:1rem}
+.pcel{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.6rem,1fr));grid-gap:.4rem;margin-top:1rem}
+.pcel div{background:var(--p);border-radius:.4rem;padding:.35rem .45rem;font-variant-numeric:tabular-nums;border:3px solid transparent;font-size:1.1rem;font-weight:700}
+.pcel small{display:block;color:var(--s);font-size:.8rem;font-weight:400}.pcel .hi{border-color:var(--hi)}.pcel .lo{border-color:var(--lo)}.pcel .mk small:after{content:" ●"}
 #celn{margin-top:.7rem}
 .dos{display:grid;grid-template-columns:1fr 1fr;grid-gap:0 2.5rem}
 .fil button{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--l);border-radius:0;padding:.55rem 0;min-height:3rem}
@@ -46,7 +47,7 @@ dl div{display:flex;justify-content:space-between;border-bottom:1px solid var(--
 .hero .vbadge{font-weight:800;font-size:1.5rem;line-height:1.1}
 .hero .hdet,.hero .hcel,.hero .hsoc{color:var(--s);font-size:1.02rem}
 .hero.vacio{display:block;border-color:var(--l)}.hero.vacio b{font-size:1.2rem}.hero.vacio span{display:block;color:var(--s);font-size:.98rem;margin-top:.35rem}
-.car .hero{gap:1.6rem;padding:1.2rem 1.5rem}.car .hero .hsoh b{font-size:4.2rem}.car .hero .vbadge{font-size:2rem}.car .hero .hdet,.car .hero .hcel,.car .hero .hsoc{font-size:1.2rem}
+.car .hero{gap:1.4rem;padding:1rem 1.3rem}.car .hero .hsoh b{font-size:3.4rem}.car .hero .hsoh{min-width:5.5rem}.car .hero .vbadge{font-size:1.65rem}.car .hero .hdet,.car .hero .hcel,.car .hero .hsoc{font-size:1.1rem}
 .est{max-width:44rem}[hidden]{display:none!important}
 @media(max-width:760px){.tar{grid-template-columns:1fr 1fr;grid-gap:.6rem}.tar .g b{font-size:4.6rem}.tar b{font-size:1.75rem}.tar button{padding:.8rem .8rem}.tar .t{font-size:1rem}.dos{grid-template-columns:1fr}.pri{width:100%;margin-right:0!important}nav{margin-left:-.1rem;margin-right:-.1rem}nav button{margin:0 .1rem;font-size:.85rem;padding:.3rem .1rem}.bar{margin-top:.4rem}.bar button{padding:.25rem .6rem;font-size:.92rem}.don>div{width:calc(50% - .5rem);margin-right:.5rem}.hero{gap:.7rem;padding:.9rem 1rem}.hero .hsoh{min-width:4.5rem}.hero .hsoh b{font-size:2.4rem}.hero .vbadge{font-size:1.25rem}.hero .hdet,.hero .hcel,.hero .hsoc{font-size:.95rem}.acc{flex-wrap:wrap}}
 .ele{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));grid-gap:.6rem;margin-top:.8rem}.ele button{min-height:3.8rem;font-size:1.25rem;font-weight:700;padding:.4rem .5rem}.ele .on{background:var(--a);color:var(--at);border-color:var(--a)}.ele .an{grid-column:1/-1}
@@ -76,7 +77,7 @@ dl div{display:flex;justify-content:space-between;border-bottom:1px solid var(--
 <section><h2 data-t="ttem"></h2><div class="fil" id="lt"></div></section>
 <section id="secDx" hidden><h2 data-t="diag"></h2><p class="nota" data-t="diagn"></p><pre id="dx"></pre></section>
 <section><h2 data-t="reg"></h2><p class="nota" data-t="regn"></p><p class="nota" data-t="tecn"></p><pre id="reg"></pre></section></div>
-<div id="ob" class="est" hidden><h2 data-t="obdt"></h2><p class="nota" data-t="obdn"></p><div class="acc"><button id="bBt" data-t="obdelige"></button> <button class="pri" id="bObd" data-t="obdleer" disabled></button> <button id="bCel" data-t="obdcelscan" disabled></button></div><p class="nota" id="obddev"></p><div id="btlist"></div><p class="nota" id="obdst" role="status"></p><div class="tar" id="obdtar"></div><div id="obdcel"></div><dl id="obdls"></dl><pre id="obdlog"></pre></div>
+<div id="ob" class="est" hidden><h2 data-t="obdt"></h2><p class="nota" data-t="obdn"></p><div class="acc"><button class="pri" id="bUlt" hidden></button> <button id="bBt" data-t="obdelige"></button> <button class="pri" id="bObd" data-t="obdleer" disabled></button> <button id="bCel" data-t="obdcelscan" disabled></button></div><p class="nota" id="obddev"></p><div id="btlist"></div><p class="nota" id="obdst" role="status"></p><div class="tar" id="obdtar"></div><div id="obdcel"></div><dl id="obdls"></dl><pre id="obdlog"></pre></div>
 <div id="ac" class="est" hidden><h2 data-t="cred"></h2><p style="font-size:1.2rem"><span data-t="hecho"></span> <b>Juanlu de Toledo</b></p><p class="nota">@juanludetoledo · YouTube · Instagram · TikTok · Facebook</p>
 <p style="margin-top:1rem" data-t="apoyo"></p><p class="nota" data-t="qr"></p>
 <div class="don"><div><img src="qr-kofi.svg" alt="QR Ko-fi"><button data-u="kofi">Ko-fi</button><span class="nota">ko-fi.com/juanludetoledo</span></div><div><img src="qr-paypal.svg" alt="QR PayPal"><button data-u="paypal">PayPal</button><span class="nota">paypal.me/Juanludetoledo</span></div></div><p id="nonav" role="status"></p><section><h2 data-t="actt"></h2><p class="nota" data-t="actn"></p><button id="bUp" data-t="actb"></button> <button id="bUpD" hidden></button> <button id="bUpI" class="pri" hidden></button><p class="nota" id="upr"></p></section>

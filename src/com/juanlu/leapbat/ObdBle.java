@@ -43,7 +43,9 @@ public final class ObdBle {
                 cb.dispositivo(n == null ? "(sin nombre)" : n, d.getAddress());
             }
         };
-        try { sc.startScan(cbk); try { Thread.sleep(ms); } catch (InterruptedException e) {} }
+        android.bluetooth.le.ScanSettings st = new android.bluetooth.le.ScanSettings.Builder()
+                .setScanMode(android.bluetooth.le.ScanSettings.SCAN_MODE_LOW_LATENCY).build();
+        try { sc.startScan(null, st, cbk); try { Thread.sleep(ms); } catch (InterruptedException e) {} }
         finally { try { sc.stopScan(cbk); } catch (Exception e) {} }
     }
 

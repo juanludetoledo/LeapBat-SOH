@@ -29,12 +29,12 @@ function pinta(){
  $('tema').textContent=T(noche?'claro':'oscuro');
  var q=$('sel').value||'delta';$('sel').innerHTML=GRA.map(function(k){return '<option value="'+k+'"'+(k===q?' selected':'')+'>'+nom(k)+'</option>'}).join('');
  $('ver').textContent=SIS.version;modelo();
- pagina();sistema();estado();datos()}
+ pagina();sistema();estado();datos();if(typeof pintaUlt==='function')pintaUlt()}
 function pagina(){['res','ce','av','ob','ac','mo'].forEach(function(p){$(p).hidden=p!==pag});$('mando').hidden=pag==='ac'||pag==='mo'||pag==='ob';[].forEach.call($('nav').children,function(b){var y=b.getAttribute('data-p')===pag;b.className=y?'on':'';b.setAttribute('aria-current',y?'page':'false')})}
 function datos(){
  $('ej').hidden=!demo;if(!est.err)$('bDx').hidden=true;$('bL').hidden=corriendo;$('bP').hidden=!corriendo;$('bL').textContent=T(cuando&&!demo?'otravez':'leer');
  $('bS').disabled=$('bD').disabled=$('bE').disabled=corriendo;$('bS').style.opacity=$('bD').style.opacity=$('bE').style.opacity=corriendo?.4:1;
- $('tar').innerHTML=tarjeta('soc',{g:1,n:T('carga')})+tarjeta('auton',{})+tarjeta('pot',{})+tarjeta('tamb',{})+tarjeta('modelo',{});
+ $('tar').innerHTML=tarjeta('soc',{n:T('carga')})+tarjeta('auton',{})+tarjeta('pot',{})+tarjeta('tamb',{})+tarjeta('modelo',{});
  $('hero').innerHTML=saludHero();
  if(OB.cvMax!=null&&OB.cvMin!=null)OB.delta=(OB.cvMax-OB.cvMin)*1000;
  $('cel').innerHTML=celdasVista();$('celn').textContent='';$('ccraw').textContent='';
@@ -146,7 +146,8 @@ $('bUp').onclick=function(){if(!window.App){$('upr').textContent=T('upbusca');re
 function btItem(n,m,tipo){return '<button class="btdev" data-m="'+m+'" data-tipo="'+tipo+'" data-n="'+(n||'').replace(/"/g,'')+'">'+(n||m)+' \u00b7 '+m+' \u00b7 '+(tipo==='ble'?T('tipoBle'):T('tipoSpp'))+'</button>'}
 function buscaAdaptadores(){if(!window.App){$('obdst').textContent=T('sinapp');return}$('obddev').textContent='';var macs={};var html='';try{JSON.parse(App.dispositivosBt()).forEach(function(d){if(!macs[d.m]){macs[d.m]=1;html+=btItem(d.n,d.m,'spp')}})}catch(e){}$('btlist').innerHTML=html;$('btlist')._macs=macs;$('obdst').textContent=T('buscando');if(App.buscaBle)App.buscaBle()}
 $('bBt').onclick=buscaAdaptadores;
-$('btlist').onclick=function(e){var b=e.target.closest?e.target.closest('.btdev'):null;if(!b)return;BT={m:b.getAttribute('data-m'),n:b.getAttribute('data-n'),tipo:b.getAttribute('data-tipo')};$('obddev').textContent=T('elegido')+': '+BT.n+' ('+(BT.tipo==='ble'?T('tipoBle'):T('tipoSpp'))+')';$('bObd').disabled=false;if($('bCel'))$('bCel').disabled=false;[].forEach.call($('btlist').children,function(x){x.style.outline=x===b?'2px solid var(--a,#00b3a4)':''})};
+function pintaUlt(){var b=$('bUlt');if(!b)return;var s=(window.App&&App.ultObd)?App.ultObd():'';if(!s){b.hidden=true;return}var p=s.split(';');b.textContent=T('obdult').replace('{n}',p[2]||p[0]);b.hidden=false;b.onclick=function(){BT={m:p[0],tipo:p[1]||'spp',n:p[2]||p[0]};OB={};$('obdtar').innerHTML='';$('obdcel').innerHTML='';$('obdls').innerHTML='';$('obdlog').textContent='';$('obdst').textContent=T('conectandoBt');if(window.App)App.leeObd(BT.m,BT.tipo)}}
+$('btlist').onclick=function(e){var b=e.target.closest?e.target.closest('.btdev'):null;if(!b)return;BT={m:b.getAttribute('data-m'),n:b.getAttribute('data-n'),tipo:b.getAttribute('data-tipo')};$('obddev').textContent=T('elegido')+': '+BT.n+' ('+(BT.tipo==='ble'?T('tipoBle'):T('tipoSpp'))+')';$('bObd').disabled=false;if($('bCel'))$('bCel').disabled=false;if(window.App&&App.ponUltObd)App.ponUltObd(BT.m+';'+BT.tipo+';'+(BT.n||''));pintaUlt();[].forEach.call($('btlist').children,function(x){x.style.outline=x===b?'2px solid var(--a,#00b3a4)':''})};
 $('bObd').onclick=function(){if(!window.App||!BT)return;OB={};$('obdtar').innerHTML='';$('obdcel').innerHTML='';$('obdls').innerHTML='';$('obdlog').textContent='';$('obdst').textContent=T('conectandoBt');App.leeObd(BT.m,BT.tipo||'spp')};
 if($('bCel'))$('bCel').onclick=function(){if(!window.App||!BT||!App.escaneaCeldas)return;$('obdlog').textContent='';$('obdst').textContent=T('conectandoBt');App.escaneaCeldas(BT.m,BT.tipo||'spp')};
 $('bUpI').onclick=function(){if(!window.App||!UP||!UP.apk)return;$('upr').textContent=T('instbaja');App.instalaActualiza(UP.apk)};

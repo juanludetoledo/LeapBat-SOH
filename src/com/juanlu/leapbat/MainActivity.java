@@ -628,7 +628,7 @@ public class MainActivity extends Activity {
             }
             new Thread(new Runnable() { @Override public void run() {
                 aJs("{\"t\":\"bleest\",\"c\":\"buscando\"}");
-                ObdBle.escanear(MainActivity.this, 6000, new ObdBle.Encontrado() {
+                ObdBle.escanear(MainActivity.this, 12000, new ObdBle.Encontrado() {
                     @Override public void dispositivo(String n, String m) {
                         aJs("{\"t\":\"ble\",\"n\":\"" + jsonEsc(n) + "\",\"m\":\"" + m + "\"}");
                     }
@@ -723,6 +723,8 @@ public class MainActivity extends Activity {
             runOnUiThread(new Runnable() { @Override public void run() { aplicaTema(noche); } });
         }
 
+        @JavascriptInterface public String ultObd() { return getPreferences(0).getString("ultObd", ""); }
+        @JavascriptInterface public void ponUltObd(String s) { getPreferences(0).edit().putString("ultObd", s).apply(); }
         @JavascriptInterface public String coche() { return getPreferences(0).getString("coche", ""); }
 
         @JavascriptInterface public void ponCoche(String c) { getPreferences(0).edit().putString("coche", c).apply(); }
