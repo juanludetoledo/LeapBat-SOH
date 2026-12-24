@@ -1,11 +1,11 @@
 {
-  "codigo": 24,
-  "version": "0.24",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.24.apk",
+  "codigo": 25,
+  "version": "0.25",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.25.apk",
   "notas": {
-    "es": "Perfil B05: SoH, celdas, tensión de pack y temperaturas reales por OBD (cabecera 722). En el C10 el modo fabricante sigue bloqueado.",
-    "en": "B05 profile: real SoH, cells, pack voltage and temperatures over OBD (header 722). On the C10 the manufacturer mode stays blocked.",
-    "pt": "Perfil B05: SoH, células, tensão de pack e temperaturas reais por OBD (cabeçalho 722). No C10 o modo do fabricante continua bloqueado.",
-    "zh": "B05 配置：通过 OBD（722 头）读取真实 SoH、电芯、电池组电压和温度。C10 的厂商模式仍被封锁。"
+    "es": "Resumen con veredicto de salud (SoH + diferencia entre celdas), escáner de celdas para el detalle celda a celda, y mejor diseño en móvil.",
+    "en": "Summary with a health verdict (SoH + cell spread), a cell scanner for per-cell detail, and a better phone layout.",
+    "pt": "Resumo com veredicto de saúde (SoH + diferença entre células), scanner de células e melhor layout no telemóvel.",
+    "zh": "带健康结论的摘要（SoH + 电芯压差）、电芯扫描功能，以及更好的手机布局。"
   }
 }

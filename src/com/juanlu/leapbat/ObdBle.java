@@ -146,6 +146,19 @@ public final class ObdBle {
         } catch (Exception e) { return Double.NaN; }
     }
 
+    /** Escanea DIDs candidatos buscando el array completo de celdas (apunta bytes de cada respuesta). */
+    public void escaneaCeldas(Obd.Paso log) {
+        try { manda("ATCAF1", 1500); } catch (Exception e) {}
+        for (String d : Obd.CELDAS_CAND) {
+            try {
+                String r = manda(d, 4000);
+                String h = r.toUpperCase().replaceAll("[^0-9A-F]", "");
+                if (log != null) log.linea(d + " (" + (h.length() / 2) + "B) -> " + r);
+            } catch (Exception e) { if (log != null) log.linea(d + " -> error"); }
+        }
+        if (log != null) log.linea("=== FIN ESCANEO CELDAS ===");
+    }
+
     /** Vacía cualquier notificación pendiente. */
     private void drena() { while (rx.poll() != null) { /* descarta */ } }
 

@@ -670,6 +670,30 @@ public class MainActivity extends Activity {
             } }, "obd").start();
         }
 
+        /** Escanea DIDs candidatos para localizar el array completo de celdas (log en pantalla). */
+        @JavascriptInterface public void escaneaCeldas(final String mac, final String tipo) {
+            new Thread(new Runnable() { @Override public void run() {
+                final Obd.Paso log = new Obd.Paso() { @Override public void linea(String s) {
+                    aJs("{\"t\":\"obdlog\",\"l\":\"" + jsonEsc(s) + "\"}");
+                } };
+                try {
+                    aJs("{\"t\":\"obdestado\",\"c\":\"conectando\"}");
+                    if ("ble".equals(tipo)) {
+                        ObdBle o = new ObdBle(MainActivity.this);
+                        try { o.conectar(mac, log); aJs("{\"t\":\"obdestado\",\"c\":\"leyendo\"}"); o.escaneaCeldas(log); }
+                        finally { o.cerrar(); }
+                    } else {
+                        Obd o = new Obd();
+                        try { o.conectar(mac, log); aJs("{\"t\":\"obdestado\",\"c\":\"leyendo\"}"); o.escaneaCeldas(log); }
+                        finally { o.cerrar(); }
+                    }
+                    aJs("{\"t\":\"obdscanfin\"}");
+                } catch (Exception e) {
+                    aJs("{\"t\":\"obderr\",\"m\":\"" + jsonEsc(e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName()) + "\"}");
+                }
+            } }, "scan").start();
+        }
+
         /** Descarga la nueva versión a la caché y lanza el instalador de Android (sin USB). */
         @JavascriptInterface public void instalaActualiza(final String url) {
             new Thread(new Runnable() { @Override public void run() {

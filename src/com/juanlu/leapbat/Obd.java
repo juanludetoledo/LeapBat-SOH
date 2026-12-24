@@ -128,6 +128,27 @@ public final class Obd {
     /** Mantiene viva la sesión de diagnóstico (tester present). */
     public void testerPresent() { try { manda("3E00", 1500); } catch (Exception e) {} }
 
+    /** DIDs candidatos para el array completo de celdas (a confirmar escaneando el coche). */
+    public static final String[] CELDAS_CAND = {
+        "220200","220201","220202","220203","220204","220205","220206","220207","22020A","22020B",
+        "2201A0","2201AB","2201AC","2201AD","2201B0","2201B1","2201B2","2201B3","2201B4","2201B5",
+        "2201B6","2201B7","2201B8","2201C0","2201C1","2201C2","2201C3","220240","220241","220250",
+        "2202B0","22023F"
+    };
+
+    /** Escanea DIDs buscando el que devuelve todas las celdas. Apunta tamaño en bytes de cada respuesta. */
+    public void escaneaCeldas(Paso log) {
+        try { manda("ATCAF1", 1500); } catch (Exception e) {}
+        for (String d : CELDAS_CAND) {
+            try {
+                String r = manda(d, 4000);
+                String h = r.toUpperCase().replaceAll("[^0-9A-F]", "");
+                if (log != null) log.linea(d + " (" + (h.length() / 2) + "B) -> " + r);
+            } catch (Exception e) { if (log != null) log.linea(d + " -> error"); }
+        }
+        if (log != null) log.linea("=== FIN ESCANEO CELDAS ===");
+    }
+
     /** Lee un parámetro: devuelve el valor ya escalado, o NaN si no hay respuesta válida. */
     public double lee(P p, Paso log) {
         try {

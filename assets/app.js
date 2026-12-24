@@ -34,12 +34,10 @@ function pagina(){['res','ce','av','ob','ac','mo'].forEach(function(p){$(p).hidd
 function datos(){
  $('ej').hidden=!demo;if(!est.err)$('bDx').hidden=true;$('bL').hidden=corriendo;$('bP').hidden=!corriendo;$('bL').textContent=T(cuando&&!demo?'otravez':'leer');
  $('bS').disabled=$('bD').disabled=$('bE').disabled=corriendo;$('bS').style.opacity=$('bD').style.opacity=$('bE').style.opacity=corriendo?.4:1;
- $('tar').innerHTML=tarjeta('soc',{g:1,n:T('carga'),x:T('probcel')})+tarjeta('auton',{})+tarjeta('pot',{})+tarjeta('tamb',{})+tarjeta('modelo',{});
- // Celdas / salud: por ahora lo que devuelve la pantalla, en bruto, para calibrar.
- $('cel').innerHTML='';
- if(CC&&CC.ok){$('celn').textContent=(CC.hay?T('ccok').replace('{n}',CC.hay):T('ccno'));$('ccraw').textContent=CC.hay?T('crudo')+':\n'+CC.crudo:''}
- else if(CC){$('celn').textContent=T('ccno');$('ccraw').textContent=''}
- else{$('celn').textContent=acabada?T('ccno'):T('sincel');$('ccraw').textContent=''}
+ $('tar').innerHTML=tarjeta('soc',{g:1,n:T('carga')})+tarjeta('auton',{})+tarjeta('pot',{})+tarjeta('tamb',{})+tarjeta('modelo',{});
+ $('hero').innerHTML=saludHero();
+ if(OB.cvMax!=null&&OB.cvMin!=null)OB.delta=(OB.cvMax-OB.cvMin)*1000;
+ $('cel').innerHTML=celdasVista();$('celn').textContent='';$('ccraw').textContent='';
  $('lb').innerHTML=['soc','auton','pot','tamb','vel','modelo','fabr'].map(fila).join('');
  $('lc').innerHTML=['ecar','ptipo','marcha','fuel'].map(fila).join('');
  $('lt').innerHTML=fila('tamb');
@@ -57,7 +55,7 @@ function grafica(){var k=$('sel').value,p=H.filter(function(s){return typeof s[k
 window.rx=function(e){
  if(e.t==='estado'){est={c:e.c};estado();return}
  if(e.t==='v'){D[e.k]=e;cuando=Date.now()}
- else if(e.t==='bleest'){$('obdst').textContent=T('buscando')}else if(e.t==='ble'){var ml=$('btlist')._macs||{};if(!ml[e.m]){ml[e.m]=1;$('btlist').insertAdjacentHTML('beforeend',btItem(e.n,e.m,'ble'))}}else if(e.t==='blefin'){$('obdst').textContent=$('btlist').children.length?'':T('sinhall')}else if(e.t==='blepem'){$('obdst').textContent=T('blepem')}else if(e.t==='blepok'){buscaAdaptadores()}else if(e.t==='blepno'){$('obdst').textContent=T('blepno')}else if(e.t==='obdestado'){$('obdst').textContent=T(e.c==='conectando'?'conectandoBt':'leyendoBt')}else if(e.t==='obdlog'){var _p=$('obdlog');_p.textContent+=e.l+'\n';_p.scrollTop=_p.scrollHeight}else if(e.t==='obd'){OB[e.k]=e.v}else if(e.t==='obdfin'){$('obdst').textContent=e.hay?T('obdok').replace('{n}',e.hay):T('obdvacio');renderObd()}else if(e.t==='obderr'){$('obdst').textContent=T('obderrm').replace('{m}',e.m||'')}else if(e.t==='upd'){UP=e;var b=$('bUp'),d=$('bUpD'),r=$('upr');b.disabled=false;var ins=$('bUpI');if(e.hay){r.textContent=T('uphay').replace('{v}',e.vn);d.hidden=false;d.textContent=T('updesc').replace('{v}',e.vn);ins.hidden=false;ins.textContent=T('instnow')}else{r.textContent=T('upday').replace('{v}',e.vn);d.hidden=true;ins.hidden=true}}else if(e.t==='instest'){$('upr').textContent=T('instbaja')}else if(e.t==='instok'){$('upr').textContent=T('instabre')}else if(e.t==='instperm'){$('upr').textContent=T('instpermm')}else if(e.t==='insterr'){$('upr').textContent=T('insterrm').replace('{m}',e.m||'')}else if(e.t==='updok'){$('upr').textContent=T('upok').replace('{n}',e.nombre);$('bUpD').hidden=true;$('bUpD').disabled=false}else if(e.t==='upderr'){$('upr').textContent=T('uperr').replace('{m}',e.m||'');$('bUp').disabled=false;$('bUpD').disabled=false}else if(e.t==='cc'){CC=e}else if(e.t==='finsdk'){acabada=true;est={c:'fin',ok:1,mal:0,nc:CC&&CC.hay||0};estado();var hh={t:Date.now()};GRA.forEach(function(k){hh[k]=val(k)});H.push(hh);if(H.length>1500)H.shift()}else if(e.t==='celdas')C=e;
+ else if(e.t==='bleest'){$('obdst').textContent=T('buscando')}else if(e.t==='ble'){var ml=$('btlist')._macs||{};if(!ml[e.m]){ml[e.m]=1;$('btlist').insertAdjacentHTML('beforeend',btItem(e.n,e.m,'ble'))}}else if(e.t==='blefin'){$('obdst').textContent=$('btlist').children.length?'':T('sinhall')}else if(e.t==='blepem'){$('obdst').textContent=T('blepem')}else if(e.t==='blepok'){buscaAdaptadores()}else if(e.t==='blepno'){$('obdst').textContent=T('blepno')}else if(e.t==='obdestado'){$('obdst').textContent=T(e.c==='conectando'?'conectandoBt':'leyendoBt')}else if(e.t==='obdlog'){var _p=$('obdlog');_p.textContent+=e.l+'\n';_p.scrollTop=_p.scrollHeight}else if(e.t==='obd'){OB[e.k]=e.v}else if(e.t==='obdfin'){$('obdst').textContent=e.hay?T('obdok').replace('{n}',e.hay):T('obdvacio');renderObd()}else if(e.t==='obdscanfin'){$('obdst').textContent=T('scanfin')}else if(e.t==='obderr'){$('obdst').textContent=T('obderrm').replace('{m}',e.m||'')}else if(e.t==='upd'){UP=e;var b=$('bUp'),d=$('bUpD'),r=$('upr');b.disabled=false;var ins=$('bUpI');if(e.hay){r.textContent=T('uphay').replace('{v}',e.vn);d.hidden=false;d.textContent=T('updesc').replace('{v}',e.vn);ins.hidden=false;ins.textContent=T('instnow')}else{r.textContent=T('upday').replace('{v}',e.vn);d.hidden=true;ins.hidden=true}}else if(e.t==='instest'){$('upr').textContent=T('instbaja')}else if(e.t==='instok'){$('upr').textContent=T('instabre')}else if(e.t==='instperm'){$('upr').textContent=T('instpermm')}else if(e.t==='insterr'){$('upr').textContent=T('insterrm').replace('{m}',e.m||'')}else if(e.t==='updok'){$('upr').textContent=T('upok').replace('{n}',e.nombre);$('bUpD').hidden=true;$('bUpD').disabled=false}else if(e.t==='upderr'){$('upr').textContent=T('uperr').replace('{m}',e.m||'');$('bUp').disabled=false;$('bUpD').disabled=false}else if(e.t==='cc'){CC=e}else if(e.t==='finsdk'){acabada=true;est={c:'fin',ok:1,mal:0,nc:CC&&CC.hay||0};estado();var hh={t:Date.now()};GRA.forEach(function(k){hh[k]=val(k)});H.push(hh);if(H.length>1500)H.shift()}else if(e.t==='celdas')C=e;
  else if(e.t==='coche'){ID=e;modelo();sistema();return}
  else if(e.t==='error'){est={c:e.c,err:1};estado();$('bDx').hidden=false;datos();return}
  else if(e.t==='fin'){if(!e.nc)C=null;acabada=true;est={c:'fin',ok:e.ok,mal:e.mal,nc:e.nc};estado();var h={t:Date.now()};GRA.forEach(function(k){h[k]=val(k)});H.push(h);if(H.length>1500)H.shift()}
@@ -95,6 +93,26 @@ function renderObd(){
  $('obdcel').innerHTML='<div class="tar"><button><span class="t">'+onom('cvMax')+'</span><b class="hi">'+otxt('cvMax')+'</b>'+cn('cvMaxIdx')+'</button><button><span class="t">'+onom('cvMin')+'</span><b class="lo">'+otxt('cvMin')+'</b>'+cn('cvMinIdx')+'</button><button><span class="t">'+onom('cvAvg')+'</span><b>'+otxt('cvAvg')+'</b></button><button><span class="t">'+onom('delta')+'</span><b>'+otxt('delta')+'</b></button></div>';
  $('obdls').innerHTML=['sohLeg','tambObd','socAvg','socMin','socMax','tMax','tMin','tInlet','tOutlet','remEner','v12'].map(function(k){return '<div><dt>'+onom(k)+'</dt><dd>'+otxt(k)+'</dd></div>'}).join('')}
 function sistema(){$('ls').innerHTML=[['sver',SIS.version+' ('+SIS.codigo+')'],['spk',SIS.paquete],['scar',coche()],['sdis',SIS.equipo],['sand',SIS.android],['swv',SIS.webview],['span',innerWidth+' × '+innerHeight]].map(function(x){return '<div><dt>'+T(x[0])+'</dt><dd>'+String(x[1]).replace(/[&<]/g,'')+'</dd></div>'}).join('')}
+function nivelSalud(){
+ var soh=OB.soh==null?null:OB.soh,d=(OB.cvMax!=null&&OB.cvMin!=null)?Math.round((OB.cvMax-OB.cvMin)*1000):null;
+ if(soh==null&&d==null)return null;
+ var n=4;
+ if(soh!=null){if(soh<80)n=Math.min(n,1);else if(soh<90)n=Math.min(n,2);else if(soh<95)n=Math.min(n,3)}
+ if(d!=null){if(d>50)n=Math.min(n,1);else if(d>25)n=Math.min(n,2);else if(d>10)n=Math.min(n,3)}
+ return {soh:soh,d:d,n:n}}
+var VCLS=['','bad','warn','ok','ok'],VTXT=['','vRev','vVig','vBuena','vExc'];
+function saludHero(){
+ var v=nivelSalud();
+ if(!v)return '<div class="hero vacio"><b>'+T('hsin')+'</b><span>'+T('hsin2')+'</span></div>';
+ var soh=v.soh!=null?num(v.soh,1)+' %':'\u2013',sub='';
+ if(v.d!=null)sub+='<span class="hdet">'+T('hdif').replace('{d}',v.d)+'</span>';
+ if(OB.cvMin!=null&&OB.cvMax!=null)sub+='<span class="hcel">'+T('celdas2')+' '+num(OB.cvMin,3)+'\u2013'+num(OB.cvMax,3)+' V</span>';
+ if(OB.socUser!=null)sub+='<span class="hsoc">'+T('carga')+' '+num(OB.socUser,1)+' %</span>';
+ return '<div class="hero '+VCLS[v.n]+'"><div class="hsoh"><span class="t">'+T('hsalud')+'</span><b>'+soh+'</b></div><div class="hinfo"><span class="vbadge">'+T(VTXT[v.n])+'</span>'+sub+'</div></div>'}
+function celdasVista(){
+ if(OB.cvMin==null&&OB.cvMax==null)return '<p class="nota">'+T('hsin2')+'</p>';
+ var v=nivelSalud(),head=v?'<div class="hero '+VCLS[v.n]+'"><div class="hinfo"><span class="vbadge">'+T(VTXT[v.n])+'</span>'+(v.d!=null?'<span class="hdet">'+T('hdif').replace('{d}',v.d)+'</span>':'')+'</div></div>':'';
+ return head+'<div class="tar" style="margin-top:.8rem"><button><span class="t">'+onom('cvMax')+'</span><b class="hi">'+otxt('cvMax')+'</b></button><button><span class="t">'+onom('cvMin')+'</span><b class="lo">'+otxt('cvMin')+'</b></button><button><span class="t">'+onom('delta')+'</span><b>'+otxt('delta')+'</b></button><button><span class="t">'+T('carga')+'</span><b>'+(OB.socUser!=null?num(OB.socUser,1)+'<i>%</i>':'\u2013')+'</b></button></div><p class="nota" style="margin-top:.8rem">'+T('celpercel')+'</p>'}
 function diagnostico(){if(!window.App)return;$('secDx').hidden=false;$('dx').textContent='…';setTimeout(function(){$('dx').textContent=App.diagnostico()},30);pag='av';pagina();datos();$('secDx').scrollIntoView({block:'start'})}
 function registro(){$('reg').textContent=window.App?App.registro():''}
 function limpia(){D={};C=null;H=[];acabada=false;cuando=null}
@@ -128,8 +146,9 @@ $('bUp').onclick=function(){if(!window.App){$('upr').textContent=T('upbusca');re
 function btItem(n,m,tipo){return '<button class="btdev" data-m="'+m+'" data-tipo="'+tipo+'" data-n="'+(n||'').replace(/"/g,'')+'">'+(n||m)+' \u00b7 '+m+' \u00b7 '+(tipo==='ble'?T('tipoBle'):T('tipoSpp'))+'</button>'}
 function buscaAdaptadores(){if(!window.App){$('obdst').textContent=T('sinapp');return}$('obddev').textContent='';var macs={};var html='';try{JSON.parse(App.dispositivosBt()).forEach(function(d){if(!macs[d.m]){macs[d.m]=1;html+=btItem(d.n,d.m,'spp')}})}catch(e){}$('btlist').innerHTML=html;$('btlist')._macs=macs;$('obdst').textContent=T('buscando');if(App.buscaBle)App.buscaBle()}
 $('bBt').onclick=buscaAdaptadores;
-$('btlist').onclick=function(e){var b=e.target.closest?e.target.closest('.btdev'):null;if(!b)return;BT={m:b.getAttribute('data-m'),n:b.getAttribute('data-n'),tipo:b.getAttribute('data-tipo')};$('obddev').textContent=T('elegido')+': '+BT.n+' ('+(BT.tipo==='ble'?T('tipoBle'):T('tipoSpp'))+')';$('bObd').disabled=false;[].forEach.call($('btlist').children,function(x){x.style.outline=x===b?'2px solid var(--a,#00b3a4)':''})};
+$('btlist').onclick=function(e){var b=e.target.closest?e.target.closest('.btdev'):null;if(!b)return;BT={m:b.getAttribute('data-m'),n:b.getAttribute('data-n'),tipo:b.getAttribute('data-tipo')};$('obddev').textContent=T('elegido')+': '+BT.n+' ('+(BT.tipo==='ble'?T('tipoBle'):T('tipoSpp'))+')';$('bObd').disabled=false;if($('bCel'))$('bCel').disabled=false;[].forEach.call($('btlist').children,function(x){x.style.outline=x===b?'2px solid var(--a,#00b3a4)':''})};
 $('bObd').onclick=function(){if(!window.App||!BT)return;OB={};$('obdtar').innerHTML='';$('obdcel').innerHTML='';$('obdls').innerHTML='';$('obdlog').textContent='';$('obdst').textContent=T('conectandoBt');App.leeObd(BT.m,BT.tipo||'spp')};
+if($('bCel'))$('bCel').onclick=function(){if(!window.App||!BT||!App.escaneaCeldas)return;$('obdlog').textContent='';$('obdst').textContent=T('conectandoBt');App.escaneaCeldas(BT.m,BT.tipo||'spp')};
 $('bUpI').onclick=function(){if(!window.App||!UP||!UP.apk)return;$('upr').textContent=T('instbaja');App.instalaActualiza(UP.apk)};
 $('bUpD').onclick=function(){if(!window.App||!UP||!UP.apk)return;$('bUpD').disabled=true;$('upr').textContent=T('upbajando');var nom='LeapBat-SOH-v'+UP.vn+'.apk';App.descargaActualiza(UP.apk,nom)};
 function ir(p){pag=p;abierto={};pagina();datos();scrollTo(0,0)}
