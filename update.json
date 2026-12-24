@@ -1,11 +1,11 @@
 {
-  "codigo": 25,
-  "version": "0.25",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.25.apk",
+  "codigo": 26,
+  "version": "0.26",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.26.apk",
   "notas": {
-    "es": "Resumen con veredicto de salud (SoH + diferencia entre celdas), escáner de celdas para el detalle celda a celda, y mejor diseño en móvil.",
-    "en": "Summary with a health verdict (SoH + cell spread), a cell scanner for per-cell detail, and a better phone layout.",
-    "pt": "Resumo com veredicto de saúde (SoH + diferença entre células), scanner de células e melhor layout no telemóvel.",
-    "zh": "带健康结论的摘要（SoH + 电芯压差）、电芯扫描功能，以及更好的手机布局。"
+    "es": "Arregla el solape en la pestaña Celdas, Resumen más equilibrado, botón «Conectar al último» y escaneo Bluetooth más rápido.",
+    "en": "Fixes the overlap on the Cells tab, a tidier Summary, a «Connect to last» button and faster Bluetooth scanning.",
+    "pt": "Corrige a sobreposição no separador Células, Resumo mais equilibrado, botão «Ligar ao último» e scan Bluetooth mais rápido.",
+    "zh": "修复电芯页重叠，摘要更整洁，新增「连接上次」按钮，蓝牙扫描更快。"
   }
 }
