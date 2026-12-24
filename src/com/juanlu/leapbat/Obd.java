@@ -128,25 +128,36 @@ public final class Obd {
     /** Mantiene viva la sesión de diagnóstico (tester present). */
     public void testerPresent() { try { manda("3E00", 1500); } catch (Exception e) {} }
 
-    /** DIDs candidatos para el array completo de celdas (a confirmar escaneando el coche). */
-    public static final String[] CELDAS_CAND = {
-        "220200","220201","220202","220203","220204","220205","220206","220207","22020A","22020B",
-        "2201A0","2201AB","2201AC","2201AD","2201B0","2201B1","2201B2","2201B3","2201B4","2201B5",
-        "2201B6","2201B7","2201B8","2201C0","2201C1","2201C2","2201C3","220240","220241","220250",
-        "2202B0","22023F"
-    };
+    /** Rangos a barrer buscando TODOS los datos de la batería (base DID, de lo a hi inclusive). */
+    public static final int[][] BARRIDO = { {0x2201, 0x00, 0xFF}, {0x2202, 0x00, 0x7F} };
 
-    /** Escanea DIDs buscando el que devuelve todas las celdas. Apunta tamaño en bytes de cada respuesta. */
-    public void escaneaCeldas(Paso log) {
-        try { manda("ATCAF1", 1500); } catch (Exception e) {}
-        for (String d : CELDAS_CAND) {
-            try {
-                String r = manda(d, 4000);
-                String h = r.toUpperCase().replaceAll("[^0-9A-F]", "");
-                if (log != null) log.linea(d + " (" + (h.length() / 2) + "B) -> " + r);
-            } catch (Exception e) { if (log != null) log.linea(d + " -> error"); }
+    /** Barrido completo: prueba cada DID del rango y apunta SOLO los que devuelven datos (respuesta 62..). */
+    public static void barrido(Lector l, Paso log) {
+        try { l.cmd("ATCAF1", 1500); } catch (Exception e) {}
+        int hit = 0;
+        for (int[] r : BARRIDO) {
+            if (log != null) log.linea("\u2014 barriendo " + String.format("%04X", r[0]) + "xx \u2014");
+            for (int i = r[1]; i <= r[2]; i++) {
+                String did = String.format("%04X%02X", r[0], i);
+                try {
+                    String resp = l.cmd(did, 1600);
+                    String h = resp.toUpperCase().replaceAll("[^0-9A-F]", "");
+                    if (h.contains("62" + did.substring(2))) {
+                        hit++;
+                        if (log != null) log.linea(did + " (" + (h.length() / 2) + "B) -> " + resp);
+                    }
+                } catch (Exception e) {}
+            }
         }
-        if (log != null) log.linea("=== FIN ESCANEO CELDAS ===");
+        if (log != null) log.linea("=== FIN BARRIDO (" + hit + " con datos) ===");
+    }
+
+    /** Un transporte que sabe mandar un comando crudo y devolver la respuesta (SPP o BLE). */
+    public interface Lector { String cmd(String comando, int msTimeout) throws Exception; }
+
+    /** Barrido completo por este transporte (SPP). */
+    public void escaneaCeldas(Paso log) {
+        barrido(new Lector() { public String cmd(String c, int ms) throws Exception { return manda(c, ms); } }, log);
     }
 
     /** Lee un parámetro: devuelve el valor ya escalado, o NaN si no hay respuesta válida. */

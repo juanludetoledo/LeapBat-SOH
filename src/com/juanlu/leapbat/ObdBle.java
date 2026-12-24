@@ -148,17 +148,9 @@ public final class ObdBle {
         } catch (Exception e) { return Double.NaN; }
     }
 
-    /** Escanea DIDs candidatos buscando el array completo de celdas (apunta bytes de cada respuesta). */
+    /** Barrido completo por BLE: apunta todos los DID que devuelven datos. */
     public void escaneaCeldas(Obd.Paso log) {
-        try { manda("ATCAF1", 1500); } catch (Exception e) {}
-        for (String d : Obd.CELDAS_CAND) {
-            try {
-                String r = manda(d, 4000);
-                String h = r.toUpperCase().replaceAll("[^0-9A-F]", "");
-                if (log != null) log.linea(d + " (" + (h.length() / 2) + "B) -> " + r);
-            } catch (Exception e) { if (log != null) log.linea(d + " -> error"); }
-        }
-        if (log != null) log.linea("=== FIN ESCANEO CELDAS ===");
+        Obd.barrido(new Obd.Lector() { public String cmd(String c, int ms) throws Exception { return manda(c, ms); } }, log);
     }
 
     /** Vacía cualquier notificación pendiente. */

@@ -1,11 +1,11 @@
 {
-  "codigo": 26,
-  "version": "0.26",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.26.apk",
+  "codigo": 27,
+  "version": "0.27",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.27.apk",
   "notas": {
-    "es": "Arregla el solape en la pestaña Celdas, Resumen más equilibrado, botón «Conectar al último» y escaneo Bluetooth más rápido.",
-    "en": "Fixes the overlap on the Cells tab, a tidier Summary, a «Connect to last» button and faster Bluetooth scanning.",
-    "pt": "Corrige a sobreposição no separador Células, Resumo mais equilibrado, botão «Ligar ao último» e scan Bluetooth mais rápido.",
-    "zh": "修复电芯页重叠，摘要更整洁，新增「连接上次」按钮，蓝牙扫描更快。"
+    "es": "Barrido completo del OBD: mapea todos los datos de la batería que expone el coche.",
+    "en": "Full OBD sweep: maps every battery value the car exposes.",
+    "pt": "Varrimento completo do OBD: mapeia todos os dados da bateria.",
+    "zh": "完整 OBD 扫描：映射车辆暴露的所有电池数据。"
   }
 }
