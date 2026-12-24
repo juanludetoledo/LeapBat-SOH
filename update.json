@@ -1,11 +1,11 @@
 {
-  "codigo": 23,
-  "version": "0.23",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.23.apk",
+  "codigo": 24,
+  "version": "0.24",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.24.apk",
   "notas": {
-    "es": "SOH del C10 por OBD (PID 015B) calibrado con la lectura real (~96%). En otros C10 puede necesitar ajuste.",
-    "en": "C10 SOH over OBD (PID 015B) calibrated to the real reading (~96%). May need adjusting on other C10s.",
-    "pt": "SOH do C10 por OBD (PID 015B) calibrado com a leitura real (~96%). Noutros C10 pode precisar de ajuste.",
-    "zh": "C10 通过 OBD（PID 015B）读取 SOH，已按实测值（约 96%）校准。其他 C10 可能需微调。"
+    "es": "Perfil B05: SoH, celdas, tensión de pack y temperaturas reales por OBD (cabecera 722). En el C10 el modo fabricante sigue bloqueado.",
+    "en": "B05 profile: real SoH, cells, pack voltage and temperatures over OBD (header 722). On the C10 the manufacturer mode stays blocked.",
+    "pt": "Perfil B05: SoH, células, tensão de pack e temperaturas reais por OBD (cabeçalho 722). No C10 o modo do fabricante continua bloqueado.",
+    "zh": "B05 配置：通过 OBD（722 头）读取真实 SoH、电芯、电池组电压和温度。C10 的厂商模式仍被封锁。"
   }
 }

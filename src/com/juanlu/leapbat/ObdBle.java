@@ -111,16 +111,13 @@ public final class ObdBle {
         Thread.sleep(300); drena();
         if (log != null) log.linea("ATZ -> " + manda("ATZ", 3000));
         Thread.sleep(700); drena();
-        if (log != null) log.linea("ATI -> " + manda("ATI", 2000));
-        for (String cmd : new String[]{"ATE0","ATL0","ATS0","ATH0","ATSP6","ATCAF1","ATAT1","ATSTFF","ATSH722"}) {
+        // Inicio ELM del perfil B05 (confirmado): cabeceras ON, CAN 11bit/500k, cabecera 722.
+        for (String cmd : new String[]{"ATE0","ATL0","ATS0","ATH1","ATSP6","ATST19","ATAT0","ATSH722"}) {
             String r = manda(cmd, 2500);
             if (log != null) log.linea(cmd + " -> " + r);
         }
         // Prueba de enlace OBD estándar: si el coche contesta a 0100 (aunque sea negativo), el enlace va bien.
         if (log != null) log.linea("0100 (prueba OBD) -> " + manda("0100", 3500));
-        // Abrir sesión de diagnóstico extendida: muchas BMS solo dejan leer mode 22 dentro de sesión.
-        if (log != null) log.linea("1003 (sesion ext.) -> " + manda("1003", 3000));
-        if (log != null) log.linea("3E00 (tester) -> " + manda("3E00", 2000));
     }
 
     /** Lee valores OBD legislados (funcional 7DF) que SÍ pasan la pasarela: SOH (015B) y temp. ambiente (0146). */
@@ -144,7 +141,8 @@ public final class ObdBle {
         try {
             String r = manda(p.did, 3000);
             if (log != null) log.linea(p.did + " -> " + r);
-            return Obd.escala(p, Obd.extrae(r, p.did));
+            Double raw = Obd.parseTodo(r, "62" + p.did.substring(2));
+            return raw == null ? Double.NaN : raw * p.mul / p.div;
         } catch (Exception e) { return Double.NaN; }
     }
 
