@@ -1,11 +1,11 @@
 {
-  "codigo": 30,
-  "version": "0.30",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.30.apk",
+  "codigo": 31,
+  "version": "0.31",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.31.apk",
   "notas": {
-    "es": "Conecta una vez y mantiene la conexión abierta: las relecturas son instantáneas. Botón Desconectar, reconexión automática si se cae y refresco de caché BLE para enganchar mejor.",
-    "en": "Connects once and keeps the link open: re-reads are instant. Disconnect button, auto-reconnect if it drops, and BLE cache refresh for better pairing.",
-    "pt": "Liga uma vez e mantém a ligação: releituras instantâneas. Botão Desligar, reconexão automática e refresh da cache BLE.",
-    "zh": "连接一次并保持：重新读取瞬间完成。新增断开按钮、断线自动重连，并刷新BLE缓存以更易连接。"
+    "es": "Modo despertar: reintenta la conexión en bucle hasta enganchar el adaptador, con botón Parar para cortar cuando quieras.",
+    "en": "Wake mode: keeps retrying the connection in a loop until it catches the adapter, with a Stop button.",
+    "pt": "Modo despertar: tenta ligar em ciclo até apanhar o adaptador, com botão Parar.",
+    "zh": "唤醒模式：循环重试直到连上适配器，带停止按钮。"
   }
 }

@@ -38,6 +38,7 @@ public class MainActivity extends Activity {
     private String informe = "";
     private volatile LectorBat vivo;          // conexión OBD abierta que se reutiliza entre lecturas
     private volatile String devVivo;              // "mac;tipo" de la conexión viva
+    private volatile boolean quiereObd;           // modo despertar: seguir reintentando hasta conectar
     private final Object obdLock = new Object();   // serializa las operaciones OBD
     private final class Tarea extends Thread implements Lector.Salida {
         final boolean seguido;
@@ -656,6 +657,7 @@ public class MainActivity extends Activity {
 
         /** Lee la batería por el adaptador OBD-Bluetooth (tipo "ble" o "spp"). */
         @JavascriptInterface public void leeObd(final String mac, final String tipo) {
+            quiereObd = true;
             new Thread(new Runnable() { @Override public void run() { synchronized (obdLock) {
                 final int[] hay = {0};
                 final Obd.Paso log = new Obd.Paso() { @Override public void linea(String s) {
@@ -666,10 +668,20 @@ public class MainActivity extends Activity {
                     boolean reusar = clave.equals(devVivo) && vivo != null;
                     if (!reusar) {
                         cierraVivo();
-                        aJs("{\"t\":\"obdestado\",\"c\":\"conectando\"}");
-                        LectorBat o = "ble".equals(tipo) ? new ObdBle(MainActivity.this) : new Obd();
-                        o.conectar(mac, log);
-                        vivo = o; devVivo = clave;
+                        // Modo despertar: sigue reintentando hasta conectar o hasta que el usuario pulse Parar.
+                        int intento = 0;
+                        while (quiereObd && vivo == null && intento < 12) {
+                            intento++;
+                            aJs("{\"t\":\"obdintento\",\"n\":" + intento + "}");
+                            try {
+                                LectorBat o = "ble".equals(tipo) ? new ObdBle(MainActivity.this) : new Obd();
+                                o.conectar(mac, log);
+                                vivo = o; devVivo = clave;
+                            } catch (Exception e) { cierraVivo(); }
+                            if (vivo != null || !quiereObd) break;
+                            for (int s = 0; s < 2 && quiereObd; s++) Thread.sleep(1000);
+                        }
+                        if (vivo == null) { aJs("{\"t\":\"obdcancel\",\"parado\":" + (!quiereObd) + "}"); return; }
                     }
                     aJs("{\"t\":\"obdestado\",\"c\":\"leyendo\"}");
                     try {
@@ -690,12 +702,16 @@ public class MainActivity extends Activity {
                 } catch (Exception e) {
                     cierraVivo();
                     aJs("{\"t\":\"obderr\",\"m\":\"" + jsonEsc(e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName()) + "\"}");
-                }
+                } finally { quiereObd = false; }
             } } }, "obd").start();
         }
 
+        /** Corta el modo despertar (deja de reintentar). */
+        @JavascriptInterface public void paraObd() { quiereObd = false; }
+
         /** Cierra la conexión OBD abierta (para liberar el adaptador). */
         @JavascriptInterface public void desconectaObd() {
+            quiereObd = false;
             new Thread(new Runnable() { @Override public void run() { synchronized (obdLock) {
                 cierraVivo();
                 aJs("{\"t\":\"obddesc\"}");
