@@ -307,6 +307,23 @@ public class MainActivity extends Activity {
             } }, "export-sdk").start();
             return;
         }
+        if (q == 72 && r == RESULT_OK && i != null && i.getData() != null) {
+            final android.net.Uri src = i.getData();
+            new Thread(new Runnable() { @Override public void run() {
+                try {
+                    java.io.File dst = ApkProvider.fichero(MainActivity.this);
+                    InputStream in = getContentResolver().openInputStream(src);
+                    if (in == null) throw new IOException("no se pudo abrir el archivo");
+                    java.io.FileOutputStream out = new java.io.FileOutputStream(dst);
+                    try { byte[] b = new byte[8192]; int c; while ((c = in.read(b)) > 0) out.write(b, 0, c); }
+                    finally { out.close(); in.close(); }
+                    lanzaInstalador();
+                } catch (Exception e) {
+                    aJs("{\"t\":\"insterr\",\"m\":\"" + jsonEsc(e.getMessage() != null ? e.getMessage() : "No se pudo leer el archivo") + "\"}");
+                }
+            } }, "copiaapk").start();
+            return;
+        }
         if (q != 1 || r != RESULT_OK || i == null || i.getData() == null) return;
         try {
             OutputStream o = getContentResolver().openOutputStream(i.getData());
@@ -746,6 +763,20 @@ public class MainActivity extends Activity {
         }
 
         /** Descarga la nueva versión a la caché y lanza el instalador de Android (sin USB). */
+        /** Abre el explorador de archivos para elegir un APK y lo instala (método Vivaldi, pero dentro de la app). */
+        @JavascriptInterface public void elegirApk() {
+            runOnUiThread(new Runnable() { @Override public void run() {
+                try {
+                    Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+                    i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/vnd.android.package-archive", "application/octet-stream"});
+                    startActivityForResult(i, 72);
+                } catch (Exception e) {
+                    try { startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), 72); }
+                    catch (Exception e2) { aJs("{\"t\":\"insterr\",\"m\":\"" + jsonEsc("No hay explorador de archivos en este equipo") + "\"}"); }
+                }
+            } });
+        }
+
         @JavascriptInterface public void instalaActualiza(final String url) {
             new Thread(new Runnable() { @Override public void run() {
                 try {

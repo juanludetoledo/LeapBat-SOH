@@ -154,6 +154,7 @@ if($('bDesc'))$('bDesc').onclick=function(){if(window.App&&App.desconectaObd)App
 if($('bPara'))$('bPara').onclick=function(){if(window.App&&App.paraObd)App.paraObd()};
 $('bUpI').onclick=function(){if(!window.App||!UP||!UP.apk)return;$('upr').textContent=T('instbaja');App.instalaActualiza(UP.apk)};
 $('bUpD').onclick=function(){if(!window.App||!UP||!UP.apk)return;$('bUpD').disabled=true;$('upr').textContent=T('upbajando');var nom='LeapBat-SOH-v'+UP.vn+'.apk';App.descargaActualiza(UP.apk,nom)};
+if($('bFile'))$('bFile').onclick=function(){if(window.App&&App.elegirApk){$('upr').textContent=T('instelige');App.elegirApk()}else{$('upr').textContent=T('upbusca')}};
 function ir(p){pag=p;abierto={};pagina();datos();scrollTo(0,0)}
 $('bC').onclick=function(){ir('mo')};$('bO').onclick=function(){ir('res')};
 $('mMod').onclick=function(e){var m=e.target.getAttribute('data-m');if(m===null)return;if(m!==MOD)BAT_KWH='';MOD=m;guarda();if(!$('secBat').hidden)$('secBat').scrollIntoView({block:'nearest'})};
