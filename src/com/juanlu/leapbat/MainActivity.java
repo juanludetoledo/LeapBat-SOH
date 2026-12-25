@@ -688,7 +688,7 @@ public class MainActivity extends Activity {
                         cierraVivo();
                         // Modo despertar: sigue reintentando hasta conectar o hasta que el usuario pulse Parar.
                         int intento = 0;
-                        while (quiereObd && vivo == null && intento < 12) {
+                        while (quiereObd && vivo == null && intento < 5) {
                             intento++;
                             aJs("{\"t\":\"obdintento\",\"n\":" + intento + "}");
                             try {

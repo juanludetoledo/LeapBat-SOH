@@ -1,11 +1,11 @@
 {
-  "codigo": 36,
-  "version": "0.36",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.36.apk",
+  "codigo": 37,
+  "version": "0.37",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.37.apk",
   "notas": {
-    "es": "Conexión más fiable: añade un respiro entre escanear y conectar (evita el error 133 de Android justo tras localizar el adaptador) y vuelve a 3 intentos.",
-    "en": "More reliable connection: adds a pause between scanning and connecting (avoids Android error 133) and restores 3 attempts.",
-    "pt": "Ligação mais fiável: adiciona uma pausa entre procurar e ligar (evita o erro 133) e volta a 3 tentativas.",
-    "zh": "连接更可靠：扫描与连接之间加入间隔（避免安卓133错误），并恢复为3次尝试。"
+    "es": "Encuentra mejor el adaptador: un único escaneo largo en vez de muchos cortos (el Vgate se anuncia poco y Android penaliza escanear a ráfagas). Y el texto deja claro que el PIN solo hace falta desde el móvil, no desde el coche.",
+    "en": "Finds the adapter better: one long scan instead of many short ones. Text clarifies the PIN is only needed from a phone, not in the car.",
+    "pt": "Encontra melhor o adaptador: um único scan longo em vez de muitos curtos. O texto esclarece que o PIN só é preciso no telemóvel.",
+    "zh": "更易找到适配器：改为一次长扫描。文字说明 PIN 仅在手机上需要。"
   }
 }
