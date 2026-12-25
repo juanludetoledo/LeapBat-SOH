@@ -617,8 +617,9 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void buscaActualiza() {
             new Thread(new Runnable() { @Override public void run() {
                 try {
-                    java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(URL_UPD).openConnection();
+                    java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(URL_UPD + "?t=" + System.currentTimeMillis()).openConnection();
                     c.setInstanceFollowRedirects(true); c.setConnectTimeout(12000); c.setReadTimeout(12000);
+                    c.setUseCaches(false); c.setRequestProperty("Cache-Control", "no-cache");
                     if (c.getResponseCode() != 200) throw new IOException("HTTP " + c.getResponseCode());
                     java.io.BufferedReader br = new java.io.BufferedReader(new java.io.InputStreamReader(c.getInputStream(), "UTF-8"));
                     StringBuilder sb = new StringBuilder(); String ln; while ((ln = br.readLine()) != null) sb.append(ln).append('\n'); br.close(); c.disconnect();

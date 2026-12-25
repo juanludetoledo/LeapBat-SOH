@@ -1,11 +1,11 @@
 {
-  "codigo": 33,
-  "version": "0.33",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.33.apk",
+  "codigo": 34,
+  "version": "0.34",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.34.apk",
   "notas": {
-    "es": "Nuevo botón «Instalar desde archivo» en Acerca de: abre el explorador del equipo y instala el APK que elijas, sin pasar por el navegador.",
-    "en": "New «Install from file» button in About: opens the file browser and installs the APK you pick, no browser needed.",
-    "pt": "Novo botão «Instalar de ficheiro» em Acerca de: abre o explorador e instala o APK escolhido.",
-    "zh": "关于页新增「从文件安装」按钮：打开文件浏览器并安装所选 APK。"
+    "es": "El modo despertar ahora escanea sin filtro y encuentra el adaptador de forma fiable. Además, la búsqueda de actualizaciones ya no usa caché: las nuevas versiones aparecen al instante.",
+    "en": "Wake mode now scans without a filter and finds the adapter reliably. Update checks no longer use cache, so new versions appear instantly.",
+    "pt": "O modo despertar agora procura sem filtro e encontra o adaptador de forma fiável. As atualizações já não usam cache.",
+    "zh": "唤醒模式现在不带过滤扫描，可靠地找到适配器。更新检查不再使用缓存。"
   }
 }

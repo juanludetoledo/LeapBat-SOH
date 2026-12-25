@@ -119,12 +119,10 @@ public final class ObdBle implements LectorBat {
                 if (d != null && d.getAddress() != null && objetivo.equals(d.getAddress().toUpperCase())) { found[0] = d; l.countDown(); }
             }
         };
-        java.util.List<android.bluetooth.le.ScanFilter> filtros = new java.util.ArrayList<>();
-        try { filtros.add(new android.bluetooth.le.ScanFilter.Builder().setDeviceAddress(mac).build()); }
-        catch (Exception e) { filtros = null; }
+        // Escaneamos SIN filtro (el filtro por MAC no funciona en algunas pantallas) y comparamos la MAC a mano.
         android.bluetooth.le.ScanSettings st = new android.bluetooth.le.ScanSettings.Builder()
                 .setScanMode(android.bluetooth.le.ScanSettings.SCAN_MODE_LOW_LATENCY).build();
-        try { sc.startScan(filtros, st, cb2); l.await(ms, TimeUnit.MILLISECONDS); }
+        try { sc.startScan(null, st, cb2); l.await(ms, TimeUnit.MILLISECONDS); }
         catch (Exception e) {} finally { try { sc.stopScan(cb2); } catch (Exception e) {} }
         return found[0];
     }
