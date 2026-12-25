@@ -38,7 +38,7 @@ Con un adaptador **OBD-II Bluetooth** enchufado al coche, lee a fondo la BMS:
 
 ## 🛒 Qué necesitas para el modo OBD
 
-Un **adaptador OBD-II Bluetooth con chip ELM327** (Bluetooth clásico, no solo BLE). Son baratos (unos **10–15 €**). Valen, por ejemplo:
+Un **adaptador OBD-II Bluetooth con chip ELM327**. Suelen costar **entre 15 y 50 €**. Valen tanto los **BLE (Bluetooth 4.0)** como los **clásicos**. Por ejemplo:
 
 - **Vgate iCar Pro BLE 4.0** ✅ (el recomendado y probado con esta app)
 - **Vgate iCar Pro** (Bluetooth 3.0 / clásico)
@@ -54,16 +54,21 @@ El conector **OBD-II** del Leapmotor está **abajo a la izquierda del salpicader
 
 ## 📖 Cómo leer la batería por OBD
 
-1. **Empareja** el adaptador: enciende el coche, enchufa el ELM327 al OBD y, en los **ajustes de Bluetooth** (del coche o del móvil/tablet donde uses la app), empareja el adaptador. El PIN suele ser **1234** o **0000**.
-2. Abre LeapBat-SOH y ve a la pestaña **OBD**.
-3. Pulsa **Elegir adaptador** y selecciónalo de la lista.
-4. Pulsa **Leer por OBD**.
+Enciende el coche y enchufa el ELM327 al conector **OBD-II**.
 
-Los adaptadores **BLE no hace falta emparejarlos** en los ajustes: aparecen al pulsar **Buscar adaptador**. La primera vez la app pedirá **permiso de ubicación** (Android lo exige para buscar por Bluetooth); acéptalo y vuelve a pulsar Buscar. Los adaptadores **clásicos** sí se emparejan antes en los ajustes de Bluetooth (PIN 1234/0000).
+**Desde la pantalla del coche (recomendado):**
+1. Abre LeapBat-SOH → pestaña **OBD**.
+2. Pulsa **Buscar adaptador** (o **Conectar al último** si ya lo usaste) y elígelo de la lista — normalmente el que pone **IOS-Vlink (BLE)**.
+3. Pulsa **Leer por OBD**.
+
+Desde el coche **no hace falta contraseña ni emparejarlo** en los ajustes: el adaptador **se selecciona desde la propia app**. La primera vez te pedirá **permiso de ubicación** (Android lo exige para buscar por Bluetooth); acéptalo y vuelve a pulsar Buscar.
+
+**Desde un móvil o tablet Android:**
+Primero **empareja** el adaptador en los **ajustes de Bluetooth** del teléfono (el PIN suele ser **1234** o **0000**). Luego abre la app → **OBD** → elígelo → **Leer por OBD**. Desde el móvil obtienes **los mismos datos de batería** (SOH, celdas, pack, temperaturas, SoC); lo único que no sale en el móvil es la **autonomía, potencia y modelo**, que los da el sistema interno del coche.
+
+> ⚠️ El adaptador solo admite **una conexión a la vez**. Para leer desde el coche, el móvil no puede estar conectado al adaptador a la vez (apaga su Bluetooth o "olvida" el adaptador en el teléfono). Y con el móvil, ponte **dentro del coche**: la señal BLE no llega bien desde fuera.
 
 Verás el **SOH** en grande, la rejilla de **celdas** (máx/mín/media y cuál es la más floja) y el resto de datos. Debajo queda un **registro en bruto** por si algún valor hay que ajustar.
-
-> 💡 La app corre en la **pantalla del coche** y también en un **móvil o tablet** Android. Si el Bluetooth del coche no quiere emparejarse con el adaptador, úsala desde el móvil.
 
 ---
 
@@ -103,9 +108,9 @@ App experimental, de uso personal y para la comunidad. Solo **lee** información
 
 ### LeapBat-SOH — English
 
-Native app to read your Leapmotor's battery health **on the car's screen**. **Without any adapter** it shows dashboard data (charge, range, power, model). **With a cheap OBD-II Bluetooth adapter (ELM327, ~€10–15)** it reads **SOH, cell max/min/average, cell spread, temperatures, pack voltage and current** from the BMS.
+Native app to read your Leapmotor's battery health **on the car's screen**. **Without any adapter** it shows dashboard data (charge, range, power, model). **With a cheap OBD-II Bluetooth adapter (ELM327, ~€15–50)** it reads **SOH, cell max/min/average, cell spread, temperatures and pack voltage** from the BMS.
 
-Use OBD mode: pair the ELM327 in Bluetooth settings (PIN 1234/0000), open the **OBD** tab → **Choose adapter** → **Read via OBD**. Runs on the car screen and on an Android phone/tablet.
+Use OBD mode: open the **OBD** tab → **Find adapter** (or **Connect to last**) → pick it (usually **IOS-Vlink, BLE**) → **Read via OBD**. From the **car screen** you just pick it in the app — no pairing or PIN. From a **phone/tablet**, pair the ELM327 in Bluetooth settings first (PIN 1234/0000); you get the same battery data there. The adapter allows **one connection at a time**.
 
 Install: download the latest APK from [`/apk`](apk), copy to a USB drive, open from the car's file manager. Support: [Ko-fi](https://ko-fi.com/juanludetoledo) · [PayPal](https://paypal.me/Juanludetoledo)
 
