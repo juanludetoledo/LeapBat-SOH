@@ -1,11 +1,11 @@
 {
-  "codigo": 38,
-  "version": "0.38",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.38.apk",
+  "codigo": 39,
+  "version": "0.39",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.39.apk",
   "notas": {
-    "es": "Detalle: el aviso mientras busca ya es genérico («el OBD2 Bluetooth se anuncia poco»), vale para cualquier marca de adaptador, no solo Vgate.",
-    "en": "The searching message is now generic («the OBD2 Bluetooth advertises rarely»), for any adapter brand.",
-    "pt": "A mensagem de procura é agora genérica, para qualquer marca de adaptador.",
-    "zh": "搜索提示改为通用（适用于任何品牌适配器）。"
+    "es": "Busca la actualización por la API de GitHub, que no tiene la caché de 5 minutos del CDN: a partir de ahora las versiones nuevas aparecen al instante.",
+    "en": "Checks for updates via the GitHub API (no 5-minute CDN cache): new versions now appear instantly.",
+    "pt": "Procura atualizações pela API do GitHub (sem a cache de 5 min): as versões novas aparecem já.",
+    "zh": "通过 GitHub API 检查更新（无 5 分钟 CDN 缓存）：新版本即时出现。"
   }
 }

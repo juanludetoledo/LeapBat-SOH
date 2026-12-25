@@ -288,6 +288,8 @@ public class MainActivity extends Activity {
     private static final String[] PKS_SDK = {"com.leapmotor.autosdk.server", "com.leapmotor.system", "com.leapmotor.carcontrol", "com.leapmotor.iotdevices"};
 
     static final String URL_UPD = "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/update.json";
+    // La API de GitHub no pasa por el CDN de 5 min de raw: así la nueva versión se ve al instante.
+    static final String URL_UPD_API = "https://api.github.com/repos/juanludetoledo/LeapBat-SOH/contents/update.json";
     private volatile String dlUrl, dlNombre;
 
     @Override protected void onActivityResult(int q, int r, Intent i) {
@@ -617,9 +619,12 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void buscaActualiza() {
             new Thread(new Runnable() { @Override public void run() {
                 try {
-                    java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(URL_UPD + "?t=" + System.currentTimeMillis()).openConnection();
+                    java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(URL_UPD_API).openConnection();
                     c.setInstanceFollowRedirects(true); c.setConnectTimeout(12000); c.setReadTimeout(12000);
-                    c.setUseCaches(false); c.setRequestProperty("Cache-Control", "no-cache");
+                    c.setUseCaches(false);
+                    c.setRequestProperty("Accept", "application/vnd.github.raw");
+                    c.setRequestProperty("User-Agent", "LeapBat-SOH");
+                    c.setRequestProperty("Cache-Control", "no-cache");
                     if (c.getResponseCode() != 200) throw new IOException("HTTP " + c.getResponseCode());
                     java.io.BufferedReader br = new java.io.BufferedReader(new java.io.InputStreamReader(c.getInputStream(), "UTF-8"));
                     StringBuilder sb = new StringBuilder(); String ln; while ((ln = br.readLine()) != null) sb.append(ln).append('\n'); br.close(); c.disconnect();
