@@ -132,7 +132,7 @@ public final class ObdBle implements LectorBat {
         if (a == null) throw new Exception("Este equipo no tiene Bluetooth");
         if (!a.isEnabled()) throw new Exception("El Bluetooth está apagado");
         // Modo despertar: primero BUSCAMOS ese adaptador por BLE (su MAC). Solo intentamos cuando se anuncia.
-        if (log != null) log.linea("Buscando el adaptador\u2026 (el Vgate se anuncia poco, puede tardar)");
+        if (log != null) log.linea("Buscando el adaptador OBD\u2026 (el OBD2 Bluetooth se anuncia poco, puede tardar)");
         BluetoothDevice encontrado = buscaPorMac(a, mac, 18000);
         if (encontrado != null) { if (log != null) log.linea("Adaptador localizado por BLE, conectando\u2026"); }
         else { if (log != null) log.linea("No se anuncia todav\u00eda; intento directo\u2026"); encontrado = a.getRemoteDevice(mac); }

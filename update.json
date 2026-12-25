@@ -1,11 +1,11 @@
 {
-  "codigo": 37,
-  "version": "0.37",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.37.apk",
+  "codigo": 38,
+  "version": "0.38",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.38.apk",
   "notas": {
-    "es": "Encuentra mejor el adaptador: un único escaneo largo en vez de muchos cortos (el Vgate se anuncia poco y Android penaliza escanear a ráfagas). Y el texto deja claro que el PIN solo hace falta desde el móvil, no desde el coche.",
-    "en": "Finds the adapter better: one long scan instead of many short ones. Text clarifies the PIN is only needed from a phone, not in the car.",
-    "pt": "Encontra melhor o adaptador: um único scan longo em vez de muitos curtos. O texto esclarece que o PIN só é preciso no telemóvel.",
-    "zh": "更易找到适配器：改为一次长扫描。文字说明 PIN 仅在手机上需要。"
+    "es": "Detalle: el aviso mientras busca ya es genérico («el OBD2 Bluetooth se anuncia poco»), vale para cualquier marca de adaptador, no solo Vgate.",
+    "en": "The searching message is now generic («the OBD2 Bluetooth advertises rarely»), for any adapter brand.",
+    "pt": "A mensagem de procura é agora genérica, para qualquer marca de adaptador.",
+    "zh": "搜索提示改为通用（适用于任何品牌适配器）。"
   }
 }
