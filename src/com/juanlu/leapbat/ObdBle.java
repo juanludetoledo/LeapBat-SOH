@@ -132,17 +132,19 @@ public final class ObdBle implements LectorBat {
         if (a == null) throw new Exception("Este equipo no tiene Bluetooth");
         if (!a.isEnabled()) throw new Exception("El Bluetooth está apagado");
         // Modo despertar: primero BUSCAMOS ese adaptador por BLE (su MAC). Solo intentamos cuando se anuncia.
-        BluetoothDevice encontrado = buscaPorMac(a, mac, 9000);
+        BluetoothDevice encontrado = buscaPorMac(a, mac, 6000);
         if (encontrado != null) { if (log != null) log.linea("Adaptador localizado por BLE, conectando\u2026"); }
         else { if (log != null) log.linea("No se anuncia todav\u00eda; intento directo\u2026"); encontrado = a.getRemoteDevice(mac); }
         final BluetoothDevice dev = encontrado;
+        // RESPIRO tras parar el escaneo: conectar justo después provoca el error 133. Esto es lo que lo arregla.
+        Thread.sleep(800);
         // connectGatt SIEMPRE en el hilo principal: lanzarlo desde un hilo secundario provoca el error 133.
         final android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
         Exception ultimo = null;
-        for (int intento = 1; intento <= 2; intento++) {
+        for (int intento = 1; intento <= 3; intento++) {
             listo = new CountDownLatch(1);
             fallo = null; chWrite = null; chNotify = null; rx.clear();
-            final boolean paciente = (intento == 2); // último intento: autoConnect=true (más paciente)
+            final boolean paciente = (intento == 3); // último intento: autoConnect=true (más paciente)
             main.post(new Runnable() { public void run() {
                 try { gatt = dev.connectGatt(ctx, paciente, cb, BluetoothDevice.TRANSPORT_LE); }
                 catch (Exception e) { fallo = e.getMessage(); listo.countDown(); }
@@ -152,7 +154,7 @@ public final class ObdBle implements LectorBat {
             else { ultimo = null; break; } // conectado y listo
             final BluetoothGatt gg = gatt; gatt = null;
             main.post(new Runnable() { public void run() { try { if (gg != null) { gg.disconnect(); gg.close(); } } catch (Exception e) {} } });
-            if (intento < 2) { if (log != null) log.linea("Reintentando conexión BLE\u2026"); Thread.sleep(600); }
+            if (intento < 3) { if (log != null) log.linea("Reintentando conexión BLE\u2026"); Thread.sleep(900); }
         }
         if (ultimo != null) throw ultimo;
         // El canal ya está: limpiamos ruido inicial y reseteamos con calma.

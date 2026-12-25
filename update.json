@@ -1,11 +1,11 @@
 {
-  "codigo": 35,
-  "version": "0.35",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.35.apk",
+  "codigo": 36,
+  "version": "0.36",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.36.apk",
   "notas": {
-    "es": "Arreglado: al reabrir la app ya no se queda pegado el explorador de archivos tras instalar. Vuelve directa a la app.",
-    "en": "Fixed: reopening the app no longer gets stuck on the file explorer after installing.",
-    "pt": "Corrigido: reabrir a app já não fica preso no explorador de ficheiros após instalar.",
-    "zh": "修复：安装后重新打开应用不再卡在文件浏览器。"
+    "es": "Conexión más fiable: añade un respiro entre escanear y conectar (evita el error 133 de Android justo tras localizar el adaptador) y vuelve a 3 intentos.",
+    "en": "More reliable connection: adds a pause between scanning and connecting (avoids Android error 133) and restores 3 attempts.",
+    "pt": "Ligação mais fiável: adiciona uma pausa entre procurar e ligar (evita o erro 133) e volta a 3 tentativas.",
+    "zh": "连接更可靠：扫描与连接之间加入间隔（避免安卓133错误），并恢复为3次尝试。"
   }
 }
