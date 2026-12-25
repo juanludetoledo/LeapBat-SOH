@@ -105,20 +105,24 @@ public final class ObdBle {
         BluetoothAdapter a = BluetoothAdapter.getDefaultAdapter();
         if (a == null) throw new Exception("Este equipo no tiene Bluetooth");
         if (!a.isEnabled()) throw new Exception("El Bluetooth está apagado");
-        BluetoothDevice d = a.getRemoteDevice(mac);
-        // Hasta 3 intentos: el BLE de Android suele fallar el 1.º (error 133) aunque el adaptador esté bien.
+        final BluetoothDevice dev = a.getRemoteDevice(mac);
+        // connectGatt SIEMPRE en el hilo principal: lanzarlo desde un hilo secundario provoca el error 133.
+        final android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
         Exception ultimo = null;
         for (int intento = 1; intento <= 3; intento++) {
             listo = new CountDownLatch(1);
             fallo = null; chWrite = null; chNotify = null; rx.clear();
-            try {
-                gatt = d.connectGatt(ctx, false, cb, BluetoothDevice.TRANSPORT_LE);
-                if (!listo.await(10, TimeUnit.SECONDS)) ultimo = new Exception("No respondió el adaptador BLE (tiempo agotado)");
-                else if (fallo != null) ultimo = new Exception(fallo);
-                else { ultimo = null; break; } // conectado y listo
-            } catch (Exception e) { ultimo = e; }
-            try { if (gatt != null) { gatt.disconnect(); gatt.close(); gatt = null; } } catch (Exception e) {}
-            if (intento < 3) { if (log != null) log.linea("Reintentando conexión BLE (" + intento + "/3)\u2026"); Thread.sleep(700); }
+            final boolean paciente = (intento == 3); // último intento: autoConnect=true (más paciente)
+            main.post(new Runnable() { public void run() {
+                try { gatt = dev.connectGatt(ctx, paciente, cb, BluetoothDevice.TRANSPORT_LE); }
+                catch (Exception e) { fallo = e.getMessage(); listo.countDown(); }
+            } });
+            if (!listo.await(paciente ? 20 : 10, TimeUnit.SECONDS)) ultimo = new Exception("No respondió el adaptador BLE (tiempo agotado)");
+            else if (fallo != null) ultimo = new Exception(fallo);
+            else { ultimo = null; break; } // conectado y listo
+            final BluetoothGatt gg = gatt; gatt = null;
+            main.post(new Runnable() { public void run() { try { if (gg != null) { gg.disconnect(); gg.close(); } } catch (Exception e) {} } });
+            if (intento < 3) { if (log != null) log.linea("Reintentando conexión BLE (" + intento + "/3)\u2026"); Thread.sleep(800); }
         }
         if (ultimo != null) throw ultimo;
         // El canal ya está: limpiamos ruido inicial y reseteamos con calma.
