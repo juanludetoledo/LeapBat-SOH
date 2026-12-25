@@ -1,11 +1,11 @@
 {
-  "codigo": 34,
-  "version": "0.34",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.34.apk",
+  "codigo": 35,
+  "version": "0.35",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.35.apk",
   "notas": {
-    "es": "El modo despertar ahora escanea sin filtro y encuentra el adaptador de forma fiable. Además, la búsqueda de actualizaciones ya no usa caché: las nuevas versiones aparecen al instante.",
-    "en": "Wake mode now scans without a filter and finds the adapter reliably. Update checks no longer use cache, so new versions appear instantly.",
-    "pt": "O modo despertar agora procura sem filtro e encontra o adaptador de forma fiável. As atualizações já não usam cache.",
-    "zh": "唤醒模式现在不带过滤扫描，可靠地找到适配器。更新检查不再使用缓存。"
+    "es": "Arreglado: al reabrir la app ya no se queda pegado el explorador de archivos tras instalar. Vuelve directa a la app.",
+    "en": "Fixed: reopening the app no longer gets stuck on the file explorer after installing.",
+    "pt": "Corrigido: reabrir a app já não fica preso no explorador de ficheiros após instalar.",
+    "zh": "修复：安装后重新打开应用不再卡在文件浏览器。"
   }
 }
