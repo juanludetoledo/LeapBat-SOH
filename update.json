@@ -1,11 +1,11 @@
 {
-  "codigo": 29,
-  "version": "0.29",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.29.apk",
+  "codigo": 30,
+  "version": "0.30",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.30.apk",
   "notas": {
-    "es": "Conexión BLE lanzada en el hilo principal para evitar el error 133, con un tercer intento en modo paciente.",
-    "en": "BLE connection launched on the main thread to avoid error 133, with a patient third attempt.",
-    "pt": "Ligação BLE no thread principal para evitar o erro 133, com terceira tentativa paciente.",
-    "zh": "蓝牙连接改在主线程发起以避免133错误，第三次尝试采用耐心模式。"
+    "es": "Conecta una vez y mantiene la conexión abierta: las relecturas son instantáneas. Botón Desconectar, reconexión automática si se cae y refresco de caché BLE para enganchar mejor.",
+    "en": "Connects once and keeps the link open: re-reads are instant. Disconnect button, auto-reconnect if it drops, and BLE cache refresh for better pairing.",
+    "pt": "Liga uma vez e mantém a ligação: releituras instantâneas. Botão Desligar, reconexão automática e refresh da cache BLE.",
+    "zh": "连接一次并保持：重新读取瞬间完成。新增断开按钮、断线自动重连，并刷新BLE缓存以更易连接。"
   }
 }

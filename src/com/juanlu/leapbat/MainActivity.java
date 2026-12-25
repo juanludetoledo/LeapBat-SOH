@@ -36,6 +36,9 @@ public class MainActivity extends Activity {
     private final ArrayDeque<String> registro = new ArrayDeque<String>();
     private Tarea tarea;
     private String informe = "";
+    private volatile LectorBat vivo;          // conexión OBD abierta que se reutiliza entre lecturas
+    private volatile String devVivo;              // "mac;tipo" de la conexión viva
+    private final Object obdLock = new Object();   // serializa las operaciones OBD
     private final class Tarea extends Thread implements Lector.Salida {
         final boolean seguido;
         volatile boolean parar;
@@ -393,6 +396,20 @@ public class MainActivity extends Activity {
         } });
     }
 
+    /** Cierra la conexión OBD viva, si la hay. */
+    private void cierraVivo() {
+        try { if (vivo != null) vivo.cerrar(); } catch (Exception e) {}
+        vivo = null; devVivo = null;
+    }
+
+    /** Lee todos los parámetros de la batería por la conexión dada. */
+    private void leeTodo(LectorBat o, Obd.Paso log, int[] hay) {
+        int i = 0;
+        for (Obd.P p : Obd.PARAMS) { if (i++ % 6 == 0) o.testerPresent(); emiteObd(p.clave, o.lee(p, log), hay); }
+        double[] leg = o.leeLegislado(log);
+        emiteObd("sohLeg", leg[0], hay); emiteObd("tambObd", leg[1], hay);
+    }
+
     private void emiteObd(String clave, double v, int[] hay) {
         if (Double.isNaN(v)) aJs("{\"t\":\"obd\",\"k\":\"" + clave + "\",\"v\":null}");
         else { hay[0]++; aJs("{\"t\":\"obd\",\"k\":\"" + clave + "\",\"v\":" + v + "}"); }
@@ -639,35 +656,50 @@ public class MainActivity extends Activity {
 
         /** Lee la batería por el adaptador OBD-Bluetooth (tipo "ble" o "spp"). */
         @JavascriptInterface public void leeObd(final String mac, final String tipo) {
-            new Thread(new Runnable() { @Override public void run() {
+            new Thread(new Runnable() { @Override public void run() { synchronized (obdLock) {
                 final int[] hay = {0};
                 final Obd.Paso log = new Obd.Paso() { @Override public void linea(String s) {
                     aJs("{\"t\":\"obdlog\",\"l\":\"" + jsonEsc(s) + "\"}");
                 } };
                 try {
-                    aJs("{\"t\":\"obdestado\",\"c\":\"conectando\"}");
-                    if ("ble".equals(tipo)) {
-                        ObdBle o = new ObdBle(MainActivity.this);
-                        try { o.conectar(mac, log); aJs("{\"t\":\"obdestado\",\"c\":\"leyendo\"}");
-                            int i = 0;
-                            for (Obd.P p : Obd.PARAMS) { if (i++ % 6 == 0) o.testerPresent(); emiteObd(p.clave, o.lee(p, log), hay); }
-                            double[] leg = o.leeLegislado(log);
-                            emiteObd("sohLeg", leg[0], hay); emiteObd("tambObd", leg[1], hay);
-                        } finally { o.cerrar(); }
-                    } else {
-                        Obd o = new Obd();
-                        try { o.conectar(mac, log); aJs("{\"t\":\"obdestado\",\"c\":\"leyendo\"}");
-                            int i = 0;
-                            for (Obd.P p : Obd.PARAMS) { if (i++ % 6 == 0) o.testerPresent(); emiteObd(p.clave, o.lee(p, log), hay); }
-                            double[] leg = o.leeLegislado(log);
-                            emiteObd("sohLeg", leg[0], hay); emiteObd("tambObd", leg[1], hay);
-                        } finally { o.cerrar(); }
+                    String clave = mac + ";" + tipo;
+                    boolean reusar = clave.equals(devVivo) && vivo != null;
+                    if (!reusar) {
+                        cierraVivo();
+                        aJs("{\"t\":\"obdestado\",\"c\":\"conectando\"}");
+                        LectorBat o = "ble".equals(tipo) ? new ObdBle(MainActivity.this) : new Obd();
+                        o.conectar(mac, log);
+                        vivo = o; devVivo = clave;
                     }
-                    aJs("{\"t\":\"obdfin\",\"hay\":" + hay[0] + "}");
+                    aJs("{\"t\":\"obdestado\",\"c\":\"leyendo\"}");
+                    try {
+                        leeTodo(vivo, log, hay);
+                        if (hay[0] == 0 && reusar) throw new Exception("reconectar"); // conexión reutilizada caída
+                    } catch (Exception lec) {
+                        cierraVivo();
+                        if (log != null) log.linea("Reconectando\u2026");
+                        aJs("{\"t\":\"obdestado\",\"c\":\"conectando\"}");
+                        LectorBat o = "ble".equals(tipo) ? new ObdBle(MainActivity.this) : new Obd();
+                        o.conectar(mac, log);
+                        vivo = o; devVivo = clave;
+                        hay[0] = 0;
+                        aJs("{\"t\":\"obdestado\",\"c\":\"leyendo\"}");
+                        leeTodo(vivo, log, hay);
+                    }
+                    aJs("{\"t\":\"obdfin\",\"hay\":" + hay[0] + ",\"vivo\":true}");
                 } catch (Exception e) {
+                    cierraVivo();
                     aJs("{\"t\":\"obderr\",\"m\":\"" + jsonEsc(e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName()) + "\"}");
                 }
-            } }, "obd").start();
+            } } }, "obd").start();
+        }
+
+        /** Cierra la conexión OBD abierta (para liberar el adaptador). */
+        @JavascriptInterface public void desconectaObd() {
+            new Thread(new Runnable() { @Override public void run() { synchronized (obdLock) {
+                cierraVivo();
+                aJs("{\"t\":\"obddesc\"}");
+            } } }, "desc").start();
         }
 
         /** Escanea DIDs candidatos para localizar el array completo de celdas (log en pantalla). */
@@ -676,20 +708,23 @@ public class MainActivity extends Activity {
                 final Obd.Paso log = new Obd.Paso() { @Override public void linea(String s) {
                     aJs("{\"t\":\"obdlog\",\"l\":\"" + jsonEsc(s) + "\"}");
                 } };
+                synchronized (obdLock) {
                 try {
-                    aJs("{\"t\":\"obdestado\",\"c\":\"conectando\"}");
-                    if ("ble".equals(tipo)) {
-                        ObdBle o = new ObdBle(MainActivity.this);
-                        try { o.conectar(mac, log); aJs("{\"t\":\"obdestado\",\"c\":\"leyendo\"}"); o.escaneaCeldas(log); }
-                        finally { o.cerrar(); }
-                    } else {
-                        Obd o = new Obd();
-                        try { o.conectar(mac, log); aJs("{\"t\":\"obdestado\",\"c\":\"leyendo\"}"); o.escaneaCeldas(log); }
-                        finally { o.cerrar(); }
+                    String clave = mac + ";" + tipo;
+                    if (!(clave.equals(devVivo) && vivo != null)) {
+                        cierraVivo();
+                        aJs("{\"t\":\"obdestado\",\"c\":\"conectando\"}");
+                        LectorBat o = "ble".equals(tipo) ? new ObdBle(MainActivity.this) : new Obd();
+                        o.conectar(mac, log);
+                        vivo = o; devVivo = clave;
                     }
+                    aJs("{\"t\":\"obdestado\",\"c\":\"leyendo\"}");
+                    vivo.escaneaCeldas(log);
                     aJs("{\"t\":\"obdscanfin\"}");
                 } catch (Exception e) {
+                    cierraVivo();
                     aJs("{\"t\":\"obderr\",\"m\":\"" + jsonEsc(e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName()) + "\"}");
+                }
                 }
             } }, "scan").start();
         }

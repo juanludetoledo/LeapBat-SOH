@@ -12,7 +12,8 @@ import java.util.UUID;
  * Habla con la ECU de la BMS (cabecera 722) con servicio UDS 0x22 (ReadDataByIdentifier).
  * Perfil B05 confirmado. SOLO LECTURA (servicio 0x22). En el C10 el modo 22 est\u00e1 bloqueado -> se usa leeLegislado.
  */
-public final class Obd {
+public final class Obd implements LectorBat {
+
     public static final UUID SPP = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB");
 
     /** Un parámetro de la BMS: clave, DID (hex), nº de bytes, byte inicial, con signo, escala, unidad. */

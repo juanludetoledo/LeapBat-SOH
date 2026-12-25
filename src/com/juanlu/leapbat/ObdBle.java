@@ -21,7 +21,7 @@ import java.util.concurrent.TimeUnit;
  * Descubre una característica de escritura y otra de notificación (sirve para los ELM327 BLE
  * habituales: servicios FFE0/FFE1, FFF0/FFF1-FFF2, 18F0...). SOLO LECTURA (UDS servicio 0x22).
  */
-public final class ObdBle {
+public final class ObdBle implements LectorBat {
     private static final UUID CCCD = UUID.fromString("00002902-0000-1000-8000-00805F9B34FB");
     // Servicios "serie sobre BLE" conocidos de los ELM327, por orden de preferencia.
     private static final String[] SERV_SERIE = {"ffe0", "fff0", "18f0", "ffe5"};
@@ -61,7 +61,7 @@ public final class ObdBle {
 
     private final BluetoothGattCallback cb = new BluetoothGattCallback() {
         @Override public void onConnectionStateChange(BluetoothGatt g, int status, int nuevo) {
-            if (nuevo == BluetoothGatt.STATE_CONNECTED) g.discoverServices();
+            if (nuevo == BluetoothGatt.STATE_CONNECTED) { refresca(g); g.discoverServices(); }
             else if (nuevo == BluetoothGatt.STATE_DISCONNECTED) { if (chNotify == null) { fallo = "Se desconectó antes de descubrir servicios"; listo.countDown(); } }
         }
         @Override public void onServicesDiscovered(BluetoothGatt g, int status) {
@@ -93,6 +93,11 @@ public final class ObdBle {
             byte[] v = c.getValue(); if (v != null && v.length > 0) rx.offer(v);
         }
     };
+
+    /** Limpia la caché de servicios GATT (método oculto por reflexión): mejora mucho el enganche tras un corte. */
+    private void refresca(BluetoothGatt g) {
+        try { java.lang.reflect.Method m = g.getClass().getMethod("refresh"); if (m != null) m.invoke(g); } catch (Exception e) {}
+    }
 
     private void escoge(BluetoothGattCharacteristic c) {
         int pr = c.getProperties();
