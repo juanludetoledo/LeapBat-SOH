@@ -53,7 +53,7 @@ public final class ObdBle {
     private BluetoothGatt gatt;
     private BluetoothGattCharacteristic chWrite, chNotify;
     private final LinkedBlockingQueue<byte[]> rx = new LinkedBlockingQueue<byte[]>();
-    private final CountDownLatch listo = new CountDownLatch(1);
+    private volatile CountDownLatch listo = new CountDownLatch(1);
     private volatile CountDownLatch latchWrite;
     private volatile String fallo;
 
@@ -106,9 +106,21 @@ public final class ObdBle {
         if (a == null) throw new Exception("Este equipo no tiene Bluetooth");
         if (!a.isEnabled()) throw new Exception("El Bluetooth está apagado");
         BluetoothDevice d = a.getRemoteDevice(mac);
-        gatt = d.connectGatt(ctx, false, cb, BluetoothDevice.TRANSPORT_LE);
-        if (!listo.await(12, TimeUnit.SECONDS)) throw new Exception("No respondió el adaptador BLE (tiempo agotado)");
-        if (fallo != null) throw new Exception(fallo);
+        // Hasta 3 intentos: el BLE de Android suele fallar el 1.º (error 133) aunque el adaptador esté bien.
+        Exception ultimo = null;
+        for (int intento = 1; intento <= 3; intento++) {
+            listo = new CountDownLatch(1);
+            fallo = null; chWrite = null; chNotify = null; rx.clear();
+            try {
+                gatt = d.connectGatt(ctx, false, cb, BluetoothDevice.TRANSPORT_LE);
+                if (!listo.await(10, TimeUnit.SECONDS)) ultimo = new Exception("No respondió el adaptador BLE (tiempo agotado)");
+                else if (fallo != null) ultimo = new Exception(fallo);
+                else { ultimo = null; break; } // conectado y listo
+            } catch (Exception e) { ultimo = e; }
+            try { if (gatt != null) { gatt.disconnect(); gatt.close(); gatt = null; } } catch (Exception e) {}
+            if (intento < 3) { if (log != null) log.linea("Reintentando conexión BLE (" + intento + "/3)\u2026"); Thread.sleep(700); }
+        }
+        if (ultimo != null) throw ultimo;
         // El canal ya está: limpiamos ruido inicial y reseteamos con calma.
         Thread.sleep(300); drena();
         if (log != null) log.linea("ATZ -> " + manda("ATZ", 3000));
