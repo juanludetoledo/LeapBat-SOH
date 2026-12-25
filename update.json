@@ -1,11 +1,11 @@
 {
-  "codigo": 31,
-  "version": "0.31",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.31.apk",
+  "codigo": 32,
+  "version": "0.32",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.32.apk",
   "notas": {
-    "es": "Modo despertar: reintenta la conexión en bucle hasta enganchar el adaptador, con botón Parar para cortar cuando quieras.",
-    "en": "Wake mode: keeps retrying the connection in a loop until it catches the adapter, with a Stop button.",
-    "pt": "Modo despertar: tenta ligar em ciclo até apanhar o adaptador, com botão Parar.",
-    "zh": "唤醒模式：循环重试直到连上适配器，带停止按钮。"
+    "es": "El modo despertar ahora escanea buscando tu adaptador por su dirección y lo engancha en cuanto se anuncia. Funciona con cualquier adaptador: si cambias de aparato, solo vuelve a elegirlo en Buscar adaptador.",
+    "en": "Wake mode now scans for your adapter by its address and grabs it as soon as it advertises. Works with any adapter; if you switch, just pick it again in Find adapter.",
+    "pt": "O modo despertar agora procura o teu adaptador pela morada e liga-o assim que se anuncia.",
+    "zh": "唤醒模式现在按地址扫描你的适配器，一旦广播就立即连接。"
   }
 }
