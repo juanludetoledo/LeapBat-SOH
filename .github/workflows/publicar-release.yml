@@ -1,0 +1,35 @@
+name: Publicar release
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Leer version de update.json
+        id: v
+        run: |
+          VER=$(grep -oP '"version"[[:space:]]*:[[:space:]]*"\K[^"]+' update.json)
+          echo "ver=$VER" >> "$GITHUB_OUTPUT"
+          echo "apk=apk/LeapBat-SOH-v${VER}.apk" >> "$GITHUB_OUTPUT"
+          if [ ! -f "apk/LeapBat-SOH-v${VER}.apk" ]; then echo "::error::No existe apk/LeapBat-SOH-v${VER}.apk"; exit 1; fi
+
+      - name: Publicar en Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.v.outputs.ver }}
+          name: LeapBat-SOH v${{ steps.v.outputs.ver }}
+          files: ${{ steps.v.outputs.apk }}
+          make_latest: true
+          body: |
+            APK de la version ${{ steps.v.outputs.ver }}.
+
+            Descarga el .apk de "Assets" aqui abajo, copialo a un USB y abrelo con el gestor de archivos del coche, o usa "Buscar actualizacion" dentro de la app.
