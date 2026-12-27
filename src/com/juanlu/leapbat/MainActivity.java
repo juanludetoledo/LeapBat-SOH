@@ -422,6 +422,13 @@ public class MainActivity extends Activity {
         vivo = null; devVivo = null;
     }
 
+    /** Abre los ajustes de Bluetooth del sistema para emparejar un adaptador Classic con su PIN. */
+    private void abreAjustes() {
+        runOnUiThread(new Runnable() { @Override public void run() {
+            try { startActivity(new Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS)); } catch (Exception e) {}
+        } });
+    }
+
     /** Lee todos los parámetros de la batería por la conexión dada. */
     private void leeTodo(LectorBat o, Obd.Paso log, int[] hay) {
         int i = 0;
@@ -657,6 +664,22 @@ public class MainActivity extends Activity {
         /** Lista de adaptadores Bluetooth emparejados (JSON). */
         @JavascriptInterface public String dispositivosBt() { return Obd.emparejados(); }
 
+        /** Descubre adaptadores Bluetooth Classic cercanos, aunque no estén emparejados. */
+        @JavascriptInterface public void buscaClassic() {
+            new Thread(new Runnable() { @Override public void run() {
+                aJs("{\"t\":\"sppest\"}");
+                Obd.descubrir(MainActivity.this, 12000, new Obd.Encontrado() {
+                    @Override public void dispositivo(String n, String m) {
+                        aJs("{\"t\":\"spp\",\"n\":\"" + jsonEsc(n) + "\",\"m\":\"" + m + "\"}");
+                    }
+                });
+                aJs("{\"t\":\"sppfin\"}");
+            } }, "spp-scan").start();
+        }
+
+        /** Abre los ajustes de Bluetooth del sistema (para emparejar un Classic con su PIN). */
+        @JavascriptInterface public void abreAjustesBt() { abreAjustes(); }
+
         /** Escanea adaptadores BLE cercanos (pide permiso de ubicación si hace falta). */
         @JavascriptInterface public void buscaBle() {
             if (android.os.Build.VERSION.SDK_INT >= 23
@@ -700,6 +723,10 @@ public class MainActivity extends Activity {
                                 LectorBat o = "ble".equals(tipo) ? new ObdBle(MainActivity.this) : new Obd();
                                 o.conectar(mac, log);
                                 vivo = o; devVivo = clave;
+                            } catch (Obd.NecesitaEmparejar pe) {
+                                cierraVivo(); quiereObd = false; abreAjustes();
+                                aJs("{\"t\":\"obdpair\",\"m\":\"" + jsonEsc(pe.getMessage()) + "\"}");
+                                return;
                             } catch (Exception e) { cierraVivo(); }
                             if (vivo != null || !quiereObd) break;
                             for (int s = 0; s < 2 && quiereObd; s++) Thread.sleep(1000);

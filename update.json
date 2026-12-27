@@ -1,11 +1,11 @@
 {
-  "codigo": 39,
-  "version": "0.39",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.39.apk",
+  "codigo": 40,
+  "version": "0.40",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.40.apk",
   "notas": {
-    "es": "Busca la actualización por la API de GitHub, que no tiene la caché de 5 minutos del CDN: a partir de ahora las versiones nuevas aparecen al instante.",
-    "en": "Checks for updates via the GitHub API (no 5-minute CDN cache): new versions now appear instantly.",
-    "pt": "Procura atualizações pela API do GitHub (sem a cache de 5 min): as versões novas aparecem já.",
-    "zh": "通过 GitHub API 检查更新（无 5 分钟 CDN 缓存）：新版本即时出现。"
+    "es": "Ahora compatible con adaptadores Bluetooth Classic (ELM327 clásico), además de los BLE. Los aparatos clásicos aparecen aunque no estén emparejados, y la app te guía para emparejarlos con el PIN 1234 o 0000.",
+    "en": "Now compatible with Bluetooth Classic adapters (classic ELM327), in addition to BLE ones. Classic devices show up even if not paired, and the app guides you to pair them with PIN 1234 or 0000.",
+    "pt": "Agora compatível com adaptadores Bluetooth Classic (ELM327 clássico), além dos BLE. Os aparelhos clássicos aparecem mesmo sem emparelhar, e a app guia-te para os emparelhar com o PIN 1234 ou 0000.",
+    "zh": "现已兼容经典蓝牙适配器(经典 ELM327),除 BLE 外。经典设备即使未配对也会显示,应用会引导你用 PIN 1234 或 0000 进行配对。"
   }
 }

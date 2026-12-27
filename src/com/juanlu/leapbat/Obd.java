@@ -16,6 +16,48 @@ public final class Obd implements LectorBat {
 
     public static final UUID SPP = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB");
 
+    /** Se lanza cuando el adaptador Classic no está emparejado y hay que meter el PIN en Ajustes. */
+    public static final class NecesitaEmparejar extends Exception {
+        public NecesitaEmparejar(String m) { super(m); }
+    }
+
+    public interface Encontrado { void dispositivo(String nombre, String mac); }
+
+    /** Descubre adaptadores Bluetooth Classic cercanos (aunque no estén emparejados). */
+    public static void descubrir(android.content.Context ctx, int ms, final Encontrado cb) {
+        final BluetoothAdapter a = BluetoothAdapter.getDefaultAdapter();
+        if (a == null || !a.isEnabled()) return;
+        final java.util.HashSet<String> vistos = new java.util.HashSet<String>();
+        final java.util.concurrent.CountDownLatch fin = new java.util.concurrent.CountDownLatch(1);
+        final android.content.BroadcastReceiver rx = new android.content.BroadcastReceiver() {
+            @Override public void onReceive(android.content.Context c, android.content.Intent i) {
+                String acc = i.getAction();
+                if (BluetoothDevice.ACTION_FOUND.equals(acc)) {
+                    BluetoothDevice d = i.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+                    if (d == null || d.getAddress() == null || vistos.contains(d.getAddress())) return;
+                    vistos.add(d.getAddress());
+                    String n = d.getName();
+                    cb.dispositivo(n == null ? d.getAddress() : n, d.getAddress());
+                } else if (BluetoothAdapter.ACTION_DISCOVERY_FINISHED.equals(acc)) {
+                    fin.countDown();
+                }
+            }
+        };
+        android.content.IntentFilter f = new android.content.IntentFilter();
+        f.addAction(BluetoothDevice.ACTION_FOUND);
+        f.addAction(BluetoothAdapter.ACTION_DISCOVERY_FINISHED);
+        try {
+            ctx.registerReceiver(rx, f);
+            try { a.cancelDiscovery(); } catch (Exception e) {}
+            a.startDiscovery();
+            fin.await(ms, java.util.concurrent.TimeUnit.MILLISECONDS);
+        } catch (Exception e) { /* sin permiso o sin BT */ }
+        finally {
+            try { a.cancelDiscovery(); } catch (Exception e) {}
+            try { ctx.unregisterReceiver(rx); } catch (Exception e) {}
+        }
+    }
+
     /** Un parámetro de la BMS: clave, DID (hex), nº de bytes, byte inicial, con signo, escala, unidad. */
     public static final class P {
         public final String clave, did, unidad; public final int len, ini; public final boolean signo;
@@ -70,6 +112,22 @@ public final class Obd implements LectorBat {
         if (!a.isEnabled()) throw new Exception("El Bluetooth est\u00e1 apagado");
         try { a.cancelDiscovery(); } catch (Exception e) {}
         BluetoothDevice d = a.getRemoteDevice(mac);
+        // Bluetooth Classic: hay que emparejar primero. Android enseña el diálogo del PIN (normalmente 1234 o 0000).
+        if (d.getBondState() != BluetoothDevice.BOND_BONDED) {
+            if (log != null) {
+                log.linea("Adaptador Bluetooth Classic sin emparejar.");
+                log.linea("Android te pedirá el PIN: escribe 1234 (o 0000) y acepta.");
+            }
+            try { d.createBond(); } catch (Exception e) {}
+            long fin = System.currentTimeMillis() + 35000;
+            while (d.getBondState() != BluetoothDevice.BOND_BONDED && System.currentTimeMillis() < fin) {
+                try { Thread.sleep(500); } catch (InterruptedException ie) {}
+            }
+            if (d.getBondState() != BluetoothDevice.BOND_BONDED)
+                throw new NecesitaEmparejar("Empareja el adaptador en Ajustes > Bluetooth (PIN 1234 o 0000) y vuelve a conectar.");
+            if (log != null) log.linea("Emparejado. Conectando\u2026");
+            try { Thread.sleep(600); } catch (InterruptedException ie) {}
+        }
         try {
             sock = d.createRfcommSocketToServiceRecord(SPP);
             sock.connect();
