@@ -1,11 +1,11 @@
 {
-  "codigo": 55,
-  "version": "0.55",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.55.apk",
+  "codigo": 56,
+  "version": "0.56",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.56.apk",
   "notas": {
-    "es": "Auto-conexión mejorada: si recuerda tu último adaptador, conecta directo y rápido a ese (y lo despierta reintentando). Si no hay recordado o no aparece, busca y, si hay varios OBD cerca, te deja elegir el tuyo. Sigue intentándolo hasta conectar.",
-    "en": "Improved auto-connect: if it remembers your last adapter, it connects straight to it (and keeps waking it up). If there's none remembered, it scans and, if several OBDs are nearby, lets you pick yours. It keeps trying until connected.",
-    "pt": "Auto-ligação melhorada: se recorda o teu último adaptador, liga direto a esse (e desperta-o a tentar). Se não houver recordado, procura e, se houver vários OBD perto, deixa-te escolher o teu. Continua a tentar até ligar.",
-    "zh": "改进的自动连接:若记得你上次的适配器,直接快速连接(并不断唤醒)。若没有记录,则搜索;附近有多个 OBD 时让你选择自己的。会持续尝试直到连接。"
+    "es": "Se ve más grande el aviso «SOH no compatible en este coche» y el letrero de actualización disponible, para leerlos bien en la pantalla del coche.",
+    "en": "The «SOH not supported on this car» notice and the update banner are now bigger, easier to read on the car screen.",
+    "pt": "O aviso «SOH não compatível neste carro» e o letreiro de atualização agora são maiores, para ler bem no ecrã do carro.",
+    "zh": "「该车不支持 SOH」提示和更新横幅现在更大,方便在车机屏幕上阅读。"
   }
 }

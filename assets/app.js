@@ -102,7 +102,7 @@ function renderObd(){
  var sohv=ov('soh'),scls=col('soh',sohv);
  var bigCard=sohv!=null
    ?'<button class="g '+scls+'"><span class="t">'+onom('soh')+'</span><b>'+num(sohv,1)+'<i>%</i></b>'+bateria(ov('socUser'),scls,ov('current')>0.3)+'</button>'
-   :'<button class="g"><span class="t">'+onom('soh')+'</span><b style="font-size:.4em;opacity:.8;font-weight:600;line-height:1.3">'+T('sohnc')+'</b></button>';
+   :'<button class="g"><span class="t">'+onom('soh')+'</span><b style="font-size:.62em;opacity:.95;font-weight:700;line-height:1.35;margin-top:.3em">'+T('sohnc')+'</b></button>';
  $('obdtar').innerHTML=bigCard+card('socUser')+card('vpack')+card('current')+card('pot')+(ov('tAvg')!=null?card('tAvg'):card('tambObd'))+card('delta')+(sohv==null?'<p class="nota">'+T('sohncnota')+'</p>':'');
  function cn(k){return ov(k)==null?'':'<span class="x">'+T('celda')+' '+num(ov(k),0)+'</span>'}
  $('obdcel').innerHTML='<div class="tar"><button><span class="t">'+onom('cvMax')+'</span><b class="hi">'+otxt('cvMax')+'</b>'+cn('cvMaxIdx')+'</button><button><span class="t">'+onom('cvMin')+'</span><b class="lo">'+otxt('cvMin')+'</b>'+cn('cvMinIdx')+'</button><button><span class="t">'+onom('cvAvg')+'</span><b>'+otxt('cvAvg')+'</b></button><button><span class="t">'+onom('delta')+'</span><b>'+otxt('delta')+'</b></button></div>';
