@@ -1,11 +1,11 @@
 {
-  "codigo": 51,
-  "version": "0.51",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.51.apk",
+  "codigo": 52,
+  "version": "0.52",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.52.apk",
   "notas": {
-    "es": "Compatible con más adaptadores BLE: ahora también acepta los que usan canal de notificación tipo «indicate» (no solo «notify»), como algunos ELM327 BLE nuevos. Junto a la detección automática de protocolo, conecta con más conectores.",
-    "en": "Compatible with more BLE adapters: now also accepts those using an \u201cindicate\u201d notification channel (not just \u201cnotify\u201d), like some newer BLE ELM327s. With auto protocol detection, it connects to more adapters.",
-    "pt": "Compatível com mais adaptadores BLE: agora também aceita os que usam canal de notificação tipo «indicate» (não só «notify»), como alguns ELM327 BLE novos. Com a deteção automática de protocolo, liga a mais conectores.",
-    "zh": "兼容更多 BLE 适配器:现在也支持使用「indicate」通知通道的适配器(不只是「notify」),如一些较新的 BLE ELM327。配合协议自动检测,可连接更多适配器。"
+    "es": "Conexión BLE como la app de Juanma: elige bien el servicio serie (salta los genéricos), activa avisos en todas las características y prueba cada canal de escritura hasta que responde. Así conecta con muchos más adaptadores (incluidos los tipo H100).",
+    "en": "BLE connection like Juanma's app: picks the right serial service (skips generic ones), enables notifications on all characteristics and tests each write channel until one responds. Connects with many more adapters (including H100-type).",
+    "pt": "Ligação BLE como a app do Juanma: escolhe bem o serviço série (salta os genéricos), ativa avisos em todas as características e testa cada canal de escrita até responder. Liga a muitos mais adaptadores (incluindo tipo H100).",
+    "zh": "蓝牙连接方式与 Juanma 的应用一致:正确选择串口服务(跳过通用服务),在所有特征上启用通知,并逐一测试写入通道直到响应。可连接更多适配器(包括 H100 类型)。"
   }
 }

@@ -55,6 +55,8 @@ public final class ObdBle implements LectorBat {
     private boolean detectado = false;
     private BluetoothGatt gatt;
     private BluetoothGattCharacteristic chWrite, chNotify;
+    private final java.util.List<BluetoothGattCharacteristic> escrituras = new java.util.ArrayList<BluetoothGattCharacteristic>();
+    private final java.util.ArrayDeque<BluetoothGattCharacteristic> colaDesc = new java.util.ArrayDeque<BluetoothGattCharacteristic>();
     private final LinkedBlockingQueue<byte[]> rx = new LinkedBlockingQueue<byte[]>();
     private volatile CountDownLatch listo = new CountDownLatch(1);
     private volatile CountDownLatch latchWrite;
@@ -69,31 +71,27 @@ public final class ObdBle implements LectorBat {
         }
         @Override public void onServicesDiscovered(BluetoothGatt g, int status) {
             try {
-                // 1) Preferimos un servicio serie conocido.
-                for (String su : SERV_SERIE) {
-                    for (BluetoothGattService s : g.getServices()) {
-                        if (!s.getUuid().toString().toLowerCase().startsWith("0000" + su)) continue;
-                        for (BluetoothGattCharacteristic c : s.getCharacteristics()) escoge(c);
-                    }
-                    if (chWrite != null && chNotify != null) break;
+                escrituras.clear(); chWrite = null; chNotify = null;
+                java.util.List<BluetoothGattCharacteristic> notifs = new java.util.ArrayList<BluetoothGattCharacteristic>();
+                // Elegimos el mejor servicio serie (saltando los genéricos); si no, recogemos de todos.
+                BluetoothGattService serv = eligeServicio(g);
+                if (serv != null) reparte(serv, escrituras, notifs);
+                if (escrituras.isEmpty() || notifs.isEmpty()) {
+                    escrituras.clear(); notifs.clear();
+                    for (BluetoothGattService s : g.getServices()) { if (esGenerico(s.getUuid())) continue; reparte(s, escrituras, notifs); }
                 }
-                // 2) Si no, cualquier característica con notify + write.
-                if (chWrite == null || chNotify == null)
-                    for (BluetoothGattService s : g.getServices())
-                        for (BluetoothGattCharacteristic c : s.getCharacteristics()) escoge(c);
-                if (chWrite == null || chNotify == null) { fallo = "No es un adaptador compatible (sin canal serie BLE)"; listo.countDown(); return; }
-                g.setCharacteristicNotification(chNotify, true);
-                BluetoothGattDescriptor d = chNotify.getDescriptor(CCCD);
-                if (d != null) {
-                    boolean ind = (chNotify.getProperties() & BluetoothGattCharacteristic.PROPERTY_INDICATE) != 0
-                            && (chNotify.getProperties() & BluetoothGattCharacteristic.PROPERTY_NOTIFY) == 0;
-                    d.setValue(ind ? BluetoothGattDescriptor.ENABLE_INDICATION_VALUE : BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE);
-                    g.writeDescriptor(d);
-                }
-                else listo.countDown();
+                ordena(escrituras, "ffe1", "ffe2");   // escritura: preferimos FFE1
+                ordena(notifs,     "ffe2", "ffe1");   // avisos: preferimos FFE2
+                while (escrituras.size() > 4) escrituras.remove(escrituras.size() - 1);
+                if (escrituras.isEmpty() || notifs.isEmpty()) { fallo = "No es un adaptador compatible (sin canal serie BLE)"; listo.countDown(); return; }
+                chWrite = escrituras.get(0); chNotify = notifs.get(0);
+                // Habilitamos avisos en TODAS las características notificables (como Juanma): así cualquiera que sirva entrega datos.
+                colaDesc.clear();
+                for (BluetoothGattCharacteristic c : notifs) { try { g.setCharacteristicNotification(c, true); } catch (Exception e) {} colaDesc.add(c); }
+                siguienteDescriptor(g);
             } catch (Exception e) { fallo = e.getMessage(); listo.countDown(); }
         }
-        @Override public void onDescriptorWrite(BluetoothGatt g, BluetoothGattDescriptor d, int status) { listo.countDown(); }
+        @Override public void onDescriptorWrite(BluetoothGatt g, BluetoothGattDescriptor d, int status) { siguienteDescriptor(g); }
         @Override public void onCharacteristicWrite(BluetoothGatt g, BluetoothGattCharacteristic c, int status) {
             CountDownLatch l = latchWrite; if (l != null) l.countDown();
         }
@@ -107,11 +105,59 @@ public final class ObdBle implements LectorBat {
         try { java.lang.reflect.Method m = g.getClass().getMethod("refresh"); if (m != null) m.invoke(g); } catch (Exception e) {}
     }
 
-    private void escoge(BluetoothGattCharacteristic c) {
-        int pr = c.getProperties();
-        if (chNotify == null && (pr & (BluetoothGattCharacteristic.PROPERTY_NOTIFY | BluetoothGattCharacteristic.PROPERTY_INDICATE)) != 0) chNotify = c;
-        if (chWrite == null && (pr & (BluetoothGattCharacteristic.PROPERTY_WRITE
-                | BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE)) != 0) chWrite = c;
+    private static boolean escribible(BluetoothGattCharacteristic c) {
+        return (c.getProperties() & (BluetoothGattCharacteristic.PROPERTY_WRITE | BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE)) != 0;
+    }
+    private static boolean avisable(BluetoothGattCharacteristic c) {
+        return (c.getProperties() & (BluetoothGattCharacteristic.PROPERTY_NOTIFY | BluetoothGattCharacteristic.PROPERTY_INDICATE)) != 0;
+    }
+    private static String corto(java.util.UUID u) {
+        String s = u.toString().toLowerCase();
+        return s.startsWith("0000") ? s.substring(4, 8) : s;
+    }
+    /** Servicios genéricos BLE que NO son el canal serie del adaptador. */
+    private static boolean esGenerico(java.util.UUID u) {
+        String c = corto(u);
+        return c.equals("1800") || c.equals("1801") || c.equals("180a") || c.equals("180f");
+    }
+    /** Reparte las características de un servicio en escribibles y notificables. */
+    private static void reparte(BluetoothGattService s, java.util.List<BluetoothGattCharacteristic> w, java.util.List<BluetoothGattCharacteristic> n) {
+        for (BluetoothGattCharacteristic c : s.getCharacteristics()) { if (escribible(c)) w.add(c); if (avisable(c)) n.add(c); }
+    }
+    /** Elige el mejor servicio serie: debe tener escritura Y aviso; preferimos FFF0/FFE0/Nordic/Microchip. */
+    private static BluetoothGattService eligeServicio(BluetoothGatt g) {
+        BluetoothGattService mejor = null; int mejorP = -1;
+        for (BluetoothGattService s : g.getServices()) {
+            if (esGenerico(s.getUuid())) continue;
+            boolean w = false, n = false;
+            for (BluetoothGattCharacteristic c : s.getCharacteristics()) { if (escribible(c)) w = true; if (avisable(c)) n = true; }
+            if (!w || !n) continue;
+            String u = s.getUuid().toString().toLowerCase(); String sc = corto(s.getUuid());
+            int p = (sc.equals("fff0") || sc.equals("ffe0") || u.startsWith("6e400001") || u.startsWith("49535343")) ? 3 : 1;
+            if (p > mejorP) { mejor = s; mejorP = p; }
+        }
+        return mejor;
+    }
+    /** Ordena una lista de características poniendo delante las de UUID preferido (pa, luego pb). */
+    private static void ordena(java.util.List<BluetoothGattCharacteristic> l, String pa, String pb) {
+        java.util.Collections.sort(l, new java.util.Comparator<BluetoothGattCharacteristic>() {
+            int r(BluetoothGattCharacteristic c) { String u = corto(c.getUuid()); return u.equals(pa) ? 0 : (u.equals(pb) ? 1 : 2); }
+            @Override public int compare(BluetoothGattCharacteristic a, BluetoothGattCharacteristic b) { return r(a) - r(b); }
+        });
+    }
+    /** Habilita el aviso del siguiente descriptor de la cola; al terminar, marca listo. */
+    private void siguienteDescriptor(BluetoothGatt g) {
+        BluetoothGattCharacteristic c; synchronized (colaDesc) { c = colaDesc.poll(); }
+        if (c == null) { listo.countDown(); return; }
+        try {
+            BluetoothGattDescriptor d = c.getDescriptor(CCCD);
+            if (d != null) {
+                boolean ind = (c.getProperties() & BluetoothGattCharacteristic.PROPERTY_NOTIFY) == 0;
+                d.setValue(ind ? BluetoothGattDescriptor.ENABLE_INDICATION_VALUE : BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE);
+                if (g.writeDescriptor(d)) return;   // onDescriptorWrite seguirá con el siguiente
+            }
+        } catch (Exception e) {}
+        siguienteDescriptor(g);
     }
 
     /** Escanea buscando ESE adaptador por su MAC: así solo conectamos cuando se está anunciando (más fiable). */
@@ -156,10 +202,18 @@ public final class ObdBle implements LectorBat {
         } });
         if (!listo.await(15, TimeUnit.SECONDS)) { cerrar(); throw new Exception("No respondió el adaptador BLE (tiempo agotado)"); }
         if (fallo != null) { cerrar(); throw new Exception(fallo); }
-        // El canal ya está: limpiamos ruido inicial y reseteamos con calma.
-        Thread.sleep(300); drena();
-        if (log != null) log.linea("ATZ -> " + manda("ATZ", 3000));
-        Thread.sleep(700); drena();
+        // El canal ya está. Probamos cada característica de escritura con ATZ hasta que una responda (como Juanma): así vale con más adaptadores.
+        Thread.sleep(300);
+        String resp = null;
+        for (BluetoothGattCharacteristic w : escrituras) {
+            chWrite = w; drena();
+            try { resp = manda("ATZ", 2500); } catch (Exception e) { resp = ""; }
+            String limpio = resp == null ? "" : resp.toUpperCase().replaceAll("[^A-Z0-9]", "");
+            if (log != null) log.linea("Canal " + corto(w.getUuid()) + " -> " + (resp == null ? "" : resp.trim()));
+            if (limpio.length() > 0) break;   // este canal responde
+        }
+        if (resp == null || resp.toUpperCase().replaceAll("[^A-Z0-9]", "").length() == 0) { cerrar(); throw new Exception("El adaptador no responde por ningún canal BLE"); }
+        Thread.sleep(500); drena();
         // Inicio ELM del perfil B05 (confirmado): cabeceras ON, CAN 11bit/500k, cabecera 722.
         for (String cmd : new String[]{"ATE0","ATL0","ATS0","ATH1","ATSP6","ATST19","ATAT0","ATSH722"}) {
             String r = manda(cmd, 2500);
