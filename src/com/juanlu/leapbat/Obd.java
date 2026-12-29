@@ -231,6 +231,29 @@ public final class Obd implements LectorBat {
         return raw * (96.25 / 165.0);
     }
 
+    /** Protocolos OBD2 del ELM327 a probar (CAN primero, que es lo de Leapmotor; 0 = búsqueda automática).
+     *  6=CAN 11b/500k · 7=CAN 29b/500k · 8=CAN 11b/250k · 9=CAN 29b/250k · 0=auto · 3/4/5=ISO/KWP. */
+    public static final String[] PROTOCOLOS = {"6","7","8","9","0","3","4","5"};
+
+    private static String hexLimpio(String s) { return s == null ? "" : s.toUpperCase().replaceAll("[^0-9A-F]", ""); }
+
+    /** Detecta el protocolo OBD2 que responde en este coche (compatible con todos). Devuelve el nº de ATSP, o "6" por defecto. */
+    public static String autoProtocolo(Lector l, Paso log) {
+        if (log != null) log.linea("Detectando el protocolo OBD2\u2026");
+        for (String sp : PROTOCOLOS) {
+            try {
+                l.cmd("ATSP" + sp, 600);
+                l.cmd("ATSH7DF", 300);
+                boolean ok = hexLimpio(l.cmd("015B", 1500)).contains("415B");     // PID estándar (lo da casi cualquier EV)
+                if (!ok) { l.cmd("ATSH722", 300); ok = hexLimpio(l.cmd("2201F2", 1200)).contains("6201"); }  // o modo 22 Leapmotor
+                if (log != null) log.linea("Protocolo " + sp + (ok ? " \u2713 responde" : " \u2014 no"));
+                if (ok) return sp;
+            } catch (Exception e) {}
+        }
+        if (log != null) log.linea("Sin respuesta; uso el protocolo 6 (CAN 11b/500k) por defecto.");
+        return "6";
+    }
+
     /** Prueba cada cabecera hasta que el BMS responda a modo 22 (2201F2 SoH o 2201F1 SoC). Devuelve la que funciona, o null. */
     public static String autoCabecera(Lector l, Paso log) {
         if (log != null) log.linea("Detectando el BMS del coche (probando cabeceras)\u2026");
@@ -262,7 +285,10 @@ public final class Obd implements LectorBat {
         if (detectado) return;
         detectado = true;
         try {
-            String h = autoCabecera(new Lector() { public String cmd(String c, int ms) throws Exception { return manda(c, ms); } }, log);
+            Lector lec = new Lector() { public String cmd(String c, int ms) throws Exception { return manda(c, ms); } };
+            String sp = autoProtocolo(lec, log);
+            manda("ATSP" + sp, 600);
+            String h = autoCabecera(lec, log);
             manda("ATSH" + (h != null ? (cabecera = h) : "722"), 1000);
         } catch (Exception e) {}
     }

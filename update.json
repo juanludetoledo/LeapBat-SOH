@@ -1,11 +1,11 @@
 {
-  "codigo": 49,
-  "version": "0.49",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.49.apk",
+  "codigo": 50,
+  "version": "0.50",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.50.apk",
   "notas": {
-    "es": "Interfaz nueva más bonita y con colores: batería visual que se llena con la carga y se pone verde/ámbar/roja según la salud (con ⚡ al cargar), y tarjetas con color según el valor (corriente verde si carga, temperaturas, celdas…). Se adapta a móvil y a la pantalla del coche.",
-    "en": "New prettier, colorful interface: a visual battery that fills with the charge and turns green/amber/red by health (with ⚡ when charging), and color-coded cards by value. Adapts to phone and car screen.",
-    "pt": "Nova interface mais bonita e colorida: bateria visual que enche com a carga e fica verde/âmbar/vermelha pela saúde (com ⚡ ao carregar) e cartões com cor pelo valor. Adapta-se ao telemóvel e ao ecrã do carro.",
-    "zh": "全新更美观的彩色界面:可视化电池随电量填充,并按健康度变绿/琥珀/红(充电时显示⚡),卡片按数值着色。适配手机和车机屏幕。"
+    "es": "Compatible con todos los protocolos OBD2: la app detecta sola el protocolo del coche (CAN 11/29 bits a 500/250k, auto, ISO/KWP) además de la cabecera del BMS. Así conecta en más coches y adaptadores.",
+    "en": "Compatible with all OBD2 protocols: the app auto-detects the car's protocol (CAN 11/29-bit at 500/250k, auto, ISO/KWP) as well as the BMS header. Works on more cars and adapters.",
+    "pt": "Compatível com todos os protocolos OBD2: a app deteta sozinha o protocolo do carro (CAN 11/29 bits a 500/250k, auto, ISO/KWP) e a cabeçalho do BMS. Liga em mais carros e adaptadores.",
+    "zh": "兼容所有 OBD2 协议:应用自动检测车辆协议(CAN 11/29 位 500/250k、自动、ISO/KWP)以及 BMS 头,可在更多车辆和适配器上连接。"
   }
 }

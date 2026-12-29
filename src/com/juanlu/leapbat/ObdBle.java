@@ -195,7 +195,10 @@ public final class ObdBle implements LectorBat {
         if (detectado) return;
         detectado = true;
         try {
-            String h = Obd.autoCabecera(new Obd.Lector() { public String cmd(String c, int ms) throws Exception { return manda(c, ms); } }, log);
+            Obd.Lector lec = new Obd.Lector() { public String cmd(String c, int ms) throws Exception { return manda(c, ms); } };
+            String sp = Obd.autoProtocolo(lec, log);
+            manda("ATSP" + sp, 600);
+            String h = Obd.autoCabecera(lec, log);
             manda("ATSH" + (h != null ? (cabecera = h) : "722"), 1000);
         } catch (Exception e) {}
     }
