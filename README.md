@@ -36,11 +36,29 @@ Con un adaptador **OBD-II Bluetooth** enchufado al coche, lee a fondo la BMS:
 
 ---
 
+## 🚗 Compatibilidad del SOH (salud) por OBD
+
+El dato de **salud real (SOH)** y el detalle de las celdas solo se pueden leer en los modelos cuya BMS responde al **modo 22** por OBD. **No todos lo permiten:**
+
+| Modelo | SOH / celdas por OBD |
+|---|---|
+| **B05** | ✅ **Funciona** |
+| **C10 (2024-2026 · MY24-MY26)** | ❌ **No compatible** — el coche bloquea el modo 22 |
+| **B10** | ❌ **No compatible** — el coche bloquea el modo 22 |
+| **B03X** | ❓ Sin probar |
+| **C10 (2027 · MY27) y otros** | ❓ Sin probar |
+
+En los modelos que bloquean el modo 22, la app **no se inventa el dato**: muestra claramente **"SOH no compatible en este coche"**. Aun así puede leer otros valores (como la temperatura) si el coche los expone.
+
+¿Pruebas la app en un modelo "sin probar"? **¡Cuéntamelo!** Desde la app puedes enviarme el registro (pestaña OBD → Registro) y así la vamos adaptando a más Leapmotor.
+
+---
+
 ## 🛒 Qué necesitas para el modo OBD
 
 Un **adaptador OBD-II Bluetooth con chip ELM327**. Suelen costar **entre 15 y 50 €**. Valen tanto los **BLE (Bluetooth 4.0)** como los **clásicos**. Por ejemplo:
 
-- **Vgate iCar Pro BLE 4.0** ✅ (el recomendado y probado con esta app)
+- **El que yo uso y recomiendo** ✅ → [adaptador OBD-II Bluetooth para híbridos y eléctricos](https://amzn.eu/d/056tth0h) (Vgate iCar Pro, BLE)
 - **Vgate iCar Pro** (Bluetooth 3.0 / clásico)
 - **Viecar 4.0**
 - **vLinker / VCar Pro**
@@ -97,7 +115,7 @@ App experimental, de uso personal y para la comunidad. Solo **lee** información
 
 ## 🛠️ Notas técnicas
 
-- El modo OBD habla con la BMS por la cabecera **722** (UDS servicio 0x22), perfil **C11** (válido para el C10).
+- El modo OBD habla con la BMS por la cabecera **722** (UDS servicio 0x22). Funciona en el **B05**; el **C10 2024-2026** y el **B10** **bloquean el modo 22**, así que en ellos no hay SOH real por OBD (la app lo detecta y avisa, no inventa valores). La app prueba automáticamente varias cabeceras y protocolos por si otros modelos sí responden.
 - De momento el detalle de celdas es **máx/mín/media** y la celda más floja — no el voltaje de cada una de las ~90 celdas (ese identificador aún no está localizado).
 - APK nativa, optimizada para 2560×1440. Todas las versiones van firmadas con la misma clave para instalarse unas sobre otras.
 - La **clave de firma no está en el repositorio** y nunca lo estará.
@@ -108,7 +126,9 @@ App experimental, de uso personal y para la comunidad. Solo **lee** información
 
 ### LeapBat-SOH — English
 
-Native app to read your Leapmotor's battery health **on the car's screen**. **Without any adapter** it shows dashboard data (charge, range, power, model). **With a cheap OBD-II Bluetooth adapter (ELM327, ~€15–50)** it reads **SOH, cell max/min/average, cell spread, temperatures and pack voltage** from the BMS.
+Native app to read your Leapmotor's battery health **on the car's screen**. **Without any adapter** it shows dashboard data (charge, range, power, model). **With a cheap OBD-II Bluetooth adapter (ELM327, ~€15–50)** it reads **SOH, cell max/min/average, cell spread, temperatures and pack voltage** from the BMS. The adapter I use and recommend (for hybrids & EVs): [link](https://amzn.eu/d/056tth0h).
+
+**SOH compatibility (OBD):** ✅ **B05 works** · ❌ **C10 (2024-2026)** and **B10** are **not supported** (the car blocks UDS mode 22, so there is no real SOH over OBD) · ❓ **B03X** and **C10 (2027/MY27)** untested. On cars that block mode 22 the app never makes up a value — it clearly shows **"SOH not supported on this car"**. Tested it on an untested model? Please send me the log from the app!
 
 Use OBD mode: open the **OBD** tab → **Find adapter** (or **Connect to last**) → pick it (usually **IOS-Vlink, BLE**) → **Read via OBD**. From the **car screen** you just pick it in the app — no pairing or PIN. From a **phone/tablet**, pair the ELM327 in Bluetooth settings first (PIN 1234/0000); you get the same battery data there. The adapter allows **one connection at a time**.
 
