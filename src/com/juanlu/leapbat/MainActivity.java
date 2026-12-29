@@ -39,6 +39,7 @@ public class MainActivity extends Activity {
     private volatile LectorBat vivo;          // conexión OBD abierta que se reutiliza entre lecturas
     private volatile String devVivo;              // "mac;tipo" de la conexión viva
     private volatile boolean quiereObd;           // modo despertar: seguir reintentando hasta conectar
+    private volatile boolean quiereAuto;          // búsqueda automática al abrir: seguir buscando hasta detectar el OBD
     private final Object obdLock = new Object();   // serializa las operaciones OBD
     private final class Tarea extends Thread implements Lector.Salida {
         final boolean seguido;
@@ -187,6 +188,7 @@ public class MainActivity extends Activity {
         // El adaptador OBD admite UNA conexión a la vez: al irnos a segundo plano lo soltamos
         // para que otra app (p. ej. la de Juanma) pueda conectarse sin estorbos.
         quiereObd = false;
+        quiereAuto = false;
         cierraVivo();
     }
 
@@ -719,25 +721,63 @@ public class MainActivity extends Activity {
                     || u.contains("VGATE") || u.contains("VIECAR") || u.contains("ICAR") || u.contains("H100") || u.contains("KONNWEI");
         }
 
-        /** Al abrir la app: busca un adaptador OBD por BLE y, si lo detecta (el guardado o uno con nombre de OBD), conecta y lee solo. */
+        /** Al abrir la app: busca el OBD y, si lo detecta, conecta y lee solo. Sigue intentándolo hasta encontrarlo,
+         *  y si hay VARIOS con nombre compatible, deja que el usuario elija el suyo (por si hay otro cacharro cerca). */
         @JavascriptInterface public void autoConecta() {
             if (!permisoBtConcedido()) return;   // sin permiso concedido no molestamos al abrir
+            // RÁPIDO: si recordamos el último adaptador, conectamos directo a ESE (leeObd lo despierta con reintentos).
+            String u = getPreferences(0).getString("ultObd", "");
+            if (u != null && u.length() > 0) {
+                String[] p = u.split(";");
+                if (p.length > 0 && p[0].length() > 0) {
+                    String tipo = (p.length > 1 && p[1].length() > 0) ? p[1] : "ble";
+                    String nombre = (p.length > 2 && p[2].length() > 0) ? p[2] : p[0];
+                    aJs("{\"t\":\"autofound\",\"m\":\"" + p[0] + "\",\"n\":\"" + jsonEsc(nombre) + "\",\"tipo\":\"" + tipo + "\",\"g\":true}");
+                    return;
+                }
+            }
+            autoBuscaOtros();   // no hay recordado: escanear y elegir/seleccionar
+        }
+
+        /** Busca adaptadores OBD (sin usar el guardado): si hay uno conecta, si hay varios deja elegir, si no reintenta. */
+        @JavascriptInterface public void autoBuscaOtros() {
+            if (!permisoBtConcedido()) return;
+            if (quiereAuto) return;
+            quiereAuto = true;
             new Thread(new Runnable() { @Override public void run() {
-                aJs("{\"t\":\"autobuscando\"}");
-                final java.util.LinkedHashMap<String, String> enc = new java.util.LinkedHashMap<String, String>();
-                ObdBle.escanear(MainActivity.this, 8000, new ObdBle.Encontrado() {
-                    @Override public void dispositivo(String n, String m) { if (!enc.containsKey(m)) enc.put(m, n); }
-                });
-                String savMac = null;
-                String u = getPreferences(0).getString("ultObd", "");
-                if (u != null && u.length() > 0) { String[] p = u.split(";"); if (p.length > 0 && p[0].length() > 0) savMac = p[0]; }
-                String mac = null, nom = null;
-                if (savMac != null && enc.containsKey(savMac)) { mac = savMac; nom = enc.get(savMac); }
-                if (mac == null) for (java.util.Map.Entry<String, String> e : enc.entrySet()) { if (esNombreObd(e.getValue())) { mac = e.getKey(); nom = e.getValue(); break; } }
-                if (mac != null) aJs("{\"t\":\"autofound\",\"m\":\"" + mac + "\",\"n\":\"" + jsonEsc(nom == null ? mac : nom) + "\"}");
-                else aJs("{\"t\":\"autonone\"}");
+                boolean lanzado = false;
+                try {
+                    aJs("{\"t\":\"autobuscando\"}");
+                    int intento = 0;
+                    while (quiereAuto && vivo == null) {
+                        intento++;
+                        final java.util.LinkedHashMap<String, String> enc = new java.util.LinkedHashMap<String, String>();
+                        ObdBle.escanear(MainActivity.this, 7000, new ObdBle.Encontrado() {
+                            @Override public void dispositivo(String n, String m) { if (!enc.containsKey(m)) enc.put(m, n); }
+                        });
+                        if (!quiereAuto || vivo != null) break;
+                        java.util.ArrayList<String> macs = new java.util.ArrayList<String>();
+                        for (java.util.Map.Entry<String, String> e : enc.entrySet()) if (esNombreObd(e.getValue())) macs.add(e.getKey());
+                        if (macs.size() == 1) {
+                            String m = macs.get(0); quiereAuto = false; lanzado = true;
+                            aJs("{\"t\":\"autofound\",\"m\":\"" + m + "\",\"n\":\"" + jsonEsc(enc.get(m)) + "\",\"tipo\":\"ble\"}");
+                            break;
+                        }
+                        if (macs.size() > 1) {   // varios: que elija el usuario
+                            StringBuilder js = new StringBuilder("{\"t\":\"autovarios\",\"lista\":[");
+                            for (int i = 0; i < macs.size(); i++) { String m = macs.get(i); if (i > 0) js.append(','); js.append("{\"m\":\"").append(m).append("\",\"n\":\"").append(jsonEsc(enc.get(m))).append("\"}"); }
+                            js.append("]}"); quiereAuto = false; lanzado = true; aJs(js.toString()); break;
+                        }
+                        aJs("{\"t\":\"autoreintento\",\"n\":" + intento + "}");
+                        for (int s = 0; s < 4 && quiereAuto && vivo == null; s++) Thread.sleep(1000);
+                    }
+                } catch (Exception e) { /* fin */ }
+                if (!lanzado && vivo == null) aJs("{\"t\":\"autofin\"}");
             } }, "auto-con").start();
         }
+
+        /** Para la búsqueda automática (sin desconectar lo ya conectado). */
+        @JavascriptInterface public void paraAuto() { quiereAuto = false; }
 
         /** Abre el correo ya rellenado a Juanlu con el registro dentro (el usuario solo toca Enviar). */
         @JavascriptInterface public void enviaRegistro(final String t) {
@@ -806,7 +846,7 @@ public class MainActivity extends Activity {
 
         /** Lee la batería por el adaptador OBD-Bluetooth (tipo "ble" o "spp"). */
         @JavascriptInterface public void leeObd(final String mac, final String tipo) {
-            quiereObd = true;
+            quiereObd = true; quiereAuto = false;   // ya hay un dispositivo elegido: paramos la búsqueda automática
             new Thread(new Runnable() { @Override public void run() { synchronized (obdLock) {
                 final int[] hay = {0};
                 final Obd.Paso log = new Obd.Paso() { @Override public void linea(String s) {
@@ -860,7 +900,7 @@ public class MainActivity extends Activity {
         }
 
         /** Corta el modo despertar (deja de reintentar). */
-        @JavascriptInterface public void paraObd() { quiereObd = false; }
+        @JavascriptInterface public void paraObd() { quiereObd = false; quiereAuto = false; }
 
         /** Cierra la conexión OBD abierta (para liberar el adaptador). */
         @JavascriptInterface public void desconectaObd() {
