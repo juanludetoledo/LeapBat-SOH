@@ -84,7 +84,12 @@ public final class ObdBle implements LectorBat {
                 if (chWrite == null || chNotify == null) { fallo = "No es un adaptador compatible (sin canal serie BLE)"; listo.countDown(); return; }
                 g.setCharacteristicNotification(chNotify, true);
                 BluetoothGattDescriptor d = chNotify.getDescriptor(CCCD);
-                if (d != null) { d.setValue(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE); g.writeDescriptor(d); }
+                if (d != null) {
+                    boolean ind = (chNotify.getProperties() & BluetoothGattCharacteristic.PROPERTY_INDICATE) != 0
+                            && (chNotify.getProperties() & BluetoothGattCharacteristic.PROPERTY_NOTIFY) == 0;
+                    d.setValue(ind ? BluetoothGattDescriptor.ENABLE_INDICATION_VALUE : BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE);
+                    g.writeDescriptor(d);
+                }
                 else listo.countDown();
             } catch (Exception e) { fallo = e.getMessage(); listo.countDown(); }
         }
@@ -104,7 +109,7 @@ public final class ObdBle implements LectorBat {
 
     private void escoge(BluetoothGattCharacteristic c) {
         int pr = c.getProperties();
-        if (chNotify == null && (pr & BluetoothGattCharacteristic.PROPERTY_NOTIFY) != 0) chNotify = c;
+        if (chNotify == null && (pr & (BluetoothGattCharacteristic.PROPERTY_NOTIFY | BluetoothGattCharacteristic.PROPERTY_INDICATE)) != 0) chNotify = c;
         if (chWrite == null && (pr & (BluetoothGattCharacteristic.PROPERTY_WRITE
                 | BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE)) != 0) chWrite = c;
     }

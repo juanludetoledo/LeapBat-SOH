@@ -1,11 +1,11 @@
 {
-  "codigo": 50,
-  "version": "0.50",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.50.apk",
+  "codigo": 51,
+  "version": "0.51",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.51.apk",
   "notas": {
-    "es": "Compatible con todos los protocolos OBD2: la app detecta sola el protocolo del coche (CAN 11/29 bits a 500/250k, auto, ISO/KWP) además de la cabecera del BMS. Así conecta en más coches y adaptadores.",
-    "en": "Compatible with all OBD2 protocols: the app auto-detects the car's protocol (CAN 11/29-bit at 500/250k, auto, ISO/KWP) as well as the BMS header. Works on more cars and adapters.",
-    "pt": "Compatível com todos os protocolos OBD2: a app deteta sozinha o protocolo do carro (CAN 11/29 bits a 500/250k, auto, ISO/KWP) e a cabeçalho do BMS. Liga em mais carros e adaptadores.",
-    "zh": "兼容所有 OBD2 协议:应用自动检测车辆协议(CAN 11/29 位 500/250k、自动、ISO/KWP)以及 BMS 头,可在更多车辆和适配器上连接。"
+    "es": "Compatible con más adaptadores BLE: ahora también acepta los que usan canal de notificación tipo «indicate» (no solo «notify»), como algunos ELM327 BLE nuevos. Junto a la detección automática de protocolo, conecta con más conectores.",
+    "en": "Compatible with more BLE adapters: now also accepts those using an \u201cindicate\u201d notification channel (not just \u201cnotify\u201d), like some newer BLE ELM327s. With auto protocol detection, it connects to more adapters.",
+    "pt": "Compatível com mais adaptadores BLE: agora também aceita os que usam canal de notificação tipo «indicate» (não só «notify»), como alguns ELM327 BLE novos. Com a deteção automática de protocolo, liga a mais conectores.",
+    "zh": "兼容更多 BLE 适配器:现在也支持使用「indicate」通知通道的适配器(不只是「notify」),如一些较新的 BLE ELM327。配合协议自动检测,可连接更多适配器。"
   }
 }
