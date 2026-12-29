@@ -181,7 +181,14 @@ public class MainActivity extends Activity {
     private void vi(Tarea s, String k, int v) { s.evento("{\"t\":\"v\",\"k\":\"" + k + "\",\"i\":" + (v == Integer.MIN_VALUE ? "null" : String.valueOf(v)) + "}"); }
     private void vt(Tarea s, String k, String v) { s.evento("{\"t\":\"v\",\"k\":\"" + k + "\",\"s\":" + (v == null || v.isEmpty() ? "null" : "\"" + v.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", " ") + "\"") + "}"); }
 
-    @Override protected void onStop() { super.onStop(); if (tarea != null) tarea.detener(); }
+    @Override protected void onStop() {
+        super.onStop();
+        if (tarea != null) tarea.detener();
+        // El adaptador OBD admite UNA conexión a la vez: al irnos a segundo plano lo soltamos
+        // para que otra app (p. ej. la de Juanma) pueda conectarse sin estorbos.
+        quiereObd = false;
+        cierraVivo();
+    }
 
     private void aplicaTema(boolean noche) {
         int fondo = noche ? 0xFF0F171C : 0xFFFFFFFF;
@@ -435,7 +442,8 @@ public class MainActivity extends Activity {
         int i = 0;
         for (Obd.P p : Obd.PARAMS) { if (i++ % 6 == 0) o.testerPresent(); emiteObd(p.clave, o.lee(p, log), hay); }
         double[] leg = o.leeLegislado(log);
-        emiteObd("sohLeg", leg[0], hay); emiteObd("tambObd", leg[1], hay);
+        // El 015B NO es un SOH fiable (salvo el B05 por modo 22, que ya va en "soh"): no lo mostramos como SOH.
+        emiteObd("tambObd", leg[1], hay);
     }
 
     private void emiteObd(String clave, double v, int[] hay) {

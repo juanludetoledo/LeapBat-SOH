@@ -1,11 +1,11 @@
 {
-  "codigo": 46,
-  "version": "0.46",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.46.apk",
+  "codigo": 47,
+  "version": "0.47",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.47.apk",
   "notas": {
-    "es": "El SOH solo se muestra cuando es fiable: real por modo 22 (B05) o la estimación calibrada del C10. En otros modelos donde no se puede leer de verdad (como el B10), no se inventa: sale «—».",
-    "en": "SOH is only shown when reliable: real via mode 22 (B05) or the calibrated C10 estimate. On other models where it can't truly be read (like the B10), nothing is invented: it shows \u2014.",
-    "pt": "O SOH só se mostra quando é fiável: real por modo 22 (B05) ou a estimativa calibrada do C10. Noutros modelos onde não se pode ler a sério (como o B10), não se inventa: aparece \u2014.",
-    "zh": "仅在可靠时显示 SOH:通过模式 22 的真实值(B05)或 C10 的校准估算。在无法真正读取的车型(如 B10)上不编造,显示「—」。"
+    "es": "SOH solo cuando es real (modo 22, como el B05); en coches que no lo dan (C10, B10) pone «SOH no compatible», sin inventar. Además, al salir de la app suelta el adaptador OBD para que otra app (la de Juanma) pueda conectarse.",
+    "en": "SOH only when it's real (mode 22, like the B05); on cars that don't provide it (C10, B10) it says \u201cSOH not supported\u201d, no made-up numbers. Also, leaving the app releases the OBD adapter so another app (Juanma's) can connect.",
+    "pt": "SOH só quando é real (modo 22, como o B05); em carros que não o dão (C10, B10) diz \u201cSOH não compatível\u201d, sem inventar. Ao sair da app liberta o adaptador OBD para outra app (a do Juanma) poder ligar.",
+    "zh": "仅在真实时显示 SOH(模式 22,如 B05);无法提供的车型(C10、B10)显示「不支持 SOH」,不编造。此外,退出应用会释放 OBD 适配器,方便其他应用(Juanma 的)连接。"
   }
 }

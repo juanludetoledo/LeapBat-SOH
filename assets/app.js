@@ -90,8 +90,9 @@ function otxt(k){var v=ov(k);return v==null?'\u2013':num(v,ODEC[k]||0)+(OUNID[k]
 function renderObd(){
  OB.delta=(OB.cvMax!=null&&OB.cvMin!=null)?(OB.cvMax-OB.cvMin)*1000:null;
  function card(k,big){var v=ov(k);return '<button class="'+(big?'g':'')+'"><span class="t">'+onom(k)+'</span><b>'+(v==null?'\u2013':num(v,ODEC[k]||0)+'<i>'+(OUNID[k]||'')+'</i>')+'</b></button>'}
- var big=ov('soh')!=null?'soh':(ov('sohLeg')!=null?'sohLeg':'soh');
- $('obdtar').innerHTML=card(big,1)+card('socUser')+card('vpack')+card('current')+(ov('tAvg')!=null?card('tAvg'):card('tambObd'))+card('delta')+(ov('sohLeg')!=null?'<p class="nota">'+T('sohlegnota')+'</p>':'');
+ var sohv=ov('soh');
+ var bigCard=sohv!=null?card('soh',1):'<button class="g"><span class="t">'+onom('soh')+'</span><b style="font-size:.4em;opacity:.8;font-weight:600;line-height:1.3">'+T('sohnc')+'</b></button>';
+ $('obdtar').innerHTML=bigCard+card('socUser')+card('vpack')+card('current')+(ov('tAvg')!=null?card('tAvg'):card('tambObd'))+card('delta')+(sohv==null?'<p class="nota">'+T('sohncnota')+'</p>':'');
  function cn(k){return ov(k)==null?'':'<span class="x">'+T('celda')+' '+num(ov(k),0)+'</span>'}
  $('obdcel').innerHTML='<div class="tar"><button><span class="t">'+onom('cvMax')+'</span><b class="hi">'+otxt('cvMax')+'</b>'+cn('cvMaxIdx')+'</button><button><span class="t">'+onom('cvMin')+'</span><b class="lo">'+otxt('cvMin')+'</b>'+cn('cvMinIdx')+'</button><button><span class="t">'+onom('cvAvg')+'</span><b>'+otxt('cvAvg')+'</b></button><button><span class="t">'+onom('delta')+'</span><b>'+otxt('delta')+'</b></button></div>';
  $('obdls').innerHTML=['sohLeg','tambObd','socAvg','socMin','socMax','tMax','tMin','tInlet','tOutlet','remEner','v12'].map(function(k){return '<div><dt>'+onom(k)+'</dt><dd>'+otxt(k)+'</dd></div>'}).join('')}
