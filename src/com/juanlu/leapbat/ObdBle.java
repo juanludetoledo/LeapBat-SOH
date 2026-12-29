@@ -185,7 +185,7 @@ public final class ObdBle implements LectorBat {
         try {
             String r = manda(p.did, 3000);
             if (log != null) log.linea(p.did + " -> " + r);
-            Double raw = Obd.parseTodo(r, "62" + p.did.substring(2));
+            Double raw = Obd.parseTodo(r, "62" + p.did.substring(2), p.signo);
             return raw == null ? Double.NaN : raw * p.mul / p.div;
         } catch (Exception e) { return Double.NaN; }
     }

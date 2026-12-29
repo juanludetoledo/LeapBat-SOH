@@ -1,11 +1,11 @@
 {
-  "codigo": 47,
-  "version": "0.47",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.47.apk",
+  "codigo": 48,
+  "version": "0.48",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.48.apk",
   "notas": {
-    "es": "SOH solo cuando es real (modo 22, como el B05); en coches que no lo dan (C10, B10) pone «SOH no compatible», sin inventar. Además, al salir de la app suelta el adaptador OBD para que otra app (la de Juanma) pueda conectarse.",
-    "en": "SOH only when it's real (mode 22, like the B05); on cars that don't provide it (C10, B10) it says \u201cSOH not supported\u201d, no made-up numbers. Also, leaving the app releases the OBD adapter so another app (Juanma's) can connect.",
-    "pt": "SOH só quando é real (modo 22, como o B05); em carros que não o dão (C10, B10) diz \u201cSOH não compatível\u201d, sem inventar. Ao sair da app liberta o adaptador OBD para outra app (a do Juanma) poder ligar.",
-    "zh": "仅在真实时显示 SOH(模式 22,如 B05);无法提供的车型(C10、B10)显示「不支持 SOH」,不编造。此外,退出应用会释放 OBD 适配器,方便其他应用(Juanma 的)连接。"
+    "es": "Nuevo: corriente (DID 2201B2, con signo) y potencia en kW (voltios × amperios). Sale siempre: positivo cargando, negativo conduciendo, ~0 parado. Igual que la app de Juanma.",
+    "en": "New: current (DID 2201B2, signed) and power in kW (volts × amps). Always shown: positive when charging, negative when driving, ~0 when parked. Like Juanma's app.",
+    "pt": "Novo: corrente (DID 2201B2, com sinal) e potência em kW (volts × amperes). Aparece sempre: positivo a carregar, negativo a conduzir, ~0 parado. Como a app do Juanma.",
+    "zh": "新增:电流(DID 2201B2,带符号)和功率 kW(电压 × 电流)。始终显示:充电为正,行驶为负,停车约 0。与 Juanma 的应用一致。"
   }
 }

@@ -78,7 +78,8 @@ public final class Obd implements LectorBat {
         new P("tMin",    "2201A5", 1, 0, false, 1, 1,    "\u00b0C"), // temp m\u00edn
         new P("tMax",    "2201A6", 1, 0, false, 1, 1,    "\u00b0C"), // temp m\u00e1x
         new P("socMin",  "2201EE", 2, 0, false, 1, 10,   "%"),   // SoC celda m\u00edn
-        new P("socMax",  "2201EF", 2, 0, false, 1, 10,   "%")    // SoC celda m\u00e1x
+        new P("socMax",  "2201EF", 2, 0, false, 1, 10,   "%"),   // SoC celda m\u00e1x
+        new P("current", "2201B2", 0, 0, true,  1, 1000, "A")    // corriente (con signo, mA\u00f71000): + carga / \u2212 descarga
     };
 
     private BluetoothSocket sock;
@@ -152,7 +153,10 @@ public final class Obd implements LectorBat {
     }
 
     /** Entero de TODOS los bytes hex que siguen al prefijo (p. ej. "6201F2"), o null. Igual que Predicci\u00f3n B05. */
-    public static Double parseTodo(String resp, String pref) {
+    public static Double parseTodo(String resp, String pref) { return parseTodo(resp, pref, false); }
+
+    /** Igual, pero con 'signo' interpreta el valor en complemento a dos (p. ej. la corriente: + carga / − descarga). */
+    public static Double parseTodo(String resp, String pref, boolean signo) {
         if (resp == null) return null;
         String h = resp.toUpperCase().replaceAll("[^0-9A-F]", "");
         int k = h.indexOf(pref);
@@ -160,7 +164,11 @@ public final class Obd implements LectorBat {
         String resto = h.substring(k + pref.length());
         if (resto.length() % 2 != 0) resto = resto.substring(0, resto.length() - 1);
         if (resto.length() == 0) return null;
-        try { return (double) Long.parseLong(resto, 16); } catch (Exception e) { return null; }
+        try {
+            long v = Long.parseLong(resto, 16);
+            if (signo) { int bits = resto.length() * 4; if (bits >= 8 && bits < 64 && v >= (1L << (bits - 1))) v -= (1L << bits); }
+            return (double) v;
+        } catch (Exception e) { return null; }
     }
 
     /** Byte (entero) que sigue a un prefijo hex en la respuesta (p. ej. "415B" -> el byte de datos). */
@@ -269,7 +277,7 @@ public final class Obd implements LectorBat {
         try {
             String r = manda(p.did, 2500);
             if (log != null) log.linea(p.did + " -> " + r);
-            Double raw = parseTodo(r, "62" + p.did.substring(2));
+            Double raw = parseTodo(r, "62" + p.did.substring(2), p.signo);
             return raw == null ? Double.NaN : raw * p.mul / p.div;
         } catch (Exception e) { return Double.NaN; }
     }
