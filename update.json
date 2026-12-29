@@ -1,11 +1,11 @@
 {
-  "codigo": 43,
-  "version": "0.43",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.43.apk",
+  "codigo": 44,
+  "version": "0.44",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.44.apk",
   "notas": {
-    "es": "Ahora avisa solo al abrir la app si hay una actualización. Además: conexión BLE rápida y arreglado el cierre al buscar en Android 12+.",
-    "en": "Now it checks for updates automatically when you open the app and shows a banner if there is one. Plus: fast BLE connection and fixed the crash when scanning on Android 12+.",
-    "pt": "Agora avisa sozinho ao abrir a app se houver atualização. Além disso: ligação BLE rápida e corrigido o fecho ao procurar no Android 12+.",
-    "zh": "现在打开应用时会自动检查更新并在有新版时提示。另外:蓝牙BLE连接快速,并修复了在 Android 12+ 搜索时的闪退。"
+    "es": "Búsqueda más limpia y rápida: BLE puro (como las apps que mejor van); el Bluetooth clásico pasa a un botón aparte para no estorbar. Nueva pantalla de Registro (en Avanzado) para ver qué hace la app, con botón para enviármelo al correo.",
+    "en": "Cleaner, faster scan: pure BLE (like the apps that work best); classic Bluetooth moved to its own button so it doesn't interfere. New Log screen (under Advanced) to see what the app does, with a button to email it to me.",
+    "pt": "Procura mais limpa e rápida: BLE puro (como as apps que funcionam melhor); o Bluetooth clássico passa para um botão à parte. Novo ecrã de Registo (em Avançado) para ver o que a app faz, com botão para mo enviar por email.",
+    "zh": "搜索更干净更快:纯 BLE(和表现最好的应用一样);经典蓝牙移到单独按钮以免干扰。新增日志screen(在高级中)查看应用运行情况,并可一键发邮件给我。"
   }
 }

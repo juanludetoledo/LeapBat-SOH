@@ -681,6 +681,36 @@ public class MainActivity extends Activity {
         /** Abre los ajustes de Bluetooth del sistema (para emparejar un Classic con su PIN). */
         @JavascriptInterface public void abreAjustesBt() { abreAjustes(); }
 
+        /** Abre el correo ya rellenado a Juanlu con el registro dentro (el usuario solo toca Enviar). */
+        @JavascriptInterface public void enviaRegistro(final String t) {
+            runOnUiThread(new Runnable() { @Override public void run() {
+                try {
+                    Intent i = new Intent(Intent.ACTION_SENDTO, android.net.Uri.parse("mailto:"))
+                            .putExtra(Intent.EXTRA_EMAIL, new String[]{"juanludetoledo@gmail.com"})
+                            .putExtra(Intent.EXTRA_SUBJECT, "Registro LeapBat-SOH (" + Build.MANUFACTURER + " " + Build.MODEL + ", Android " + Build.VERSION.RELEASE + ")")
+                            .putExtra(Intent.EXTRA_TEXT, t);
+                    startActivity(Intent.createChooser(i, "Enviar registro a Juanlu").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                } catch (Exception e) { comparteTexto(t); }
+            } });
+        }
+
+        /** Comparte un texto (el registro) por WhatsApp, correo, etc. */
+        @JavascriptInterface public void comparteTexto(final String t) {
+            runOnUiThread(new Runnable() { @Override public void run() {
+                try {
+                    Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain")
+                            .putExtra(Intent.EXTRA_SUBJECT, "Registro LeapBat-SOH")
+                            .putExtra(Intent.EXTRA_TEXT, t);
+                    startActivity(Intent.createChooser(i, "Compartir registro").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                } catch (Exception e) {
+                    try {
+                        android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                        if (cm != null) cm.setPrimaryClip(android.content.ClipData.newPlainText("LeapBat", t));
+                    } catch (Exception e2) {}
+                }
+            } });
+        }
+
         /** Escanea adaptadores BLE cercanos (pide permiso de ubicación si hace falta). */
         /** Permisos para escanear/conectar Bluetooth: en Android 12+ son SCAN/CONNECT (dispositivos cercanos); antes, ubicación. Pide los que falten. */
         private boolean permisosBtOk(int code) {
