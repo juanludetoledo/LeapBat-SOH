@@ -1,11 +1,11 @@
 {
-  "codigo": 57,
-  "version": "0.57",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.57.apk",
+  "codigo": 58,
+  "version": "0.58",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.58.apk",
   "notas": {
-    "es": "El SOH (salud de la batería) ahora es el dato protagonista en la pantalla principal: se ve grande siempre, con el % real y batería de color, o un «SOH no compatible» bien visible cuando el coche lo bloquea.",
-    "en": "SOH (battery health) is now the headline figure on the main screen: always shown big, with the real % and a colored battery, or a clear «SOH not supported» when the car blocks it.",
-    "pt": "O SOH (saúde da bateria) é agora o dado principal no ecrã principal: aparece sempre grande, com a % real e bateria colorida, ou um «SOH não compatível» bem visível quando o carro o bloqueia.",
-    "zh": "电池健康度 (SOH) 现在是主屏幕上的核心数据:始终大字显示真实百分比和彩色电池,车辆屏蔽时则清晰显示「不支持 SOH」。"
+    "es": "El estado de la batería (SOH, celdas y veredicto) ahora tiene protagonismo en más pantallas: en Resumen, en Celdas (con el SOH grande y el rango de celdas) y en la pestaña OBD (con el veredicto «Batería sana/excelente…» junto al SOH).",
+    "en": "Battery health (SOH, cells and verdict) now stands out on more screens: Summary, Cells (with big SOH and cell range) and the OBD tab (with the «Battery healthy/excellent…» verdict next to the SOH).",
+    "pt": "O estado da bateria (SOH, células e veredito) agora tem destaque em mais ecrãs: Resumo, Células (com o SOH grande e o intervalo das células) e no separador OBD (com o veredito «Bateria saudável/excelente…» junto ao SOH).",
+    "zh": "电池状态(SOH、电芯和评定)现在在更多屏幕上更醒目:概览、电芯页(大字 SOH 和电芯区间)以及 OBD 页(SOH 旁显示「电池健康/优秀…」评定)。"
   }
 }

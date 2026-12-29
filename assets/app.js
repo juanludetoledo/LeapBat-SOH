@@ -101,7 +101,7 @@ function renderObd(){
  function card(k,big){var v=ov(k);return '<button class="'+(big?'g ':'')+col(k,v)+'"><span class="t">'+onom(k)+'</span><b>'+val2(k)+'</b></button>'}
  var sohv=ov('soh'),scls=col('soh',sohv);
  var bigCard=sohv!=null
-   ?'<button class="g '+scls+'"><span class="t">'+onom('soh')+'</span><b>'+num(sohv,1)+'<i>%</i></b>'+bateria(ov('socUser'),scls,ov('current')>0.3)+'</button>'
+   ?'<button class="g '+scls+'"><span class="t">'+onom('soh')+'</span><b>'+num(sohv,1)+'<i>%</i></b>'+(nivelSalud()?'<span class="vsub">'+T(VTXT[nivelSalud().n])+'</span>':'')+bateria(ov('socUser'),scls,ov('current')>0.3)+'</button>'
    :'<button class="g"><span class="t">'+onom('soh')+'</span><b style="font-size:.62em;opacity:.95;font-weight:700;line-height:1.35;margin-top:.3em">'+T('sohnc')+'</b></button>';
  $('obdtar').innerHTML=bigCard+card('socUser')+card('vpack')+card('current')+card('pot')+(ov('tAvg')!=null?card('tAvg'):card('tambObd'))+card('delta')+(sohv==null?'<p class="nota">'+T('sohncnota')+'</p>':'');
  function cn(k){return ov(k)==null?'':'<span class="x">'+T('celda')+' '+num(ov(k),0)+'</span>'}
@@ -130,7 +130,7 @@ function saludHero(){
  return '<div class="hero '+VCLS[v.n]+'"><div class="hsoh"><span class="t">'+T('hsalud')+'</span><b>'+soh+'</b></div><div class="hinfo"><span class="vbadge">'+T(VTXT[v.n])+'</span>'+sub+'</div></div>'}
 function celdasVista(){
  if(OB.cvMin==null&&OB.cvMax==null)return '<p class="nota">'+T('hsin2')+'</p>';
- var v=nivelSalud(),head=v?'<div class="hero '+VCLS[v.n]+'"><div class="hinfo"><span class="vbadge">'+T(VTXT[v.n])+'</span>'+(v.d!=null?'<span class="hdet">'+T('hdif').replace('{d}',v.d)+'</span>':'')+'</div></div>':'';
+ var v=nivelSalud(),hsoh=v&&v.soh!=null?'<div class="hsoh"><span class="t">'+T('hsalud')+'</span><b>'+num(v.soh,1)+' %</b></div>':'',head=v?'<div class="hero '+VCLS[v.n]+'">'+hsoh+'<div class="hinfo"><span class="vbadge">'+T(VTXT[v.n])+'</span>'+(v.d!=null?'<span class="hdet">'+T('hdif').replace('{d}',v.d)+'</span>':'')+(OB.cvMin!=null&&OB.cvMax!=null?'<span class="hcel">'+T('celdas2')+' '+num(OB.cvMin,3)+'\u2013'+num(OB.cvMax,3)+' V</span>':'')+'</div></div>':'';
  return head+'<div class="tar" style="margin-top:.8rem"><button><span class="t">'+onom('cvMax')+'</span><b class="hi">'+otxt('cvMax')+'</b></button><button><span class="t">'+onom('cvMin')+'</span><b class="lo">'+otxt('cvMin')+'</b></button><button><span class="t">'+onom('delta')+'</span><b>'+otxt('delta')+'</b></button><button><span class="t">'+T('carga')+'</span><b>'+(OB.socUser!=null?num(OB.socUser,1)+'<i>%</i>':'\u2013')+'</b></button></div><p class="nota" style="margin-top:.8rem">'+T('celpercel')+'</p>'}
 function diagnostico(){if(!window.App)return;$('secDx').hidden=false;$('dx').textContent='…';setTimeout(function(){$('dx').textContent=App.diagnostico()},30);pag='av';pagina();datos();$('secDx').scrollIntoView({block:'start'})}
 function registro(){$('reg').textContent=window.App?App.registro():''}
