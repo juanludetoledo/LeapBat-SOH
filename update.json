@@ -1,11 +1,11 @@
 {
-  "codigo": 40,
-  "version": "0.40",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.40.apk",
+  "codigo": 41,
+  "version": "0.41",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.41.apk",
   "notas": {
-    "es": "Ahora compatible con adaptadores Bluetooth Classic (ELM327 clásico), además de los BLE. Los aparatos clásicos aparecen aunque no estén emparejados, y la app te guía para emparejarlos con el PIN 1234 o 0000.",
-    "en": "Now compatible with Bluetooth Classic adapters (classic ELM327), in addition to BLE ones. Classic devices show up even if not paired, and the app guides you to pair them with PIN 1234 or 0000.",
-    "pt": "Agora compatível com adaptadores Bluetooth Classic (ELM327 clássico), além dos BLE. Os aparelhos clássicos aparecem mesmo sem emparelhar, e a app guia-te para os emparelhar com o PIN 1234 ou 0000.",
-    "zh": "现已兼容经典蓝牙适配器(经典 ELM327),除 BLE 外。经典设备即使未配对也会显示,应用会引导你用 PIN 1234 或 0000 进行配对。"
+    "es": "Conexión BLE mucho más rápida: ahora engancha el adaptador al vuelo, como las apps que mejor funcionan. Quitados los retardos y reintentos lentos.",
+    "en": "Much faster BLE connection: it now grabs the adapter on the fly, like the apps that work best. Removed the slow delays and retries.",
+    "pt": "Ligação BLE muito mais rápida: agora apanha o adaptador no momento, como as apps que funcionam melhor. Removidos os atrasos e tentativas lentas.",
+    "zh": "蓝牙BLE连接大幅加快:现在能瞬间连上适配器,和表现最好的应用一样。去掉了缓慢的延迟和重试。"
   }
 }

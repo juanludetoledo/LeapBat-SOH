@@ -131,33 +131,23 @@ public final class ObdBle implements LectorBat {
         BluetoothAdapter a = BluetoothAdapter.getDefaultAdapter();
         if (a == null) throw new Exception("Este equipo no tiene Bluetooth");
         if (!a.isEnabled()) throw new Exception("El Bluetooth está apagado");
-        // Modo despertar: primero BUSCAMOS ese adaptador por BLE (su MAC). Solo intentamos cuando se anuncia.
-        if (log != null) log.linea("Buscando el adaptador OBD\u2026 (el OBD2 Bluetooth se anuncia poco, puede tardar)");
-        BluetoothDevice encontrado = buscaPorMac(a, mac, 18000);
-        if (encontrado != null) { if (log != null) log.linea("Adaptador localizado por BLE, conectando\u2026"); }
+        // Igual que la app de Juanma (que engancha al vuelo): escaneo rápido que CORTA en cuanto ve la MAC,
+        // y conexión DIRECTA (autoConnect=false, TRANSPORT_LE). Sin retardos ni autoConnect paciente, que es lo que ralentizaba.
+        if (log != null) log.linea("Buscando el adaptador OBD\u2026");
+        BluetoothDevice encontrado = buscaPorMac(a, mac, 10000);
+        if (encontrado != null) { if (log != null) log.linea("Localizado, conectando\u2026"); }
         else { if (log != null) log.linea("No se anuncia todav\u00eda; intento directo\u2026"); encontrado = a.getRemoteDevice(mac); }
         final BluetoothDevice dev = encontrado;
-        // RESPIRO tras parar el escaneo: conectar justo después provoca el error 133. Esto es lo que lo arregla.
-        Thread.sleep(800);
-        // connectGatt SIEMPRE en el hilo principal: lanzarlo desde un hilo secundario provoca el error 133.
+        listo = new CountDownLatch(1);
+        fallo = null; chWrite = null; chNotify = null; rx.clear();
+        // connectGatt en el hilo principal (evita el error 133 en algunas pantallas), directo y sin esperar.
         final android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
-        Exception ultimo = null;
-        for (int intento = 1; intento <= 3; intento++) {
-            listo = new CountDownLatch(1);
-            fallo = null; chWrite = null; chNotify = null; rx.clear();
-            final boolean paciente = (intento == 3); // último intento: autoConnect=true (más paciente)
-            main.post(new Runnable() { public void run() {
-                try { gatt = dev.connectGatt(ctx, paciente, cb, BluetoothDevice.TRANSPORT_LE); }
-                catch (Exception e) { fallo = e.getMessage(); listo.countDown(); }
-            } });
-            if (!listo.await(paciente ? 18 : 10, TimeUnit.SECONDS)) ultimo = new Exception("No respondió el adaptador BLE (tiempo agotado)");
-            else if (fallo != null) ultimo = new Exception(fallo);
-            else { ultimo = null; break; } // conectado y listo
-            final BluetoothGatt gg = gatt; gatt = null;
-            main.post(new Runnable() { public void run() { try { if (gg != null) { gg.disconnect(); gg.close(); } } catch (Exception e) {} } });
-            if (intento < 3) { if (log != null) log.linea("Reintentando conexión BLE\u2026"); Thread.sleep(900); }
-        }
-        if (ultimo != null) throw ultimo;
+        main.post(new Runnable() { public void run() {
+            try { gatt = dev.connectGatt(ctx, false, cb, BluetoothDevice.TRANSPORT_LE); }
+            catch (Exception e) { fallo = e.getMessage(); listo.countDown(); }
+        } });
+        if (!listo.await(15, TimeUnit.SECONDS)) { cerrar(); throw new Exception("No respondió el adaptador BLE (tiempo agotado)"); }
+        if (fallo != null) { cerrar(); throw new Exception(fallo); }
         // El canal ya está: limpiamos ruido inicial y reseteamos con calma.
         Thread.sleep(300); drena();
         if (log != null) log.linea("ATZ -> " + manda("ATZ", 3000));
