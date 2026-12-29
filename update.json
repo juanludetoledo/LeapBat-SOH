@@ -1,11 +1,11 @@
 {
-  "codigo": 52,
-  "version": "0.52",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.52.apk",
+  "codigo": 53,
+  "version": "0.53",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.53.apk",
   "notas": {
-    "es": "Conexión BLE como la app de Juanma: elige bien el servicio serie (salta los genéricos), activa avisos en todas las características y prueba cada canal de escritura hasta que responde. Así conecta con muchos más adaptadores (incluidos los tipo H100).",
-    "en": "BLE connection like Juanma's app: picks the right serial service (skips generic ones), enables notifications on all characteristics and tests each write channel until one responds. Connects with many more adapters (including H100-type).",
-    "pt": "Ligação BLE como a app do Juanma: escolhe bem o serviço série (salta os genéricos), ativa avisos em todas as características e testa cada canal de escrita até responder. Liga a muitos mais adaptadores (incluindo tipo H100).",
-    "zh": "蓝牙连接方式与 Juanma 的应用一致:正确选择串口服务(跳过通用服务),在所有特征上启用通知,并逐一测试写入通道直到响应。可连接更多适配器(包括 H100 类型)。"
+    "es": "Dos novedades: (1) al abrir la app busca el OBD y, si detecta un adaptador, conecta y lee solo (sin tocar nada). (2) En el coche, como no hay correo, el botón «Enviar a Juanlu» ahora avisa de hacer una foto y mandarla por privado (@juanludetoledo en Instagram/TikTok/Telegram) con el modelo y el problema.",
+    "en": "Two new things: (1) on open, the app searches for the OBD and, if it finds an adapter, connects and reads on its own. (2) On the car (no email), the «Send to Juanlu» button now tells you to take a photo and send it privately (@juanludetoledo on Instagram/TikTok/Telegram) with your model and the problem.",
+    "pt": "Duas novidades: (1) ao abrir, a app procura o OBD e, se detetar um adaptador, liga e lê sozinha. (2) No carro (sem email), o botão «Enviar ao Juanlu» agora avisa para tirar uma foto e enviá-la em privado (@juanludetoledo no Instagram/TikTok/Telegram) com o modelo e o problema.",
+    "zh": "两项新功能:(1) 打开应用时自动搜索 OBD,检测到适配器即自动连接并读取。(2) 在车机上(无邮件),「发送给 Juanlu」按钮会提示拍照并私信发送(Instagram/TikTok/Telegram 的 @juanludetoledo),附上车型和问题。"
   }
 }

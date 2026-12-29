@@ -704,6 +704,41 @@ public class MainActivity extends Activity {
         /** Abre los ajustes de Bluetooth del sistema (para emparejar un Classic con su PIN). */
         @JavascriptInterface public void abreAjustesBt() { abreAjustes(); }
 
+        private boolean permisoBtConcedido() {
+            if (android.os.Build.VERSION.SDK_INT < 23) return true;
+            if (android.os.Build.VERSION.SDK_INT >= 31)
+                return checkSelfPermission("android.permission.BLUETOOTH_SCAN") == android.content.pm.PackageManager.PERMISSION_GRANTED
+                        && checkSelfPermission("android.permission.BLUETOOTH_CONNECT") == android.content.pm.PackageManager.PERMISSION_GRANTED;
+            return checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED;
+        }
+
+        private boolean esNombreObd(String s) {
+            if (s == null) return false;
+            String u = s.toUpperCase();
+            return u.equals("V-LINK") || u.contains("OBD") || u.contains("ELM") || u.contains("VLINK")
+                    || u.contains("VGATE") || u.contains("VIECAR") || u.contains("ICAR") || u.contains("H100") || u.contains("KONNWEI");
+        }
+
+        /** Al abrir la app: busca un adaptador OBD por BLE y, si lo detecta (el guardado o uno con nombre de OBD), conecta y lee solo. */
+        @JavascriptInterface public void autoConecta() {
+            if (!permisoBtConcedido()) return;   // sin permiso concedido no molestamos al abrir
+            new Thread(new Runnable() { @Override public void run() {
+                aJs("{\"t\":\"autobuscando\"}");
+                final java.util.LinkedHashMap<String, String> enc = new java.util.LinkedHashMap<String, String>();
+                ObdBle.escanear(MainActivity.this, 8000, new ObdBle.Encontrado() {
+                    @Override public void dispositivo(String n, String m) { if (!enc.containsKey(m)) enc.put(m, n); }
+                });
+                String savMac = null;
+                String u = getPreferences(0).getString("ultObd", "");
+                if (u != null && u.length() > 0) { String[] p = u.split(";"); if (p.length > 0 && p[0].length() > 0) savMac = p[0]; }
+                String mac = null, nom = null;
+                if (savMac != null && enc.containsKey(savMac)) { mac = savMac; nom = enc.get(savMac); }
+                if (mac == null) for (java.util.Map.Entry<String, String> e : enc.entrySet()) { if (esNombreObd(e.getValue())) { mac = e.getKey(); nom = e.getValue(); break; } }
+                if (mac != null) aJs("{\"t\":\"autofound\",\"m\":\"" + mac + "\",\"n\":\"" + jsonEsc(nom == null ? mac : nom) + "\"}");
+                else aJs("{\"t\":\"autonone\"}");
+            } }, "auto-con").start();
+        }
+
         /** Abre el correo ya rellenado a Juanlu con el registro dentro (el usuario solo toca Enviar). */
         @JavascriptInterface public void enviaRegistro(final String t) {
             runOnUiThread(new Runnable() { @Override public void run() {
@@ -712,8 +747,13 @@ public class MainActivity extends Activity {
                             .putExtra(Intent.EXTRA_EMAIL, new String[]{"juanludetoledo@gmail.com"})
                             .putExtra(Intent.EXTRA_SUBJECT, "Registro LeapBat-SOH (" + Build.MANUFACTURER + " " + Build.MODEL + ", Android " + Build.VERSION.RELEASE + ")")
                             .putExtra(Intent.EXTRA_TEXT, t);
-                    startActivity(Intent.createChooser(i, "Enviar registro a Juanlu").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-                } catch (Exception e) { comparteTexto(t); }
+                    if (i.resolveActivity(getPackageManager()) != null) {
+                        startActivity(Intent.createChooser(i, "Enviar registro a Juanlu").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                    } else {
+                        // En el coche no suele haber correo: avisamos de mandarlo por foto.
+                        aJs("{\"t\":\"sinmail\"}");
+                    }
+                } catch (Exception e) { aJs("{\"t\":\"sinmail\"}"); }
             } });
         }
 
