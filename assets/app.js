@@ -119,7 +119,10 @@ var VCLS=['','bad','warn','ok','ok'],VTXT=['','vRev','vVig','vBuena','vExc'];
 function bateria(pct,cls,carga){var p=pct==null?0:Math.max(0,Math.min(100,pct));return '<div class="bat '+(cls||'c-ok')+'"><div class="batf" style="width:'+p+'%"></div>'+(pct!=null?'<span class="pc">'+Math.round(pct)+'%</span>':'')+(carga?'<span class="bolt">\u26a1</span>':'')+'</div>'}
 function saludHero(){
  var v=nivelSalud();
- if(!v)return '<div class="hero vacio"><b>'+T('hsin')+'</b><span>'+T('hsin2')+'</span></div>';
+ if(!v){
+  if(OB&&Object.keys(OB).length>0)return '<div class="hero nc"><span class="t">'+T('hsalud')+'</span><b>'+T('sohnc')+'</b><span class="ncn">'+T('sohncnota')+'</span></div>';
+  return '<div class="hero vacio"><b>'+T('hsin')+'</b><span>'+T('hsin2')+'</span></div>';
+ }
  var soh=v.soh!=null?num(v.soh,1)+' %':'\u2013',sub='';
  if(v.d!=null)sub+='<span class="hdet">'+T('hdif').replace('{d}',v.d)+'</span>';
  if(OB.cvMin!=null&&OB.cvMax!=null)sub+='<span class="hcel">'+T('celdas2')+' '+num(OB.cvMin,3)+'\u2013'+num(OB.cvMax,3)+' V</span>';

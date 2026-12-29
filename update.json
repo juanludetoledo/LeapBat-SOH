@@ -1,11 +1,11 @@
 {
-  "codigo": 56,
-  "version": "0.56",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.56.apk",
+  "codigo": 57,
+  "version": "0.57",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.57.apk",
   "notas": {
-    "es": "Se ve más grande el aviso «SOH no compatible en este coche» y el letrero de actualización disponible, para leerlos bien en la pantalla del coche.",
-    "en": "The «SOH not supported on this car» notice and the update banner are now bigger, easier to read on the car screen.",
-    "pt": "O aviso «SOH não compatível neste carro» e o letreiro de atualização agora são maiores, para ler bem no ecrã do carro.",
-    "zh": "「该车不支持 SOH」提示和更新横幅现在更大,方便在车机屏幕上阅读。"
+    "es": "El SOH (salud de la batería) ahora es el dato protagonista en la pantalla principal: se ve grande siempre, con el % real y batería de color, o un «SOH no compatible» bien visible cuando el coche lo bloquea.",
+    "en": "SOH (battery health) is now the headline figure on the main screen: always shown big, with the real % and a colored battery, or a clear «SOH not supported» when the car blocks it.",
+    "pt": "O SOH (saúde da bateria) é agora o dado principal no ecrã principal: aparece sempre grande, com a % real e bateria colorida, ou um «SOH não compatível» bem visível quando o carro o bloqueia.",
+    "zh": "电池健康度 (SOH) 现在是主屏幕上的核心数据:始终大字显示真实百分比和彩色电池,车辆屏蔽时则清晰显示「不支持 SOH」。"
   }
 }
