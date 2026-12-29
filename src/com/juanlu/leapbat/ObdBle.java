@@ -46,6 +46,7 @@ public final class ObdBle implements LectorBat {
         android.bluetooth.le.ScanSettings st = new android.bluetooth.le.ScanSettings.Builder()
                 .setScanMode(android.bluetooth.le.ScanSettings.SCAN_MODE_LOW_LATENCY).build();
         try { sc.startScan(null, st, cbk); try { Thread.sleep(ms); } catch (InterruptedException e) {} }
+        catch (Exception e) { /* falta permiso de Bluetooth/ubicación o BT apagado: no cerramos la app */ }
         finally { try { sc.stopScan(cbk); } catch (Exception e) {} }
     }
 

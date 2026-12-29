@@ -666,6 +666,7 @@ public class MainActivity extends Activity {
 
         /** Descubre adaptadores Bluetooth Classic cercanos, aunque no estén emparejados. */
         @JavascriptInterface public void buscaClassic() {
+            if (!permisosBtOk(90)) { aJs("{\"t\":\"blepem\"}"); return; }
             new Thread(new Runnable() { @Override public void run() {
                 aJs("{\"t\":\"sppest\"}");
                 Obd.descubrir(MainActivity.this, 12000, new Obd.Encontrado() {
@@ -681,15 +682,24 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void abreAjustesBt() { abreAjustes(); }
 
         /** Escanea adaptadores BLE cercanos (pide permiso de ubicación si hace falta). */
-        @JavascriptInterface public void buscaBle() {
-            if (android.os.Build.VERSION.SDK_INT >= 23
-                    && checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                runOnUiThread(new Runnable() { @Override public void run() {
-                    requestPermissions(new String[]{android.Manifest.permission.ACCESS_FINE_LOCATION}, 90);
-                } });
-                aJs("{\"t\":\"blepem\"}");
-                return;
+        /** Permisos para escanear/conectar Bluetooth: en Android 12+ son SCAN/CONNECT (dispositivos cercanos); antes, ubicación. Pide los que falten. */
+        private boolean permisosBtOk(int code) {
+            if (android.os.Build.VERSION.SDK_INT < 23) return true;
+            java.util.ArrayList<String> faltan = new java.util.ArrayList<String>();
+            if (android.os.Build.VERSION.SDK_INT >= 31) {
+                if (checkSelfPermission("android.permission.BLUETOOTH_SCAN") != android.content.pm.PackageManager.PERMISSION_GRANTED) faltan.add("android.permission.BLUETOOTH_SCAN");
+                if (checkSelfPermission("android.permission.BLUETOOTH_CONNECT") != android.content.pm.PackageManager.PERMISSION_GRANTED) faltan.add("android.permission.BLUETOOTH_CONNECT");
+            } else {
+                if (checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) != android.content.pm.PackageManager.PERMISSION_GRANTED) faltan.add(android.Manifest.permission.ACCESS_FINE_LOCATION);
             }
+            if (faltan.isEmpty()) return true;
+            final String[] arr = faltan.toArray(new String[0]);
+            runOnUiThread(new Runnable() { @Override public void run() { try { requestPermissions(arr, code); } catch (Exception e) {} } });
+            return false;
+        }
+
+        @JavascriptInterface public void buscaBle() {
+            if (!permisosBtOk(90)) { aJs("{\"t\":\"blepem\"}"); return; }
             new Thread(new Runnable() { @Override public void run() {
                 aJs("{\"t\":\"bleest\",\"c\":\"buscando\"}");
                 ObdBle.escanear(MainActivity.this, 12000, new ObdBle.Encontrado() {

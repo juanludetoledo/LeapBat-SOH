@@ -1,11 +1,11 @@
 {
-  "codigo": 41,
-  "version": "0.41",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.41.apk",
+  "codigo": 42,
+  "version": "0.42",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.42.apk",
   "notas": {
-    "es": "Conexión BLE mucho más rápida: ahora engancha el adaptador al vuelo, como las apps que mejor funcionan. Quitados los retardos y reintentos lentos.",
-    "en": "Much faster BLE connection: it now grabs the adapter on the fly, like the apps that work best. Removed the slow delays and retries.",
-    "pt": "Ligação BLE muito mais rápida: agora apanha o adaptador no momento, como as apps que funcionam melhor. Removidos os atrasos e tentativas lentas.",
-    "zh": "蓝牙BLE连接大幅加快:现在能瞬间连上适配器,和表现最好的应用一样。去掉了缓慢的延迟和重试。"
+    "es": "Conexión BLE rápida (engancha al vuelo) y arreglado el cierre de la app al buscar en Android 12+ (ahora pide bien el permiso de dispositivos cercanos).",
+    "en": "Fast BLE connection (grabs the adapter on the fly) and fixed the app closing when scanning on Android 12+ (now requests the Nearby devices permission correctly).",
+    "pt": "Ligação BLE rápida (apanha o adaptador no momento) e corrigido o fecho da app ao procurar no Android 12+ (agora pede bem a permissão de dispositivos próximos).",
+    "zh": "蓝牙BLE连接快速(瞬间连上),并修复了在 Android 12+ 搜索时应用闪退的问题(现已正确请求附近设备权限)。"
   }
 }
