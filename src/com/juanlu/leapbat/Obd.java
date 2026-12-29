@@ -216,11 +216,11 @@ public final class Obd implements LectorBat {
     /** Cabeceras CAN (11 bits) candidatas del BMS/módulo de batería según el modelo. La 722 es la del B05. */
     public static final String[] CABECERAS = {"722","7E5","72A","721","723","724","7E4","7E0","7E2","7E6","7E8","784","7A2","7B2","705","700","701","760"};
 
-    /** SOH a partir del PID estándar 015B (byte 0..255). En el C10 va calibrado al valor real (0xA5=96.25%);
-     *  si esa calibración se pasa de 100% (otros modelos como el B10), usa la fórmula estándar ×100/255. */
+    /** SOH a partir del PID 015B (byte 0..255), SOLO con la calibración validada del C10 (0xA5=96.25%).
+     *  En otros modelos (B10, etc.) este PID no es un SOH fiable: si el resultado sale fuera de rango,
+     *  el filtro anti-invento lo descarta y la pantalla muestra "—" en vez de un número inventado. */
     public static double sohDe015B(int raw) {
-        double cal = raw * (96.25 / 165.0);
-        return cal <= 105.0 ? cal : raw * (100.0 / 255.0);
+        return raw * (96.25 / 165.0);
     }
 
     /** Prueba cada cabecera hasta que el BMS responda a modo 22 (2201F2 SoH o 2201F1 SoC). Devuelve la que funciona, o null. */
