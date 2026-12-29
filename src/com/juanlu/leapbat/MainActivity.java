@@ -431,6 +431,7 @@ public class MainActivity extends Activity {
 
     /** Lee todos los parámetros de la batería por la conexión dada. */
     private void leeTodo(LectorBat o, Obd.Paso log, int[] hay) {
+        o.autodetecta(log);   // detecta el BMS del modelo y adapta la cabecera (una vez por conexión)
         int i = 0;
         for (Obd.P p : Obd.PARAMS) { if (i++ % 6 == 0) o.testerPresent(); emiteObd(p.clave, o.lee(p, log), hay); }
         double[] leg = o.leeLegislado(log);
@@ -438,8 +439,22 @@ public class MainActivity extends Activity {
     }
 
     private void emiteObd(String clave, double v, int[] hay) {
+        v = validaObd(clave, v);
         if (Double.isNaN(v)) aJs("{\"t\":\"obd\",\"k\":\"" + clave + "\",\"v\":null}");
         else { hay[0]++; aJs("{\"t\":\"obd\",\"k\":\"" + clave + "\",\"v\":" + v + "}"); }
+    }
+
+    /** Filtro anti-invento: descarta valores fuera de rango físico. Si el dato no es creíble para ESTE coche
+     *  (p.ej. el 015B en un B10 da un SOH imposible), devuelve NaN para que la pantalla muestre "—" en vez de inventar. */
+    private double validaObd(String clave, double v) {
+        if (Double.isNaN(v)) return v;
+        if (("soh".equals(clave) || "sohLeg".equals(clave)) && (v < 40 || v > 105)) return Double.NaN;        // SOH real nunca > 100%
+        if ("tambObd".equals(clave) && (v <= -40 || v > 80)) return Double.NaN;                               // -40 = sin dato
+        if (("tMax".equals(clave) || "tMin".equals(clave) || "tAvg".equals(clave)) && (v <= -40 || v > 90)) return Double.NaN;
+        if (("socUser".equals(clave) || "socAvg".equals(clave) || "socMin".equals(clave) || "socMax".equals(clave)) && (v < 0 || v > 100)) return Double.NaN;
+        if (("cvMax".equals(clave) || "cvMin".equals(clave) || "cvAvg".equals(clave)) && (v < 1.0 || v > 5.0)) return Double.NaN;
+        if ("vpack".equals(clave) && (v < 50 || v > 1000)) return Double.NaN;
+        return v;
     }
 
     @Override public void onRequestPermissionsResult(int code, String[] perms, int[] res) {

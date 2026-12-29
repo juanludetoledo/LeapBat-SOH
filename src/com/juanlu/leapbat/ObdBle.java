@@ -51,6 +51,8 @@ public final class ObdBle implements LectorBat {
     }
 
     private final Context ctx;
+    private String cabecera = "722";   // cabecera del BMS; se autodetecta por modelo
+    private boolean detectado = false;
     private BluetoothGatt gatt;
     private BluetoothGattCharacteristic chWrite, chNotify;
     private final LinkedBlockingQueue<byte[]> rx = new LinkedBlockingQueue<byte[]>();
@@ -168,10 +170,10 @@ public final class ObdBle implements LectorBat {
         try {
             manda("ATSH7DF", 1500);
             String r1 = manda("015B", 2500); if (log != null) log.linea("015B SOH -> " + r1);
-            Integer a = Obd.byteTras(r1, "415B"); if (a != null) soh = a * (96.25 / 165.0); // calibrado: 0xA5(165)=96.25% medido en C10
+            Integer a = Obd.byteTras(r1, "415B"); if (a != null) soh = Obd.sohDe015B(a);
             String r2 = manda("0146", 2500); if (log != null) log.linea("0146 temp -> " + r2);
             Integer t = Obd.byteTras(r2, "4146"); if (t != null) tamb = t - 40;
-            manda("ATSH722", 1500);
+            manda("ATSH" + cabecera, 1500);
         } catch (Exception e) { /* sin legislado */ }
         return new double[]{soh, tamb};
     }
@@ -188,8 +190,19 @@ public final class ObdBle implements LectorBat {
         } catch (Exception e) { return Double.NaN; }
     }
 
-    /** Barrido completo por BLE: apunta todos los DID que devuelven datos. */
+    /** Detecta la cabecera del BMS de este coche (una vez por conexión) y adapta las lecturas. */
+    public void autodetecta(Obd.Paso log) {
+        if (detectado) return;
+        detectado = true;
+        try {
+            String h = Obd.autoCabecera(new Obd.Lector() { public String cmd(String c, int ms) throws Exception { return manda(c, ms); } }, log);
+            manda("ATSH" + (h != null ? (cabecera = h) : "722"), 1000);
+        } catch (Exception e) {}
+    }
+
+    /** Barrido completo por BLE: autodetecta el modelo y apunta todos los DID que devuelven datos. */
     public void escaneaCeldas(Obd.Paso log) {
+        detectado = false; autodetecta(log);
         Obd.barrido(new Obd.Lector() { public String cmd(String c, int ms) throws Exception { return manda(c, ms); } }, log);
     }
 

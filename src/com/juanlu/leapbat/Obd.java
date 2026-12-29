@@ -82,6 +82,8 @@ public final class Obd implements LectorBat {
     };
 
     private BluetoothSocket sock;
+    private String cabecera = "722";   // cabecera del BMS; se autodetecta por modelo
+    private boolean detectado = false;
     private InputStream in;
     private OutputStream out;
 
@@ -176,10 +178,10 @@ public final class Obd implements LectorBat {
         try {
             manda("ATSH7DF", 1500);
             String r1 = manda("015B", 2500); if (log != null) log.linea("015B SOH -> " + r1);
-            Integer a = byteTras(r1, "415B"); if (a != null) soh = a * (96.25 / 165.0); // calibrado: 0xA5(165)=96.25% medido en C10
+            Integer a = byteTras(r1, "415B"); if (a != null) soh = sohDe015B(a);
             String r2 = manda("0146", 2500); if (log != null) log.linea("0146 temp -> " + r2);
             Integer t = byteTras(r2, "4146"); if (t != null) tamb = t - 40;
-            manda("ATSH722", 1500);
+            manda("ATSH" + cabecera, 1500);
         } catch (Exception e) { }
         return new double[]{soh, tamb};
     }
@@ -211,11 +213,54 @@ public final class Obd implements LectorBat {
         if (log != null) log.linea("=== FIN BARRIDO (" + hit + " con datos) ===");
     }
 
+    /** Cabeceras CAN (11 bits) candidatas del BMS/módulo de batería según el modelo. La 722 es la del B05. */
+    public static final String[] CABECERAS = {"722","7E5","72A","721","723","724","7E4","7E0","7E2","7E6","7E8","784","7A2","7B2","705","700","701","760"};
+
+    /** SOH a partir del PID estándar 015B (byte 0..255). En el C10 va calibrado al valor real (0xA5=96.25%);
+     *  si esa calibración se pasa de 100% (otros modelos como el B10), usa la fórmula estándar ×100/255. */
+    public static double sohDe015B(int raw) {
+        double cal = raw * (96.25 / 165.0);
+        return cal <= 105.0 ? cal : raw * (100.0 / 255.0);
+    }
+
+    /** Prueba cada cabecera hasta que el BMS responda a modo 22 (2201F2 SoH o 2201F1 SoC). Devuelve la que funciona, o null. */
+    public static String autoCabecera(Lector l, Paso log) {
+        if (log != null) log.linea("Detectando el BMS del coche (probando cabeceras)\u2026");
+        for (String h : CABECERAS) {
+            try {
+                l.cmd("ATSH" + h, 700);
+                String r = l.cmd("2201F2", 1400);
+                String hex = r.toUpperCase().replaceAll("[^0-9A-F]", "");
+                boolean ok = hex.contains("6201F2");
+                if (!ok) {
+                    String r2 = l.cmd("2201F1", 1400);
+                    String hex2 = r2.toUpperCase().replaceAll("[^0-9A-F]", "");
+                    if (hex2.contains("6201F1")) { ok = true; r = r2; }
+                }
+                if (log != null) log.linea("Cabecera " + h + " -> " + (ok ? "\u00a1RESPONDE! " : "no \u00b7 ") + r);
+                if (ok) { if (log != null) log.linea("BMS encontrado en la cabecera " + h); return h; }
+            } catch (Exception e) {}
+        }
+        if (log != null) log.linea("Ninguna cabecera respondi\u00f3 a modo 22 (este modelo puede bloquearlo, como el C10).");
+        return null;
+    }
+
     /** Un transporte que sabe mandar un comando crudo y devolver la respuesta (SPP o BLE). */
     public interface Lector { String cmd(String comando, int msTimeout) throws Exception; }
 
     /** Barrido completo por este transporte (SPP). */
+    /** Detecta la cabecera del BMS de este coche (una vez por conexión) y adapta las lecturas. */
+    public void autodetecta(Paso log) {
+        if (detectado) return;
+        detectado = true;
+        try {
+            String h = autoCabecera(new Lector() { public String cmd(String c, int ms) throws Exception { return manda(c, ms); } }, log);
+            manda("ATSH" + (h != null ? (cabecera = h) : "722"), 1000);
+        } catch (Exception e) {}
+    }
+
     public void escaneaCeldas(Paso log) {
+        detectado = false; autodetecta(log);
         barrido(new Lector() { public String cmd(String c, int ms) throws Exception { return manda(c, ms); } }, log);
     }
 
