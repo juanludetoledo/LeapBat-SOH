@@ -90,9 +90,19 @@ function otxt(k){var v=ov(k);return v==null?'\u2013':num(v,ODEC[k]||0)+(OUNID[k]
 function renderObd(){
  OB.delta=(OB.cvMax!=null&&OB.cvMin!=null)?(OB.cvMax-OB.cvMin)*1000:null;
  OB.pot=(OB.vpack!=null&&OB.current!=null)?OB.vpack*OB.current/1000:null;
- function card(k,big){var v=ov(k);return '<button class="'+(big?'g':'')+'"><span class="t">'+onom(k)+'</span><b>'+(v==null?'\u2013':num(v,ODEC[k]||0)+'<i>'+(OUNID[k]||'')+'</i>')+'</b></button>'}
- var sohv=ov('soh');
- var bigCard=sohv!=null?card('soh',1):'<button class="g"><span class="t">'+onom('soh')+'</span><b style="font-size:.4em;opacity:.8;font-weight:600;line-height:1.3">'+T('sohnc')+'</b></button>';
+ function col(k,v){if(v==null)return '';
+  if(k==='current'||k==='pot')return v>0.3?'c-charge':(v<-0.3?'c-draw':'');
+  if(k==='tMax'||k==='tMin'||k==='tAvg'||k==='tambObd')return v>=45?'c-bad':(v>=38?'c-warn':(v<=2?'c-info':'c-ok'));
+  if(k==='delta')return v>50?'c-bad':(v>25?'c-warn':'c-ok');
+  if(k==='soh')return v<85?'c-bad':(v<92?'c-warn':'c-ok');
+  if(k==='socUser'||k==='socMin'||k==='socMax'||k==='socAvg')return v<15?'c-bad':(v<30?'c-warn':'c-ok');
+  if(k==='cvMax'||k==='cvMin'||k==='cvAvg'||k==='vpack')return 'c-info';return ''}
+ function val2(k){var v=ov(k);if(v==null)return '\u2013';var sg=((k==='current'||k==='pot')&&v>0)?'+':'';return sg+num(v,ODEC[k]||0)+'<i>'+(OUNID[k]||'')+'</i>'}
+ function card(k,big){var v=ov(k);return '<button class="'+(big?'g ':'')+col(k,v)+'"><span class="t">'+onom(k)+'</span><b>'+val2(k)+'</b></button>'}
+ var sohv=ov('soh'),scls=col('soh',sohv);
+ var bigCard=sohv!=null
+   ?'<button class="g '+scls+'"><span class="t">'+onom('soh')+'</span><b>'+num(sohv,1)+'<i>%</i></b>'+bateria(ov('socUser'),scls,ov('current')>0.3)+'</button>'
+   :'<button class="g"><span class="t">'+onom('soh')+'</span><b style="font-size:.4em;opacity:.8;font-weight:600;line-height:1.3">'+T('sohnc')+'</b></button>';
  $('obdtar').innerHTML=bigCard+card('socUser')+card('vpack')+card('current')+card('pot')+(ov('tAvg')!=null?card('tAvg'):card('tambObd'))+card('delta')+(sohv==null?'<p class="nota">'+T('sohncnota')+'</p>':'');
  function cn(k){return ov(k)==null?'':'<span class="x">'+T('celda')+' '+num(ov(k),0)+'</span>'}
  $('obdcel').innerHTML='<div class="tar"><button><span class="t">'+onom('cvMax')+'</span><b class="hi">'+otxt('cvMax')+'</b>'+cn('cvMaxIdx')+'</button><button><span class="t">'+onom('cvMin')+'</span><b class="lo">'+otxt('cvMin')+'</b>'+cn('cvMinIdx')+'</button><button><span class="t">'+onom('cvAvg')+'</span><b>'+otxt('cvAvg')+'</b></button><button><span class="t">'+onom('delta')+'</span><b>'+otxt('delta')+'</b></button></div>';
@@ -106,13 +116,14 @@ function nivelSalud(){
  if(d!=null){if(d>50)n=Math.min(n,1);else if(d>25)n=Math.min(n,2);else if(d>10)n=Math.min(n,3)}
  return {soh:soh,d:d,n:n}}
 var VCLS=['','bad','warn','ok','ok'],VTXT=['','vRev','vVig','vBuena','vExc'];
+function bateria(pct,cls,carga){var p=pct==null?0:Math.max(0,Math.min(100,pct));return '<div class="bat '+(cls||'c-ok')+'"><div class="batf" style="width:'+p+'%"></div>'+(pct!=null?'<span class="pc">'+Math.round(pct)+'%</span>':'')+(carga?'<span class="bolt">\u26a1</span>':'')+'</div>'}
 function saludHero(){
  var v=nivelSalud();
  if(!v)return '<div class="hero vacio"><b>'+T('hsin')+'</b><span>'+T('hsin2')+'</span></div>';
  var soh=v.soh!=null?num(v.soh,1)+' %':'\u2013',sub='';
  if(v.d!=null)sub+='<span class="hdet">'+T('hdif').replace('{d}',v.d)+'</span>';
  if(OB.cvMin!=null&&OB.cvMax!=null)sub+='<span class="hcel">'+T('celdas2')+' '+num(OB.cvMin,3)+'\u2013'+num(OB.cvMax,3)+' V</span>';
- if(OB.socUser!=null)sub+='<span class="hsoc">'+T('carga')+' '+num(OB.socUser,1)+' %</span>';
+ if(OB.socUser!=null)sub+='<span class="hsoc">'+T('carga')+' '+num(OB.socUser,1)+' %</span>'+bateria(OB.socUser,VCLS[v.n],ov('current')>0.3);
  return '<div class="hero '+VCLS[v.n]+'"><div class="hsoh"><span class="t">'+T('hsalud')+'</span><b>'+soh+'</b></div><div class="hinfo"><span class="vbadge">'+T(VTXT[v.n])+'</span>'+sub+'</div></div>'}
 function celdasVista(){
  if(OB.cvMin==null&&OB.cvMax==null)return '<p class="nota">'+T('hsin2')+'</p>';

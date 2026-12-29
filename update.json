@@ -1,11 +1,11 @@
 {
-  "codigo": 48,
-  "version": "0.48",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.48.apk",
+  "codigo": 49,
+  "version": "0.49",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.49.apk",
   "notas": {
-    "es": "Nuevo: corriente (DID 2201B2, con signo) y potencia en kW (voltios × amperios). Sale siempre: positivo cargando, negativo conduciendo, ~0 parado. Igual que la app de Juanma.",
-    "en": "New: current (DID 2201B2, signed) and power in kW (volts × amps). Always shown: positive when charging, negative when driving, ~0 when parked. Like Juanma's app.",
-    "pt": "Novo: corrente (DID 2201B2, com sinal) e potência em kW (volts × amperes). Aparece sempre: positivo a carregar, negativo a conduzir, ~0 parado. Como a app do Juanma.",
-    "zh": "新增:电流(DID 2201B2,带符号)和功率 kW(电压 × 电流)。始终显示:充电为正,行驶为负,停车约 0。与 Juanma 的应用一致。"
+    "es": "Interfaz nueva más bonita y con colores: batería visual que se llena con la carga y se pone verde/ámbar/roja según la salud (con ⚡ al cargar), y tarjetas con color según el valor (corriente verde si carga, temperaturas, celdas…). Se adapta a móvil y a la pantalla del coche.",
+    "en": "New prettier, colorful interface: a visual battery that fills with the charge and turns green/amber/red by health (with ⚡ when charging), and color-coded cards by value. Adapts to phone and car screen.",
+    "pt": "Nova interface mais bonita e colorida: bateria visual que enche com a carga e fica verde/âmbar/vermelha pela saúde (com ⚡ ao carregar) e cartões com cor pelo valor. Adapta-se ao telemóvel e ao ecrã do carro.",
+    "zh": "全新更美观的彩色界面:可视化电池随电量填充,并按健康度变绿/琥珀/红(充电时显示⚡),卡片按数值着色。适配手机和车机屏幕。"
   }
 }

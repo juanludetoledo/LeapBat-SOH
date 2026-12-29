@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LeapBat-SOH</title>
 <style>
-:root{--f:#fff;--p:#edf3f6;--p2:#dbe6eb;--t:#10212b;--s:#435660;--l:#c3d1d8;--a:#0b6e4f;--at:#fff;--hi:#a63c00;--lo:#0057b0;--av:#ffe2a8;--avt:#3d2900}
-.noche{--f:#0f171c;--p:#1b272e;--p2:#2a3942;--t:#f2f6f7;--s:#b3c2c9;--l:#3a4b55;--a:#7fdcb5;--at:#06281b;--hi:#ffb473;--lo:#86c8ff;--av:#5a4310;--avt:#ffedc4}
+:root{--f:#fff;--p:#edf3f6;--p2:#dbe6eb;--t:#10212b;--s:#435660;--l:#c3d1d8;--a:#0b6e4f;--at:#fff;--hi:#a63c00;--lo:#0057b0;--av:#ffe2a8;--avt:#3d2900;--ok:#12a150;--okb:#d7f5e3;--warn:#c77700;--warnb:#ffeccb;--bad:#d22d2d;--badb:#fbdddb;--info:#0a74da;--infob:#d7ebfd}
+.noche{--f:#0f171c;--p:#1b272e;--p2:#2a3942;--t:#f2f6f7;--s:#b3c2c9;--l:#3a4b55;--a:#7fdcb5;--at:#06281b;--hi:#ffb473;--lo:#86c8ff;--av:#5a4310;--avt:#ffedc4;--ok:#49d987;--okb:#113526;--warn:#ffb446;--warnb:#3b2a08;--bad:#ff6b6b;--badb:#3a1718;--info:#5cb3ff;--infob:#0e2742}
 *{box-sizing:border-box;margin:0}
 html{font-size:18px}
 body{background:var(--f);color:var(--t);font-family:sans-serif;line-height:1.4;padding:.8rem 1.1rem 2.5rem;-webkit-tap-highlight-color:transparent;}
@@ -62,6 +62,31 @@ dl div{display:flex;justify-content:space-between;border-bottom:1px solid var(--
 .car .acc>*{margin:0 .6rem 0 0}.car #est{margin-top:.6rem;font-size:1.1rem}.car #sub{display:inline}
 .car .tar{margin-top:.7rem;grid-gap:.7rem}.car .tar button{min-height:6.7rem;padding:.6rem 1rem}.car .tar b{font-size:2.2rem}.car .tar .g b{font-size:5.6rem}.car .tar .t{font-size:1rem}
 .car #res>.nota{margin-top:.6rem!important}
+/* ---- Capa visual: tarjetas con color de estado y batería ---- */
+.tar button{position:relative;background:var(--p);transition:background .25s,box-shadow .25s;overflow:hidden}
+.tar .c-ok{background:var(--okb);box-shadow:inset .38rem 0 0 var(--ok)}.tar .c-ok b{color:var(--ok)}
+.tar .c-warn{background:var(--warnb);box-shadow:inset .38rem 0 0 var(--warn)}.tar .c-warn b{color:var(--warn)}
+.tar .c-bad{background:var(--badb);box-shadow:inset .38rem 0 0 var(--bad)}.tar .c-bad b{color:var(--bad)}
+.tar .c-info{background:var(--infob);box-shadow:inset .38rem 0 0 var(--info)}.tar .c-info b{color:var(--info)}
+.tar .c-charge{background:var(--okb);box-shadow:inset .38rem 0 0 var(--ok)}.tar .c-charge b{color:var(--ok)}
+.tar .c-draw{background:var(--warnb);box-shadow:inset .38rem 0 0 var(--warn)}.tar .c-draw b{color:var(--warn)}
+.tar .g.c-ok b,.tar .g.c-warn b,.tar .g.c-bad b{color:inherit}
+.tar .g.c-ok b{color:var(--ok)}.tar .g.c-warn b{color:var(--warn)}.tar .g.c-bad b{color:var(--bad)}
+.ic{font-style:normal;margin-right:.35em}
+/* batería */
+.bat{position:relative;height:1.55rem;border:.18rem solid var(--s);border-radius:.4rem;margin:.6rem 0 .3rem;background:var(--p2);overflow:visible}
+.bat::after{content:"";position:absolute;right:-.42rem;top:50%;transform:translateY(-50%);width:.3rem;height:.62rem;background:var(--s);border-radius:0 .15rem .15rem 0}
+.batf{height:100%;width:0;background:var(--ok);border-radius:.22rem 0 0 .22rem;transition:width .5s ease,background .3s}
+.bat.c-warn .batf{background:var(--warn)}.bat.c-bad .batf{background:var(--bad)}.bat.c-ok .batf{background:var(--ok)}
+.bat .pc{position:absolute;top:50%;left:.5rem;transform:translateY(-50%);font-size:.85rem;font-weight:800;color:var(--t);text-shadow:0 0 4px var(--p2),0 0 4px var(--p2)}
+.bat .bolt{position:absolute;top:50%;right:.5rem;transform:translateY(-50%);font-size:1rem}
+.g .bat{height:1.9rem;margin-top:.7rem}.g .bat .pc{font-size:1rem}
+/* hero con degradado */
+.hero{box-shadow:0 3px 14px rgba(0,0,0,.07)}
+.hero.ok{background:linear-gradient(135deg,var(--okb),var(--p));border-color:var(--ok)}
+.hero.ok .hsoh b{color:var(--ok)}
+.hero .hbat{width:7rem;flex:none}
+@media(max-width:760px){.hero .hbat{width:5rem}}
 </style></head><body>
 <div id="lado"><header><h1>LeapBat-SOH<small id="ver"></small></h1><div class="bar"><span id="idi"></span><button id="tema"></button></div></header>
 <nav id="nav"><button data-p="res" data-t="resumen"></button><button data-p="ce" data-t="tabcel"></button><button data-p="av" data-t="avanz"></button><button data-p="ob" data-t="tabobd"></button><button data-p="ac" data-t="acerca"></button></nav></div>
