@@ -37,6 +37,7 @@ public class MainActivity extends Activity {
     private Tarea tarea;
     private String informe = "";
     private volatile LectorBat vivo;          // conexión OBD abierta que se reutiliza entre lecturas
+    private volatile String histClave = "";   // adaptador OBD actual (clave del histórico de envejecimiento)
     private volatile String devVivo;              // "mac;tipo" de la conexión viva
     private volatile boolean quiereObd;           // modo despertar: seguir reintentando hasta conectar
     private volatile boolean quiereAuto;          // búsqueda automática al abrir: seguir buscando hasta detectar el OBD
@@ -442,10 +443,35 @@ public class MainActivity extends Activity {
     private void leeTodo(LectorBat o, Obd.Paso log, int[] hay) {
         o.autodetecta(log);   // detecta el BMS del modelo y adapta la cabecera (una vez por conexión)
         int i = 0;
-        for (Obd.P p : Obd.PARAMS) { if (i++ % 6 == 0) o.testerPresent(); emiteObd(p.clave, o.lee(p, log), hay); }
+        java.util.HashMap<String,Double> vals = new java.util.HashMap<>();
+        for (Obd.P p : Obd.PARAMS) {
+            if (i++ % 6 == 0) o.testerPresent();
+            double v = o.lee(p, log);
+            emiteObd(p.clave, v, hay);
+            double vv = validaObd(p.clave, v);
+            if (!Double.isNaN(vv)) vals.put(p.clave, vv);
+        }
         double[] leg = o.leeLegislado(log);
         // El 015B NO es un SOH fiable (salvo el B05 por modo 22, que ya va en "soh"): no lo mostramos como SOH.
         emiteObd("tambObd", leg[1], hay);
+        // Histórico de envejecimiento: SOLO si hay SOH real. Nunca inventa (ver Historial.java).
+        Double soh = vals.get("soh");
+        if (soh != null) {
+            Double cvMax = vals.get("cvMax"), cvMin = vals.get("cvMin"), soc = vals.get("socUser");
+            double delta = (cvMax != null && cvMin != null) ? (cvMax - cvMin) * 1000.0 : Double.NaN;
+            try {
+                boolean nuevo = Historial.registra(this, histClave, "", soh, delta, soc == null ? Double.NaN : soc);
+                if (nuevo) aJs("{\"t\":\"histnuevo\"}");
+            } catch (Exception e) {}
+        }
+    }
+
+    /** Clave del histórico: el adaptador de esta sesión, o el último guardado. */
+    private String claveHist() {
+        if (histClave != null && !histClave.isEmpty()) return histClave;
+        String u = getPreferences(0).getString("ultObd", "");
+        int k = u.indexOf(';');
+        return k > 0 ? u.substring(0, k) : u;
     }
 
     private void emiteObd(String clave, double v, int[] hay) {
@@ -865,6 +891,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface public void leeObd(final String mac, final String tipo) {
             quiereObd = true; quiereAuto = false;   // ya hay un dispositivo elegido: paramos la búsqueda automática
+            histClave = mac == null ? "" : mac;     // clave del histórico = este adaptador OBD
             new Thread(new Runnable() { @Override public void run() { synchronized (obdLock) {
                 final int[] hay = {0};
                 final Obd.Paso log = new Obd.Paso() { @Override public void linea(String s) {
@@ -1001,6 +1028,8 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface public String ultObd() { return getPreferences(0).getString("ultObd", ""); }
         @JavascriptInterface public void ponUltObd(String s) { getPreferences(0).edit().putString("ultObd", s).apply(); }
+        /** Histórico de envejecimiento del SOH para el adaptador actual (o el último usado). */
+        @JavascriptInterface public String historialJson() { return Historial.json(MainActivity.this, claveHist()); }
         @JavascriptInterface public String coche() { return getPreferences(0).getString("coche", ""); }
 
         @JavascriptInterface public void ponCoche(String c) { getPreferences(0).edit().putString("coche", c).apply(); }
