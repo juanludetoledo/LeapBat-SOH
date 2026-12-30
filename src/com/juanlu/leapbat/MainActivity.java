@@ -744,7 +744,10 @@ public class MainActivity extends Activity {
             if (s == null) return false;
             String u = s.toUpperCase();
             return u.equals("V-LINK") || u.contains("OBD") || u.contains("ELM") || u.contains("VLINK")
-                    || u.contains("VGATE") || u.contains("VIECAR") || u.contains("ICAR") || u.contains("H100") || u.contains("KONNWEI");
+                    || u.contains("VGATE") || u.contains("VIECAR") || u.contains("ICAR") || u.contains("H100") || u.contains("KONNWEI")
+                    || u.contains("LELINK") || u.contains("OBDLINK") || u.contains("VEEPEAK") || u.contains("VPECKER")
+                    || u.contains("BAFX") || u.contains("PLX") || u.contains("CARISTA") || u.contains("ANCEL")
+                    || u.contains("AUTOPHIX") || u.contains("NEXAS") || u.contains("SCANTOOL") || u.contains("KW9") || u.contains("CAN OBD");
         }
 
         /** Al abrir la app: busca el OBD y, si lo detecta, conecta y lee solo. Sigue intentándolo hasta encontrarlo,
@@ -782,16 +785,24 @@ public class MainActivity extends Activity {
                             @Override public void dispositivo(String n, String m) { if (!enc.containsKey(m)) enc.put(m, n); }
                         });
                         if (!quiereAuto || vivo != null) break;
-                        java.util.ArrayList<String> macs = new java.util.ArrayList<String>();
-                        for (java.util.Map.Entry<String, String> e : enc.entrySet()) if (esNombreObd(e.getValue())) macs.add(e.getKey());
-                        if (macs.size() == 1) {
-                            String m = macs.get(0); quiereAuto = false; lanzado = true;
-                            aJs("{\"t\":\"autofound\",\"m\":\"" + m + "\",\"n\":\"" + jsonEsc(enc.get(m)) + "\",\"tipo\":\"ble\"}");
+                        java.util.ArrayList<String[]> cand = new java.util.ArrayList<String[]>();   // {mac, nombre, tipo}
+                        for (java.util.Map.Entry<String, String> e : enc.entrySet()) if (esNombreObd(e.getValue())) cand.add(new String[]{e.getKey(), e.getValue(), "ble"});
+                        if (cand.isEmpty()) {   // por BLE no hay: probamos BLUETOOTH CLÁSICO (muchos vLinker/Vgate van en clásico en Android)
+                            final java.util.LinkedHashMap<String, String> encC = new java.util.LinkedHashMap<String, String>();
+                            Obd.descubrir(MainActivity.this, 6000, new Obd.Encontrado() {
+                                @Override public void dispositivo(String n, String m) { if (!encC.containsKey(m)) encC.put(m, n); }
+                            });
+                            if (!quiereAuto || vivo != null) break;
+                            for (java.util.Map.Entry<String, String> e : encC.entrySet()) if (esNombreObd(e.getValue())) cand.add(new String[]{e.getKey(), e.getValue(), "spp"});
+                        }
+                        if (cand.size() == 1) {
+                            String[] c = cand.get(0); quiereAuto = false; lanzado = true;
+                            aJs("{\"t\":\"autofound\",\"m\":\"" + c[0] + "\",\"n\":\"" + jsonEsc(c[1]) + "\",\"tipo\":\"" + c[2] + "\"}");
                             break;
                         }
-                        if (macs.size() > 1) {   // varios: que elija el usuario
+                        if (cand.size() > 1) {   // varios: que elija el usuario
                             StringBuilder js = new StringBuilder("{\"t\":\"autovarios\",\"lista\":[");
-                            for (int i = 0; i < macs.size(); i++) { String m = macs.get(i); if (i > 0) js.append(','); js.append("{\"m\":\"").append(m).append("\",\"n\":\"").append(jsonEsc(enc.get(m))).append("\"}"); }
+                            for (int i = 0; i < cand.size(); i++) { String[] c = cand.get(i); if (i > 0) js.append(','); js.append("{\"m\":\"").append(c[0]).append("\",\"n\":\"").append(jsonEsc(c[1])).append("\",\"tipo\":\"").append(c[2]).append("\"}"); }
                             js.append("]}"); quiereAuto = false; lanzado = true; aJs(js.toString()); break;
                         }
                         aJs("{\"t\":\"autoreintento\",\"n\":" + intento + "}");

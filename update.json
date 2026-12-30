@@ -1,11 +1,11 @@
 {
-  "codigo": 60,
-  "version": "0.60",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.60.apk",
+  "codigo": 61,
+  "version": "0.61",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.61.apk",
   "notas": {
-    "es": "Nuevo: pestaña «Histórico» con el envejecimiento del SOH a lo largo del tiempo (gráfica). Fiable y sin inventos: cada punto es la mediana de 3 o más lecturas en días distintos, así una lectura errónea no cuenta como degradación. Se guarda en el teléfono, por adaptador OBD.",
-    "en": "New: «History» tab showing SOH aging over time (chart). Reliable, no made-up data: each point is the median of 3+ readings on different days, so a single bad reading never counts as degradation. Stored on the phone, per OBD adapter.",
-    "pt": "Novo: separador «Histórico» com o envelhecimento do SOH ao longo do tempo (gráfico). Fiável e sem invenções: cada ponto é a mediana de 3 ou mais leituras em dias diferentes, para que uma leitura errada não conte como degradação. Guardado no telemóvel, por adaptador OBD.",
-    "zh": "新增:「历史」页,显示 SOH 随时间的老化情况(图表)。可靠且无虚构数据:每个点都是不同日期 3 次以上读数的中位数,因此单次误读不会被当作衰减。数据保存在手机上,按 OBD 适配器区分。"
+    "es": "Detección de OBD más robusta: la autoconexión al abrir ahora prueba también Bluetooth CLÁSICO (no solo BLE), así encuentra adaptadores tipo vLinker/Vgate que en Android van en clásico. Más nombres de adaptador reconocidos. Y si la conexión BLE rápida falla, reintenta con el método «paciente» (como versiones antiguas), sin perder velocidad en los demás.",
+    "en": "More robust OBD detection: auto-connect on open now also tries CLASSIC Bluetooth (not just BLE), so it finds vLinker/Vgate-type adapters that run in classic mode on Android. More adapter names recognized. And if the fast BLE connect fails, it retries with the «patient» method (like older versions), without slowing the rest.",
+    "pt": "Deteção de OBD mais robusta: a ligação automática ao abrir agora também tenta Bluetooth CLÁSSICO (não só BLE), encontrando adaptadores tipo vLinker/Vgate que no Android vão em clássico. Mais nomes de adaptador reconhecidos. E se a ligação BLE rápida falhar, tenta o método «paciente» (como versões antigas), sem perder velocidade nos restantes.",
+    "zh": "更可靠的 OBD 检测:打开时的自动连接现在也会尝试经典蓝牙(不仅是 BLE),因此能找到在安卓上以经典模式运行的 vLinker/Vgate 类适配器。识别更多适配器名称。若快速 BLE 连接失败,会用「耐心」方式重试(与旧版相同),同时不拖慢其他适配器。"
   }
 }

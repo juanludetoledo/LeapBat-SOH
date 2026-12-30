@@ -181,7 +181,19 @@ public final class ObdBle implements LectorBat {
         return found[0];
     }
 
+    /** Conecta: primero el método rápido (autoConnect=false). Si falla, reintenta con el método "paciente"
+     *  (autoConnect=true), como las versiones antiguas, para adaptadores quisquillosos. El camino rápido queda igual. */
     public void conectar(String mac, Obd.Paso log) throws Exception {
+        try {
+            conectaUna(mac, log, false);
+        } catch (Exception e) {
+            if (log != null) log.linea("Reintento con método paciente (autoConnect)\u2026");
+            try { cerrar(); } catch (Exception e2) {}
+            conectaUna(mac, log, true);
+        }
+    }
+
+    private void conectaUna(String mac, Obd.Paso log, boolean paciente) throws Exception {
         BluetoothAdapter a = BluetoothAdapter.getDefaultAdapter();
         if (a == null) throw new Exception("Este equipo no tiene Bluetooth");
         if (!a.isEnabled()) throw new Exception("El Bluetooth está apagado");
@@ -197,10 +209,10 @@ public final class ObdBle implements LectorBat {
         // connectGatt en el hilo principal (evita el error 133 en algunas pantallas), directo y sin esperar.
         final android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
         main.post(new Runnable() { public void run() {
-            try { gatt = dev.connectGatt(ctx, false, cb, BluetoothDevice.TRANSPORT_LE); }
+            try { gatt = dev.connectGatt(ctx, paciente, cb, BluetoothDevice.TRANSPORT_LE); }
             catch (Exception e) { fallo = e.getMessage(); listo.countDown(); }
         } });
-        if (!listo.await(15, TimeUnit.SECONDS)) { cerrar(); throw new Exception("No respondió el adaptador BLE (tiempo agotado)"); }
+        if (!listo.await(paciente ? 22 : 15, TimeUnit.SECONDS)) { cerrar(); throw new Exception("No respondió el adaptador BLE (tiempo agotado)"); }
         if (fallo != null) { cerrar(); throw new Exception(fallo); }
         // El canal ya está. Probamos cada característica de escritura con ATZ hasta que una responda (como Juanma): así vale con más adaptadores.
         Thread.sleep(300);
