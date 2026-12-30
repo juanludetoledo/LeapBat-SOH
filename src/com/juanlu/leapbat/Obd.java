@@ -28,6 +28,16 @@ public final class Obd implements LectorBat {
         final BluetoothAdapter a = BluetoothAdapter.getDefaultAdapter();
         if (a == null || !a.isEnabled()) return;
         final java.util.HashSet<String> vistos = new java.util.HashSet<String>();
+        // PRIMERO los ya EMPAREJADOS: un adaptador OBD emparejado no suele estar en modo "visible" (solo conectable),
+        // así que el inquiry no lo ve. Los reportamos directamente (es como conecta ABRP: al emparejado, por su MAC).
+        try {
+            for (BluetoothDevice d : a.getBondedDevices()) {
+                if (d == null || d.getAddress() == null) continue;
+                vistos.add(d.getAddress());
+                String n = d.getName();
+                cb.dispositivo(n == null ? d.getAddress() : n, d.getAddress());
+            }
+        } catch (Exception e) {}
         final java.util.concurrent.CountDownLatch fin = new java.util.concurrent.CountDownLatch(1);
         final android.content.BroadcastReceiver rx = new android.content.BroadcastReceiver() {
             @Override public void onReceive(android.content.Context c, android.content.Intent i) {

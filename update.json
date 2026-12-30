@@ -1,11 +1,11 @@
 {
-  "codigo": 61,
-  "version": "0.61",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.61.apk",
+  "codigo": 62,
+  "version": "0.62",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.62.apk",
   "notas": {
-    "es": "Detección de OBD más robusta: la autoconexión al abrir ahora prueba también Bluetooth CLÁSICO (no solo BLE), así encuentra adaptadores tipo vLinker/Vgate que en Android van en clásico. Más nombres de adaptador reconocidos. Y si la conexión BLE rápida falla, reintenta con el método «paciente» (como versiones antiguas), sin perder velocidad en los demás.",
-    "en": "More robust OBD detection: auto-connect on open now also tries CLASSIC Bluetooth (not just BLE), so it finds vLinker/Vgate-type adapters that run in classic mode on Android. More adapter names recognized. And if the fast BLE connect fails, it retries with the «patient» method (like older versions), without slowing the rest.",
-    "pt": "Deteção de OBD mais robusta: a ligação automática ao abrir agora também tenta Bluetooth CLÁSSICO (não só BLE), encontrando adaptadores tipo vLinker/Vgate que no Android vão em clássico. Mais nomes de adaptador reconhecidos. E se a ligação BLE rápida falhar, tenta o método «paciente» (como versões antigas), sem perder velocidade nos restantes.",
-    "zh": "更可靠的 OBD 检测:打开时的自动连接现在也会尝试经典蓝牙(不仅是 BLE),因此能找到在安卓上以经典模式运行的 vLinker/Vgate 类适配器。识别更多适配器名称。若快速 BLE 连接失败,会用「耐心」方式重试(与旧版相同),同时不拖慢其他适配器。"
+    "es": "Arreglo importante de conexión: el escáner clásico (y el auto) ahora incluyen los adaptadores OBD YA EMPAREJADOS. Antes solo detectaba los que estaban en modo «visible», y un OBD emparejado no suele estarlo (solo conectable), por eso apps como ABRP conectaban y LeapBat-SOH no. Recuerda: solo una app puede usar el OBD a la vez (cierra ABRP antes).",
+    "en": "Important connection fix: the classic (and auto) scan now also includes ALREADY-PAIRED OBD adapters. Before it only detected ones in «discoverable» mode, and a paired OBD usually isn't (only connectable), which is why apps like ABRP connected and LeapBat-SOH didn't. Remember: only one app can use the OBD at a time (close ABRP first).",
+    "pt": "Correção importante de ligação: o scan clássico (e o automático) agora também inclui os adaptadores OBD JÁ EMPARELHADOS. Antes só detetava os que estavam em modo «visível», e um OBD emparelhado normalmente não está (só conectável), por isso apps como ABRP ligavam e o LeapBat-SOH não. Lembra: só uma app pode usar o OBD de cada vez (fecha o ABRP primeiro).",
+    "zh": "重要连接修复:经典(及自动)扫描现在也包含已配对的 OBD 适配器。之前只检测处于「可被发现」模式的设备,而已配对的 OBD 通常不处于该模式(仅可连接),这就是 ABRP 等应用能连而 LeapBat-SOH 不能的原因。注意:同一时间只能有一个应用使用 OBD(请先关闭 ABRP)。"
   }
 }
