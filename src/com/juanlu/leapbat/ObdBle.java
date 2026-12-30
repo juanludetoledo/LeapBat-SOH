@@ -184,10 +184,11 @@ public final class ObdBle implements LectorBat {
     /** Conecta: primero el método rápido (autoConnect=false). Si falla, reintenta con el método "paciente"
      *  (autoConnect=true), como las versiones antiguas, para adaptadores quisquillosos. El camino rápido queda igual. */
     public void conectar(String mac, Obd.Paso log) throws Exception {
-        try {
-            conectaUna(mac, log, false);
-        } catch (Exception e) {
-            if (log != null) log.linea("Reintento con método paciente (autoConnect)\u2026");
+        try { conectaUna(mac, log, false); return; }   // 1º rápido
+        catch (Exception e) { try { cerrar(); } catch (Exception e2) {} }
+        try { conectaUna(mac, log, false); return; }   // 2º rápido (muchas veces engancha a la segunda)
+        catch (Exception e) {
+            if (log != null) log.linea("Reintento con m\u00e9todo paciente (autoConnect)\u2026");
             try { cerrar(); } catch (Exception e2) {}
             conectaUna(mac, log, true);
         }
@@ -200,7 +201,7 @@ public final class ObdBle implements LectorBat {
         // Igual que la app de Juanma (que engancha al vuelo): escaneo rápido que CORTA en cuanto ve la MAC,
         // y conexión DIRECTA (autoConnect=false, TRANSPORT_LE). Sin retardos ni autoConnect paciente, que es lo que ralentizaba.
         if (log != null) log.linea("Buscando el adaptador OBD\u2026");
-        BluetoothDevice encontrado = buscaPorMac(a, mac, 10000);
+        BluetoothDevice encontrado = buscaPorMac(a, mac, 8000);
         if (encontrado != null) { if (log != null) log.linea("Localizado, conectando\u2026"); }
         else { if (log != null) log.linea("No se anuncia todav\u00eda; intento directo\u2026"); encontrado = a.getRemoteDevice(mac); }
         final BluetoothDevice dev = encontrado;
@@ -212,7 +213,7 @@ public final class ObdBle implements LectorBat {
             try { gatt = dev.connectGatt(ctx, paciente, cb, BluetoothDevice.TRANSPORT_LE); }
             catch (Exception e) { fallo = e.getMessage(); listo.countDown(); }
         } });
-        if (!listo.await(paciente ? 22 : 15, TimeUnit.SECONDS)) { cerrar(); throw new Exception("No respondió el adaptador BLE (tiempo agotado)"); }
+        if (!listo.await(paciente ? 14 : 10, TimeUnit.SECONDS)) { cerrar(); throw new Exception("No respondió el adaptador BLE (tiempo agotado)"); }
         if (fallo != null) { cerrar(); throw new Exception(fallo); }
         // El canal ya está. Probamos cada característica de escritura con ATZ hasta que una responda (como Juanma): así vale con más adaptadores.
         Thread.sleep(300);

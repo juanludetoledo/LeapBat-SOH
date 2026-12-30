@@ -1,11 +1,11 @@
 {
-  "codigo": 66,
-  "version": "0.66",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.66.apk",
+  "codigo": 67,
+  "version": "0.67",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.67.apk",
   "notas": {
-    "es": "Corrección importante: en el C10 se retira el SOH que mostraba la v0.65. Se comprobó con una máquina profesional (Autel) que el PID 015B del C10 da la CARGA (SOC), no la salud real: el SOH real del C10 está bloqueado por la pasarela del coche y solo lo leen equipos profesionales. Para no mostrar un dato falso, el C10 vuelve a indicar «SOH no compatible por OBD», como antes. El B05 sigue leyendo su SOH real por modo 22, sin cambios.",
-    "en": "Important fix: the SOH shown on the C10 in v0.65 is removed. A professional tool (Autel) confirmed the C10's 015B PID reports CHARGE (SOC), not real health: the C10's true SOH is blocked by the car's gateway and only pro tools can read it. To avoid showing a false value, the C10 again shows “SOH not supported over OBD”, as before. The B05 keeps reading its real SOH via mode 22, unchanged.",
-    "pt": "Correção importante: no C10 retira-se o SOH que a v0.65 mostrava. Confirmou-se com um equipamento profissional (Autel) que o PID 015B do C10 dá a CARGA (SOC), não a saúde real: o SOH real do C10 está bloqueado pela gateway do carro e só equipamentos profissionais o leem. Para não mostrar um dado falso, o C10 volta a indicar «SOH não compatível por OBD», como antes. O B05 continua a ler o seu SOH real por modo 22, sem alterações.",
-    "zh": "重要修正:移除 v0.65 在 C10 上显示的 SOH。用专业设备(Autel)确认 C10 的 015B PID 给出的是电量(SOC),而非真实健康度:C10 的真实 SOH 被车辆网关锁定,只有专业设备能读取。为避免显示虚假数值,C10 重新显示「OBD 不支持 SOH」,与之前一致。B05 仍通过模式 22 读取其真实 SOH,未改动。"
+    "es": "Conexión del adaptador OBD más rápida y fiable: tiempos de espera más cortos, un segundo intento rápido antes del modo lento, y un RESCATE automático por Bluetooth clásico. Si la cara BLE del adaptador (p. ej. IOS-Vlink) no engancha, la app busca el MISMO adaptador por clásico (Android-Vlink), lo conecta y lo recuerda, para que la próxima vez entre directo. Nada cambia en la lectura de datos.",
+    "en": "Faster, more reliable OBD adapter connection: shorter timeouts, a second quick attempt before the slow mode, and an automatic classic-Bluetooth RESCUE. If the adapter's BLE side (e.g. IOS-Vlink) won't catch, the app looks for the SAME adapter over classic (Android-Vlink), connects and remembers it, so next time it connects straight away. Data reading is unchanged.",
+    "pt": "Ligação do adaptador OBD mais rápida e fiável: tempos de espera mais curtos, uma segunda tentativa rápida antes do modo lento, e um RESGATE automático por Bluetooth clássico. Se a face BLE do adaptador (ex. IOS-Vlink) não apanhar, a app procura o MESMO adaptador por clássico (Android-Vlink), liga e memoriza, para que da próxima vez ligue logo. A leitura de dados mantém-se.",
+    "zh": "OBD 适配器连接更快更稳:超时更短,进入慢速模式前先做一次快速重试,并增加经典蓝牙自动救援。如果适配器的 BLE 端(如 IOS-Vlink)连不上,应用会以经典蓝牙方式查找同一个适配器(Android-Vlink),连接并记住它,下次直接连上。数据读取不变。"
   }
 }

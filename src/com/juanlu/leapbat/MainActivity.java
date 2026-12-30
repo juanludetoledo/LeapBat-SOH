@@ -939,7 +939,7 @@ public class MainActivity extends Activity {
                         cierraVivo();
                         // Modo despertar: sigue reintentando hasta conectar o hasta que el usuario pulse Parar.
                         int intento = 0;
-                        while (quiereObd && vivo == null && intento < 5) {
+                        while (quiereObd && vivo == null && intento < 6) {
                             intento++;
                             aJs("{\"t\":\"obdintento\",\"n\":" + intento + "}");
                             try {
@@ -952,7 +952,35 @@ public class MainActivity extends Activity {
                                 return;
                             } catch (Exception e) { cierraVivo(); }
                             if (vivo != null || !quiereObd) break;
-                            for (int s = 0; s < 2 && quiereObd; s++) Thread.sleep(1000);
+                            // RESCATE POR CLÁSICO: muchos Vgate/vLinker se anuncian mejor por Bluetooth clásico que por BLE.
+                            // Si la BLE no engancha en un par de intentos, buscamos el MISMO adaptador por clásico, lo
+                            // conectamos y lo RECORDAMOS, para que la próxima vez entre directo y rápido.
+                            if ("ble".equals(tipo) && intento >= 2) {
+                                try {
+                                    if (log != null) log.linea("La BLE no responde; probando por Bluetooth cl\u00e1sico\u2026");
+                                    final java.util.LinkedHashMap<String, String> encC = new java.util.LinkedHashMap<String, String>();
+                                    Obd.descubrir(MainActivity.this, 5000, new Obd.Encontrado() {
+                                        @Override public void dispositivo(String n, String m) { if (!encC.containsKey(m)) encC.put(m, n); }
+                                    });
+                                    for (java.util.Map.Entry<String, String> e : encC.entrySet()) {
+                                        if (!quiereObd || vivo != null) break;
+                                        if (!esNombreObd(e.getValue())) continue;
+                                        try {
+                                            LectorBat oc = creaLector("spp");
+                                            oc.conectar(e.getKey(), log);
+                                            vivo = oc; devVivo = e.getKey() + ";spp";
+                                            ponUltObd(e.getKey() + ";spp;" + e.getValue());
+                                            if (log != null) log.linea("Conectado por cl\u00e1sico: " + e.getValue());
+                                        } catch (Obd.NecesitaEmparejar pe) {
+                                            cierraVivo(); quiereObd = false; abreAjustes();
+                                            aJs("{\"t\":\"obdpair\",\"m\":\"" + jsonEsc(pe.getMessage()) + "\"}");
+                                            return;
+                                        } catch (Exception e2) { cierraVivo(); }
+                                    }
+                                } catch (Exception ex) {}
+                                if (vivo != null) break;
+                            }
+                            for (int s = 0; s < 1 && quiereObd; s++) Thread.sleep(1000);
                         }
                         if (vivo == null) { aJs("{\"t\":\"obdcancel\",\"parado\":" + (!quiereObd) + "}"); return; }
                     }
