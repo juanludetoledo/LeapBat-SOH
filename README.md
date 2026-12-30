@@ -88,6 +88,18 @@ Primero **empareja** el adaptador en los **ajustes de Bluetooth** del teléfono 
 
 Verás el **SOH** en grande, la rejilla de **celdas** (máx/mín/media y cuál es la más floja) y el resto de datos. Debajo queda un **registro en bruto** por si algún valor hay que ajustar.
 
+### 📶 Conexión por WiFi (en pruebas)
+
+Además del Bluetooth, la app admite adaptadores **OBD-II WiFi (ELM327 WiFi)**. ⚠️ **Esta opción es nueva y está por probar** — si la pruebas, ¡cuéntame cómo va!
+
+1. Enchufa el adaptador WiFi al conector **OBD-II** del coche.
+2. En los **ajustes WiFi** del coche (o del móvil), conéctate a la **red del adaptador** (suele llamarse **VLINK**, **WiFi_OBDII**, **OBD2**…). Si pide contraseña, normalmente es `12345678`.
+   - En el coche, los **datos 4G siguen funcionando**, así que no te quedas sin internet mientras usas la WiFi del OBD.
+3. Abre LeapBat-SOH → pestaña **OBD** → **Buscar WiFi**. La app prueba sola las IP:puerto típicas (la más común es **`192.168.0.10:35000`**).
+4. Si tu adaptador usa otra dirección, escríbela a mano en el campo (formato `IP:puerto`) y pulsa **Conectar**.
+
+> El dato de salud (SOH) depende del modelo igual que por Bluetooth (ver tabla de compatibilidad). Un adaptador WiFi también admite **una conexión a la vez**.
+
 ---
 
 ## 📥 Instalar
@@ -131,6 +143,8 @@ Native app to read your Leapmotor's battery health **on the car's screen**. **Wi
 **SOH compatibility (OBD):** ✅ **B05 works** · ❌ **C10 (2024-2026)** and **B10** are **not supported** (the car blocks UDS mode 22, so there is no real SOH over OBD) · ❓ **B03X** and **C10 (2027/MY27)** untested. On cars that block mode 22 the app never makes up a value — it clearly shows **"SOH not supported on this car"**. Tested it on an untested model? Please send me the log from the app!
 
 Use OBD mode: open the **OBD** tab → **Find adapter** (or **Connect to last**) → pick it (usually **IOS-Vlink, BLE**) → **Read via OBD**. From the **car screen** you just pick it in the app — no pairing or PIN. From a **phone/tablet**, pair the ELM327 in Bluetooth settings first (PIN 1234/0000); you get the same battery data there. The adapter allows **one connection at a time**.
+
+**WiFi (beta, untested):** the app also supports **OBD-II WiFi (ELM327 WiFi)** adapters — this is new and **still untested**, feedback welcome. First connect the car's (or phone's) WiFi to the adapter network (**VLINK**, **WiFi_OBDII**…; password often `12345678`); the car's 4G keeps working. Then open the **OBD** tab → **Scan WiFi** (it tries the common IP:port, usually **`192.168.0.10:35000`**), or type the `IP:port` manually and tap **Connect**.
 
 Install: download the latest APK from [`/apk`](apk), copy to a USB drive, open from the car's file manager. Support: [Ko-fi](https://ko-fi.com/juanludetoledo) · [PayPal](https://paypal.me/Juanludetoledo)
 
