@@ -1,11 +1,11 @@
 {
-  "codigo": 58,
-  "version": "0.58",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.58.apk",
+  "codigo": 59,
+  "version": "0.59",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.59.apk",
   "notas": {
-    "es": "El estado de la batería (SOH, celdas y veredicto) ahora tiene protagonismo en más pantallas: en Resumen, en Celdas (con el SOH grande y el rango de celdas) y en la pestaña OBD (con el veredicto «Batería sana/excelente…» junto al SOH).",
-    "en": "Battery health (SOH, cells and verdict) now stands out on more screens: Summary, Cells (with big SOH and cell range) and the OBD tab (with the «Battery healthy/excellent…» verdict next to the SOH).",
-    "pt": "O estado da bateria (SOH, células e veredito) agora tem destaque em mais ecrãs: Resumo, Células (com o SOH grande e o intervalo das células) e no separador OBD (com o veredito «Bateria saudável/excelente…» junto ao SOH).",
-    "zh": "电池状态(SOH、电芯和评定)现在在更多屏幕上更醒目:概览、电芯页(大字 SOH 和电芯区间)以及 OBD 页(SOH 旁显示「电池健康/优秀…」评定)。"
+    "es": "Nuevo: conexión por OBD WiFi (ELM327 WiFi), además de Bluetooth. Botón «Buscar WiFi» que prueba las IP:puerto típicas (192.168.0.10:35000, VLINK/WiFi_OBDII, clones…) y campo para escribir la IP a mano. Antes conecta el WiFi del coche a la red del adaptador; el 4G del coche sigue funcionando.",
+    "en": "New: OBD WiFi connection (ELM327 WiFi) in addition to Bluetooth. A «Scan WiFi» button that tries the common IP:port (192.168.0.10:35000, VLINK/WiFi_OBDII, clones…) plus a manual IP field. First connect the car's WiFi to the adapter network; the car's 4G keeps working.",
+    "pt": "Novo: ligação OBD por WiFi (ELM327 WiFi), além do Bluetooth. Botão «Procurar WiFi» que tenta os IP:porta típicos (192.168.0.10:35000, VLINK/WiFi_OBDII, clones…) e campo para escrever o IP à mão. Liga primeiro o WiFi do carro à rede do adaptador; o 4G do carro continua a funcionar.",
+    "zh": "新增:除蓝牙外,支持 OBD WiFi 连接(ELM327 WiFi)。「搜索 WiFi」按钮会尝试常见的 IP:端口(192.168.0.10:35000、VLINK/WiFi_OBDII、克隆版…),并可手动输入 IP。请先将车辆 WiFi 连接到适配器网络;车辆 4G 仍可正常使用。"
   }
 }

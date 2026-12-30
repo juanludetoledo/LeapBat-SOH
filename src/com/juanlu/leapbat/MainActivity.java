@@ -845,6 +845,24 @@ public class MainActivity extends Activity {
         }
 
         /** Lee la batería por el adaptador OBD-Bluetooth (tipo "ble" o "spp"). */
+        private LectorBat creaLector(String tipo) {
+            if ("ble".equals(tipo)) return new ObdBle(MainActivity.this);
+            if ("wifi".equals(tipo)) return new ObdWifi();
+            return new Obd();
+        }
+
+        /** Busca un adaptador OBD WiFi en las IP:puerto típicas (el WiFi del coche/móvil debe estar ya en la red del OBD). */
+        @JavascriptInterface public void buscaWifi() {
+            new Thread(new Runnable() { @Override public void run() {
+                aJs("{\"t\":\"wifiest\"}");
+                String found = ObdWifi.buscar(new Obd.Paso() { @Override public void linea(String s) {
+                    aJs("{\"t\":\"obdlog\",\"l\":\"" + jsonEsc(s) + "\"}");
+                } });
+                if (found != null) aJs("{\"t\":\"wifi\",\"ip\":\"" + jsonEsc(found) + "\"}");
+                aJs("{\"t\":\"wififin\",\"ok\":" + (found != null) + "}");
+            } }, "wifi-scan").start();
+        }
+
         @JavascriptInterface public void leeObd(final String mac, final String tipo) {
             quiereObd = true; quiereAuto = false;   // ya hay un dispositivo elegido: paramos la búsqueda automática
             new Thread(new Runnable() { @Override public void run() { synchronized (obdLock) {
@@ -863,7 +881,7 @@ public class MainActivity extends Activity {
                             intento++;
                             aJs("{\"t\":\"obdintento\",\"n\":" + intento + "}");
                             try {
-                                LectorBat o = "ble".equals(tipo) ? new ObdBle(MainActivity.this) : new Obd();
+                                LectorBat o = creaLector(tipo);
                                 o.conectar(mac, log);
                                 vivo = o; devVivo = clave;
                             } catch (Obd.NecesitaEmparejar pe) {
@@ -884,7 +902,7 @@ public class MainActivity extends Activity {
                         cierraVivo();
                         if (log != null) log.linea("Reconectando\u2026");
                         aJs("{\"t\":\"obdestado\",\"c\":\"conectando\"}");
-                        LectorBat o = "ble".equals(tipo) ? new ObdBle(MainActivity.this) : new Obd();
+                        LectorBat o = creaLector(tipo);
                         o.conectar(mac, log);
                         vivo = o; devVivo = clave;
                         hay[0] = 0;
@@ -923,7 +941,7 @@ public class MainActivity extends Activity {
                     if (!(clave.equals(devVivo) && vivo != null)) {
                         cierraVivo();
                         aJs("{\"t\":\"obdestado\",\"c\":\"conectando\"}");
-                        LectorBat o = "ble".equals(tipo) ? new ObdBle(MainActivity.this) : new Obd();
+                        LectorBat o = creaLector(tipo);
                         o.conectar(mac, log);
                         vivo = o; devVivo = clave;
                     }
