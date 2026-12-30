@@ -1,11 +1,11 @@
 {
-  "codigo": 63,
-  "version": "0.63",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.63.apk",
+  "codigo": 64,
+  "version": "0.64",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.64.apk",
   "notas": {
-    "es": "Ahora la app avisa claro si falta el permiso de UBICACIÓN o está apagada: en Android del coche, buscar por Bluetooth lo exige, y sin ello el escaneo no encontraba nada y se quedaba «Buscando…» sin explicar por qué. Sale un aviso con botón para activarla. (Junto con la 0.62, que ya detecta adaptadores emparejados.)",
-    "en": "The app now clearly warns if LOCATION permission is missing or off: on car Android, Bluetooth scanning requires it, and without it the scan found nothing and got stuck on «Searching…» with no explanation. A notice with a button to enable it now appears. (Together with 0.62, which already detects paired adapters.)",
-    "pt": "A app agora avisa claramente se falta a permissão de LOCALIZAÇÃO ou está desligada: no Android do carro, procurar por Bluetooth exige-a, e sem ela o scan não encontrava nada e ficava em «A procurar…» sem explicar porquê. Aparece um aviso com botão para a ativar. (Junto com a 0.62, que já deteta adaptadores emparelhados.)",
-    "zh": "应用现在会明确提示是否缺少定位权限或定位已关闭:在车机安卓上,蓝牙搜索需要定位,否则扫描找不到任何设备并一直停在「搜索中…」却不说明原因。现在会出现带按钮的提示以开启定位。(与 0.62 一起,0.62 已能检测已配对的适配器。)"
+    "es": "Rediseño de la versión MÓVIL (la del coche se mantiene igual): lista de adaptadores clara y compacta (nombre grande, MAC pequeña y etiqueta de color BLE/clásico), pestañas que ya no se cortan (se reparten en varias filas) y botones más proporcionados. Más fácil encontrar el adaptador y moverse por la app en el teléfono.",
+    "en": "Redesigned the MOBILE layout (car screen stays the same): clean, compact adapter list (big name, small MAC, colored BLE/classic tag), tabs that no longer get cut off (they wrap to several rows) and better-sized buttons. Easier to find the adapter and get around on a phone.",
+    "pt": "Redesenho da versão MÓVEL (a do carro mantém-se igual): lista de adaptadores clara e compacta (nome grande, MAC pequeno e etiqueta de cor BLE/clássico), separadores que já não são cortados (distribuem-se por várias filas) e botões mais proporcionados. Mais fácil encontrar o adaptador e navegar no telemóvel.",
+    "zh": "重新设计了手机版布局(车机版保持不变):适配器列表清晰紧凑(大号名称、小号 MAC、彩色 BLE/经典标签),标签页不再被截断(自动换到多行),按钮大小更合适。在手机上更容易找到适配器和操作。"
   }
 }

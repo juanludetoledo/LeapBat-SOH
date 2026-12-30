@@ -186,7 +186,7 @@ window.atras=function(){if(pag==='res')return 0;pag='res';abierto={};pagina();da
 // Tamaño de letra según la pantalla: en el coche todo crece en proporción y el resumen cabe entero.
 function medida(){var w=innerWidth,h=innerHeight,car=w>=900&&h>=480&&w>h*1.2;
  document.documentElement.className=(noche?'noche ':'')+(car?'car':'');
- document.documentElement.style.fontSize=(car?Math.max(15,Math.min(h/34,w/63)):w>=700?21:18)+'px'}
+ document.documentElement.style.fontSize=(car?Math.max(15,Math.min(h/34,w/63)):w>=700?18:16)+'px'}
 function toca(id,z){$(id).onclick=function(e){var b=e.target;while(b&&b!==this&&!b.getAttribute('data-k'))b=b.parentNode;if(!b||b===this)return;var k=b.getAttribute('data-k');abierto[z]=abierto[z]===k?null:k;datos();var n=$(id).querySelector('[data-k='+k+']');if(n)n.focus()}}
 toca('tar','t');toca('tce','t');['lb','lc','lt'].forEach(function(i){toca(i,'f')});
 $('bL').onclick=function(){arranca(false)};$('bS').onclick=function(){arranca(true)};$('bP').onclick=function(){if(window.App)App.parar()};
@@ -194,7 +194,7 @@ $('bE').onclick=function(){if(window.App)App.exportar(informe())};$('bDx').oncli
 [].forEach.call(document.querySelectorAll('[data-u]'),function(b){b.onclick=function(){if(window.App)App.abrir(b.getAttribute('data-u'))}});
 $('bSdk').onclick=function(){if(!window.App)return;$('sdkr').textContent='…';setTimeout(function(){$('sdkr').textContent=App.exportarSdk()},30)};
 $('bUp').onclick=function(){if(!window.App){$('upr').textContent=T('upbusca');return}$('bUp').disabled=true;$('bUpD').hidden=true;$('upr').textContent=T('upbusca');App.buscaActualiza()};
-function btItem(n,m,tipo){return '<button class="btdev" data-m="'+m+'" data-tipo="'+tipo+'" data-n="'+(n||'').replace(/"/g,'')+'">'+(n||m)+' \u00b7 '+m+' \u00b7 '+(tipo==='ble'?T('tipoBle'):T('tipoSpp'))+'</button>'}
+function btItem(n,m,tipo){return '<button class="btdev" data-m="'+m+'" data-tipo="'+tipo+'" data-n="'+(n||'').replace(/"/g,'')+'"><span class="bn">'+(n||m)+'</span><span class="bchip '+(tipo==='ble'?'cble':'cspp')+'">'+(tipo==='ble'?T('tipoBle'):T('tipoSpp'))+'</span><span class="bmac">'+m+'</span></button>'}
 function buscaAdaptadores(){if(!window.App){$('obdst').textContent=T('sinapp');return}$('obddev').textContent='';var macs={};var html='';try{JSON.parse(App.dispositivosBt()).forEach(function(d){if(!macs[d.m]){macs[d.m]=1;html+=btItem(d.n,d.m,'spp')}})}catch(e){}$('btlist').innerHTML=html;$('btlist')._macs=macs;$('obdst').textContent=T('buscando');if(App.buscaBle)App.buscaBle()}
 $('bBt').onclick=buscaAdaptadores;
 function pintaUlt(){var b=$('bUlt');if(!b)return;var s=(window.App&&App.ultObd)?App.ultObd():'';if(!s){b.hidden=true;return}var p=s.split(';');b.textContent=T('obdult').replace('{n}',p[2]||p[0]);b.hidden=false;b.onclick=function(){BT={m:p[0],tipo:p[1]||'spp',n:p[2]||p[0]};OB={};$('obdtar').innerHTML='';$('obdcel').innerHTML='';$('obdls').innerHTML='';$('obdlog').textContent='';$('obdst').textContent=T('conectandoBt');if(window.App)App.leeObd(BT.m,BT.tipo)}}
