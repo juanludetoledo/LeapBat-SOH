@@ -1,11 +1,11 @@
 {
-  "codigo": 64,
-  "version": "0.64",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.64.apk",
+  "codigo": 65,
+  "version": "0.65",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.65.apk",
   "notas": {
-    "es": "Rediseño de la versión MÓVIL (la del coche se mantiene igual): lista de adaptadores clara y compacta (nombre grande, MAC pequeña y etiqueta de color BLE/clásico), pestañas que ya no se cortan (se reparten en varias filas) y botones más proporcionados. Más fácil encontrar el adaptador y moverse por la app en el teléfono.",
-    "en": "Redesigned the MOBILE layout (car screen stays the same): clean, compact adapter list (big name, small MAC, colored BLE/classic tag), tabs that no longer get cut off (they wrap to several rows) and better-sized buttons. Easier to find the adapter and get around on a phone.",
-    "pt": "Redesenho da versão MÓVEL (a do carro mantém-se igual): lista de adaptadores clara e compacta (nome grande, MAC pequeno e etiqueta de cor BLE/clássico), separadores que já não são cortados (distribuem-se por várias filas) e botões mais proporcionados. Mais fácil encontrar o adaptador e navegar no telemóvel.",
-    "zh": "重新设计了手机版布局(车机版保持不变):适配器列表清晰紧凑(大号名称、小号 MAC、彩色 BLE/经典标签),标签页不再被截断(自动换到多行),按钮大小更合适。在手机上更容易找到适配器和操作。"
+    "es": "El C10 ya enseña su SOH. Se lee por el PID estándar de eléctricos (015B, módulo 7E5/7ED) y se muestra como «Salud (SOH, OBD estándar)» con su aviso. Es el valor que da el propio coche, con la fórmula oficial OBD (sin inventar nada) y con el filtro anti-invento puesto. El B05 sigue leyendo igual por modo 22 (sin cambios).",
+    "en": "The C10 now shows its SOH. It is read via the standard EV PID (015B, module 7E5/7ED) and shown as “Health (SOH, standard OBD)” with its caveat. It's the value the car itself gives, decoded with the official OBD formula (nothing invented) and with the anti-invention filter in place. The B05 keeps reading the same way via mode 22 (unchanged).",
+    "pt": "O C10 já mostra o seu SOH. Lê-se pelo PID padrão dos elétricos (015B, módulo 7E5/7ED) e mostra-se como «Saúde (SOH, OBD padrão)» com o seu aviso. É o valor que o próprio carro dá, com a fórmula oficial OBD (sem inventar nada) e com o filtro anti-invenção. O B05 continua a ler igual por modo 22 (sem alterações).",
+    "zh": "C10 现在能显示电池健康度(SOH)了。通过电动车标准 PID(015B,模块 7E5/7ED)读取,显示为「健康度(SOH,标准 OBD)」并附带提示。这是车辆本身给出的数值,用官方 OBD 公式解码(没有任何臆造),并启用了防臆造过滤。B05 仍按模式 22 正常读取(未改动)。"
   }
 }
