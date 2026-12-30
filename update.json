@@ -1,11 +1,11 @@
 {
-  "codigo": 65,
-  "version": "0.65",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.65.apk",
+  "codigo": 66,
+  "version": "0.66",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.66.apk",
   "notas": {
-    "es": "El C10 ya enseña su SOH. Se lee por el PID estándar de eléctricos (015B, módulo 7E5/7ED) y se muestra como «Salud (SOH, OBD estándar)» con su aviso. Es el valor que da el propio coche, con la fórmula oficial OBD (sin inventar nada) y con el filtro anti-invento puesto. El B05 sigue leyendo igual por modo 22 (sin cambios).",
-    "en": "The C10 now shows its SOH. It is read via the standard EV PID (015B, module 7E5/7ED) and shown as “Health (SOH, standard OBD)” with its caveat. It's the value the car itself gives, decoded with the official OBD formula (nothing invented) and with the anti-invention filter in place. The B05 keeps reading the same way via mode 22 (unchanged).",
-    "pt": "O C10 já mostra o seu SOH. Lê-se pelo PID padrão dos elétricos (015B, módulo 7E5/7ED) e mostra-se como «Saúde (SOH, OBD padrão)» com o seu aviso. É o valor que o próprio carro dá, com a fórmula oficial OBD (sem inventar nada) e com o filtro anti-invenção. O B05 continua a ler igual por modo 22 (sem alterações).",
-    "zh": "C10 现在能显示电池健康度(SOH)了。通过电动车标准 PID(015B,模块 7E5/7ED)读取,显示为「健康度(SOH,标准 OBD)」并附带提示。这是车辆本身给出的数值,用官方 OBD 公式解码(没有任何臆造),并启用了防臆造过滤。B05 仍按模式 22 正常读取(未改动)。"
+    "es": "Corrección importante: en el C10 se retira el SOH que mostraba la v0.65. Se comprobó con una máquina profesional (Autel) que el PID 015B del C10 da la CARGA (SOC), no la salud real: el SOH real del C10 está bloqueado por la pasarela del coche y solo lo leen equipos profesionales. Para no mostrar un dato falso, el C10 vuelve a indicar «SOH no compatible por OBD», como antes. El B05 sigue leyendo su SOH real por modo 22, sin cambios.",
+    "en": "Important fix: the SOH shown on the C10 in v0.65 is removed. A professional tool (Autel) confirmed the C10's 015B PID reports CHARGE (SOC), not real health: the C10's true SOH is blocked by the car's gateway and only pro tools can read it. To avoid showing a false value, the C10 again shows “SOH not supported over OBD”, as before. The B05 keeps reading its real SOH via mode 22, unchanged.",
+    "pt": "Correção importante: no C10 retira-se o SOH que a v0.65 mostrava. Confirmou-se com um equipamento profissional (Autel) que o PID 015B do C10 dá a CARGA (SOC), não a saúde real: o SOH real do C10 está bloqueado pela gateway do carro e só equipamentos profissionais o leem. Para não mostrar um dado falso, o C10 volta a indicar «SOH não compatível por OBD», como antes. O B05 continua a ler o seu SOH real por modo 22, sem alterações.",
+    "zh": "重要修正:移除 v0.65 在 C10 上显示的 SOH。用专业设备(Autel)确认 C10 的 015B PID 给出的是电量(SOC),而非真实健康度:C10 的真实 SOH 被车辆网关锁定,只有专业设备能读取。为避免显示虚假数值,C10 重新显示「OBD 不支持 SOH」,与之前一致。B05 仍通过模式 22 读取其真实 SOH,未改动。"
   }
 }

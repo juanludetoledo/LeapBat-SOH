@@ -452,11 +452,8 @@ public class MainActivity extends Activity {
             if (!Double.isNaN(vv)) vals.put(p.clave, vv);
         }
         double[] leg = o.leeLegislado(log);
+        // El 015B NO es un SOH fiable (salvo el B05 por modo 22, que ya va en "soh"): no lo mostramos como SOH.
         emiteObd("tambObd", leg[1], hay);
-        // SOH por el PID estándar 015B (modo 01, PID 5B). SOLO si no hubo SOH por modo 22 (el B05 ya lo da en "soh").
-        // En el C10 el modo 22 está capado y el 015B es el único canal: se muestra etiquetado "(OBD estándar)".
-        // El filtro anti-invento (validaObd, 40-105%) descarta cualquier valor imposible, no se inventa nada.
-        if (vals.get("soh") == null) emiteObd("sohLeg", leg[0], hay);
         // Histórico de envejecimiento: SOLO si hay SOH real. Nunca inventa (ver Historial.java).
         Double soh = vals.get("soh");
         if (soh != null) {

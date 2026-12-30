@@ -100,15 +100,14 @@ function renderObd(){
   if(k==='cvMax'||k==='cvMin'||k==='cvAvg'||k==='vpack')return 'c-info';return ''}
  function val2(k){var v=ov(k);if(v==null)return '\u2013';var sg=((k==='current'||k==='pot')&&v>0)?'+':'';return sg+num(v,ODEC[k]||0)+'<i>'+(OUNID[k]||'')+'</i>'}
  function card(k,big){var v=ov(k);return '<button class="'+(big?'g ':'')+col(k,v)+'"><span class="t">'+onom(k)+'</span><b>'+val2(k)+'</b></button>'}
- var sohv=ov('soh'),sohL=ov('sohLeg'),scls=col('soh',sohv!=null?sohv:sohL);
- var bigCard;
- if(sohv!=null)bigCard='<button class="g '+scls+'"><span class="t">'+onom('soh')+'</span><b>'+num(sohv,1)+'<i>%</i></b>'+(nivelSalud()?'<span class="vsub">'+T(VTXT[nivelSalud().n])+'</span>':'')+bateria(ov('socUser'),scls,ov('current')>0.3)+'</button>';
- else if(sohL!=null)bigCard='<button class="g '+scls+'"><span class="t">'+onom('sohLeg')+'</span><b>'+num(sohL,1)+'<i>%</i></b>'+bateria(ov('socUser'),scls,ov('current')>0.3)+'</button>';
- else bigCard='<button class="g"><span class="t">'+onom('soh')+'</span><b style="font-size:.62em;opacity:.95;font-weight:700;line-height:1.35;margin-top:.3em">'+T('sohnc')+'</b></button>';
- $('obdtar').innerHTML=bigCard+card('socUser')+card('vpack')+card('current')+card('pot')+(ov('tAvg')!=null?card('tAvg'):card('tambObd'))+card('delta')+(sohv==null&&sohL==null?'<p class="nota">'+T('sohncnota')+'</p>':(sohv==null&&sohL!=null?'<p class="nota">'+T('sohlegnota')+'</p>':''));
+ var sohv=ov('soh'),scls=col('soh',sohv);
+ var bigCard=sohv!=null
+   ?'<button class="g '+scls+'"><span class="t">'+onom('soh')+'</span><b>'+num(sohv,1)+'<i>%</i></b>'+(nivelSalud()?'<span class="vsub">'+T(VTXT[nivelSalud().n])+'</span>':'')+bateria(ov('socUser'),scls,ov('current')>0.3)+'</button>'
+   :'<button class="g"><span class="t">'+onom('soh')+'</span><b style="font-size:.62em;opacity:.95;font-weight:700;line-height:1.35;margin-top:.3em">'+T('sohnc')+'</b></button>';
+ $('obdtar').innerHTML=bigCard+card('socUser')+card('vpack')+card('current')+card('pot')+(ov('tAvg')!=null?card('tAvg'):card('tambObd'))+card('delta')+(sohv==null?'<p class="nota">'+T('sohncnota')+'</p>':'');
  function cn(k){return ov(k)==null?'':'<span class="x">'+T('celda')+' '+num(ov(k),0)+'</span>'}
  $('obdcel').innerHTML='<div class="tar"><button><span class="t">'+onom('cvMax')+'</span><b class="hi">'+otxt('cvMax')+'</b>'+cn('cvMaxIdx')+'</button><button><span class="t">'+onom('cvMin')+'</span><b class="lo">'+otxt('cvMin')+'</b>'+cn('cvMinIdx')+'</button><button><span class="t">'+onom('cvAvg')+'</span><b>'+otxt('cvAvg')+'</b></button><button><span class="t">'+onom('delta')+'</span><b>'+otxt('delta')+'</b></button></div>';
- $('obdls').innerHTML=['tambObd','socAvg','socMin','socMax','tMax','tMin','tInlet','tOutlet','remEner','v12'].map(function(k){return '<div><dt>'+onom(k)+'</dt><dd>'+otxt(k)+'</dd></div>'}).join('')}
+ $('obdls').innerHTML=['sohLeg','tambObd','socAvg','socMin','socMax','tMax','tMin','tInlet','tOutlet','remEner','v12'].map(function(k){return '<div><dt>'+onom(k)+'</dt><dd>'+otxt(k)+'</dd></div>'}).join('')}
 function sistema(){$('ls').innerHTML=[['sver',SIS.version+' ('+SIS.codigo+')'],['spk',SIS.paquete],['scar',coche()],['sdis',SIS.equipo],['sand',SIS.android],['swv',SIS.webview],['span',innerWidth+' × '+innerHeight]].map(function(x){return '<div><dt>'+T(x[0])+'</dt><dd>'+String(x[1]).replace(/[&<]/g,'')+'</dd></div>'}).join('')}
 function nivelSalud(){
  var soh=OB.soh==null?null:OB.soh,d=(OB.cvMax!=null&&OB.cvMin!=null)?Math.round((OB.cvMax-OB.cvMin)*1000):null;
@@ -122,8 +121,6 @@ function bateria(pct,cls,carga){var p=pct==null?0:Math.max(0,Math.min(100,pct));
 function saludHero(){
  var v=nivelSalud();
  if(!v){
-  var sL=ov('sohLeg');
-  if(sL!=null){var hc=sL<85?'bad':(sL<92?'warn':'ok');return '<div class="hero '+hc+'"><div class="hsoh"><span class="t">'+onom('sohLeg')+'</span><b>'+num(sL,1)+' %</b></div><div class="hinfo"><span class="hdet">'+T('sohlegnota')+'</span>'+(OB.socUser!=null?'<span class="hsoc">'+T('carga')+' '+num(OB.socUser,1)+' %</span>'+bateria(OB.socUser,'c-'+hc,ov('current')>0.3):'')+'</div></div>';}
   if(OB&&Object.keys(OB).length>0)return '<div class="hero nc"><span class="t">'+T('hsalud')+'</span><b>'+T('sohnc')+'</b><span class="ncn">'+T('sohncnota')+'</span></div>';
   return '<div class="hero vacio"><b>'+T('hsin')+'</b><span>'+T('hsin2')+'</span></div>';
  }

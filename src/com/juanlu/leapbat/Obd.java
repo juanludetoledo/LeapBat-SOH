@@ -196,10 +196,7 @@ public final class Obd implements LectorBat {
         try {
             manda("ATSH7DF", 1500);
             String r1 = manda("015B", 2500); if (log != null) log.linea("015B SOH -> " + r1);
-            Integer a = byteTras(r1, "415B");
-            if (a == null) { manda("ATSH7E5", 1500); r1 = manda("015B", 2500); if (log != null) log.linea("015B SOH (7E5) -> " + r1); a = byteTras(r1, "415B"); }
-            if (a != null) soh = sohDe015B(a);
-            manda("ATSH7DF", 1200);
+            Integer a = byteTras(r1, "415B"); if (a != null) soh = sohDe015B(a);
             String r2 = manda("0146", 2500); if (log != null) log.linea("0146 temp -> " + r2);
             Integer t = byteTras(r2, "4146"); if (t != null) tamb = t - 40;
             manda("ATSH" + cabecera, 1500);
@@ -237,12 +234,11 @@ public final class Obd implements LectorBat {
     /** Cabeceras CAN (11 bits) candidatas del BMS/módulo de batería según el modelo. La 722 es la del B05. */
     public static final String[] CABECERAS = {"722","7E5","72A","721","723","724","7E4","7E0","7E2","7E6","7E8","784","7A2","7B2","705","700","701","760"};
 
-    /** SOH a partir del PID estándar 015B (modo 01, PID 5B = "salud de la batería" de los eléctricos).
-     *  Decodificación oficial SAE J1979: A * 100 / 255. No se inventa nada: es el byte que da el coche
-     *  pasado por la fórmula estándar. En modelos donde este PID no sea un SOH real, el filtro anti-invento
-     *  (validaObd, rango 40-105%) lo descarta y la pantalla muestra "—" en vez de un número dudoso. */
+    /** SOH a partir del PID 015B (byte 0..255), SOLO con la calibración validada del C10 (0xA5=96.25%).
+     *  En otros modelos (B10, etc.) este PID no es un SOH fiable: si el resultado sale fuera de rango,
+     *  el filtro anti-invento lo descarta y la pantalla muestra "—" en vez de un número inventado. */
     public static double sohDe015B(int raw) {
-        return raw * 100.0 / 255.0;
+        return raw * (96.25 / 165.0);
     }
 
     /** Protocolos OBD2 del ELM327 a probar (CAN primero, que es lo de Leapmotor; 0 = búsqueda automática).
