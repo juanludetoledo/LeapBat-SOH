@@ -1,11 +1,11 @@
 {
-  "codigo": 62,
-  "version": "0.62",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.62.apk",
+  "codigo": 63,
+  "version": "0.63",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.63.apk",
   "notas": {
-    "es": "Arreglo importante de conexión: el escáner clásico (y el auto) ahora incluyen los adaptadores OBD YA EMPAREJADOS. Antes solo detectaba los que estaban en modo «visible», y un OBD emparejado no suele estarlo (solo conectable), por eso apps como ABRP conectaban y LeapBat-SOH no. Recuerda: solo una app puede usar el OBD a la vez (cierra ABRP antes).",
-    "en": "Important connection fix: the classic (and auto) scan now also includes ALREADY-PAIRED OBD adapters. Before it only detected ones in «discoverable» mode, and a paired OBD usually isn't (only connectable), which is why apps like ABRP connected and LeapBat-SOH didn't. Remember: only one app can use the OBD at a time (close ABRP first).",
-    "pt": "Correção importante de ligação: o scan clássico (e o automático) agora também inclui os adaptadores OBD JÁ EMPARELHADOS. Antes só detetava os que estavam em modo «visível», e um OBD emparelhado normalmente não está (só conectável), por isso apps como ABRP ligavam e o LeapBat-SOH não. Lembra: só uma app pode usar o OBD de cada vez (fecha o ABRP primeiro).",
-    "zh": "重要连接修复:经典(及自动)扫描现在也包含已配对的 OBD 适配器。之前只检测处于「可被发现」模式的设备,而已配对的 OBD 通常不处于该模式(仅可连接),这就是 ABRP 等应用能连而 LeapBat-SOH 不能的原因。注意:同一时间只能有一个应用使用 OBD(请先关闭 ABRP)。"
+    "es": "Ahora la app avisa claro si falta el permiso de UBICACIÓN o está apagada: en Android del coche, buscar por Bluetooth lo exige, y sin ello el escaneo no encontraba nada y se quedaba «Buscando…» sin explicar por qué. Sale un aviso con botón para activarla. (Junto con la 0.62, que ya detecta adaptadores emparejados.)",
+    "en": "The app now clearly warns if LOCATION permission is missing or off: on car Android, Bluetooth scanning requires it, and without it the scan found nothing and got stuck on «Searching…» with no explanation. A notice with a button to enable it now appears. (Together with 0.62, which already detects paired adapters.)",
+    "pt": "A app agora avisa claramente se falta a permissão de LOCALIZAÇÃO ou está desligada: no Android do carro, procurar por Bluetooth exige-a, e sem ela o scan não encontrava nada e ficava em «A procurar…» sem explicar porquê. Aparece um aviso com botão para a ativar. (Junto com a 0.62, que já deteta adaptadores emparelhados.)",
+    "zh": "应用现在会明确提示是否缺少定位权限或定位已关闭:在车机安卓上,蓝牙搜索需要定位,否则扫描找不到任何设备并一直停在「搜索中…」却不说明原因。现在会出现带按钮的提示以开启定位。(与 0.62 一起,0.62 已能检测已配对的适配器。)"
   }
 }

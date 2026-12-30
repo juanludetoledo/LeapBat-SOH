@@ -718,6 +718,7 @@ public class MainActivity extends Activity {
         /** Descubre adaptadores Bluetooth Classic cercanos, aunque no estén emparejados. */
         @JavascriptInterface public void buscaClassic() {
             if (!permisosBtOk(90)) { aJs("{\"t\":\"blepem\"}"); return; }
+            if (necesitaUbic()) aJs("{\"t\":\"faltaubic\"}");
             new Thread(new Runnable() { @Override public void run() {
                 aJs("{\"t\":\"sppest\"}");
                 Obd.descubrir(MainActivity.this, 12000, new Obd.Encontrado() {
@@ -738,6 +739,27 @@ public class MainActivity extends Activity {
                 return checkSelfPermission("android.permission.BLUETOOTH_SCAN") == android.content.pm.PackageManager.PERMISSION_GRANTED
                         && checkSelfPermission("android.permission.BLUETOOTH_CONNECT") == android.content.pm.PackageManager.PERMISSION_GRANTED;
             return checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED;
+        }
+
+        /** En Android <12, buscar por Bluetooth EXIGE permiso de Ubicación Y que la Ubicación esté activada.
+         *  Si falta, el escaneo no encuentra nada y se queda "Buscando…" sin avisar. Esto lo detecta para avisar claro. */
+        private boolean necesitaUbic() {
+            if (android.os.Build.VERSION.SDK_INT >= 31) return false;
+            boolean perm = checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED;
+            return !perm || !ubicacionActiva();
+        }
+        private boolean ubicacionActiva() {
+            try {
+                android.location.LocationManager lm = (android.location.LocationManager) getSystemService(LOCATION_SERVICE);
+                if (lm == null) return true;
+                return lm.isProviderEnabled(android.location.LocationManager.GPS_PROVIDER)
+                        || lm.isProviderEnabled(android.location.LocationManager.NETWORK_PROVIDER);
+            } catch (Exception e) { return true; }
+        }
+        /** Abre los ajustes de Ubicación del sistema (para activarla). */
+        @JavascriptInterface public void abreUbicacion() {
+            try { startActivity(new Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
+            catch (Exception e) { abreAjustes(); }
         }
 
         private boolean esNombreObd(String s) {
@@ -777,6 +799,7 @@ public class MainActivity extends Activity {
                 boolean lanzado = false;
                 try {
                     aJs("{\"t\":\"autobuscando\"}");
+                    if (necesitaUbic()) aJs("{\"t\":\"faltaubic\"}");
                     int intento = 0;
                     while (quiereAuto && vivo == null) {
                         intento++;
@@ -870,6 +893,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface public void buscaBle() {
             if (!permisosBtOk(90)) { aJs("{\"t\":\"blepem\"}"); return; }
+            if (necesitaUbic()) aJs("{\"t\":\"faltaubic\"}");
             new Thread(new Runnable() { @Override public void run() {
                 aJs("{\"t\":\"bleest\",\"c\":\"buscando\"}");
                 ObdBle.escanear(MainActivity.this, 12000, new ObdBle.Encontrado() {
