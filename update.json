@@ -1,11 +1,11 @@
 {
-  "codigo": 73,
-  "version": "0.73",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.73.apk",
+  "codigo": 74,
+  "version": "0.74",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.74.apk",
   "notas": {
-    "es": "El VIN ahora SI se lee en la lectura normal: sube los tiempos del adaptador (ATAT1 + timeout maximo) para que lleguen las 3 tramas del 0902, y luego restaura el modo rapido normal. El 0902 aparece en el registro de OBD. Igual que v0.72 en lo demas.",
-    "en": "The VIN now reads in the normal read: it raises the adapter timing (ATAT1 + max timeout) so the 3 frames of 0902 arrive, then restores normal fast mode. 0902 now shows in the OBD log. Otherwise same as v0.72.",
-    "pt": "O VIN agora e lido na leitura normal: sobe os tempos do adaptador para receber as 3 tramas do 0902 e depois restaura o modo rapido. De resto igual a v0.72.",
-    "zh": "VIN 现在能在正常读取中读取:提高适配器超时以接收 0902 的 3 帧,然后恢复正常快速模式。其余与 v0.72 相同。"
+    "es": "VIN al fin OK: el coche intercalaba una respuesta del BMS entre las tramas del VIN y el decodificador la mezclaba; ahora solo coge las tramas del que responde el VIN. Muestra el bastidor e identifica el coche.",
+    "en": "VIN finally OK: the car interleaved a BMS reply between the VIN frames and the decoder mixed it in; now it only takes the VIN responder frames. Shows the VIN and identifies the car.",
+    "pt": "VIN finalmente OK: o carro intercalava uma resposta do BMS entre as tramas do VIN; agora so usa as do respondente do VIN.",
+    "zh": "VIN 终于正常:车辆在 VIN 帧之间插入了 BMS 回复,现在只取 VIN 响应方的帧。"
   }
 }

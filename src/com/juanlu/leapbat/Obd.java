@@ -251,11 +251,23 @@ public final class Obd implements LectorBat {
     public static String parseVin(String resp) {
         if (resp == null) return null;
         String[] lineas = resp.split("[\\r\\n]+");
+        // El coche puede intercalar respuestas de otras ECU (p. ej. el BMS 7ED con un "7F 09 22" negativo)
+        // entre las tramas del VIN. Nos quedamos SOLO con el id CAN que responde al VIN (el del primer frame con 4902).
+        String vinId = null;
+        for (String ln : lineas) {
+            String h = ln.replaceAll("[^0-9A-Fa-f]", "").toUpperCase();
+            if (h.length() >= 5 && (h.startsWith("7E") || h.startsWith("72"))) {
+                String body = h.substring(3);
+                if (body.startsWith("10") && body.contains("4902")) { vinId = h.substring(0, 3); break; }
+            }
+        }
         StringBuilder data = new StringBuilder();
         for (String ln : lineas) {
             String h = ln.replaceAll("[^0-9A-Fa-f]", "").toUpperCase();
             if (h.length() < 4) continue;
-            if (h.startsWith("7E") || h.startsWith("72")) h = h.substring(3);   // id CAN 11 bits (ATH1)
+            String id = null;
+            if (h.length() >= 3 && (h.startsWith("7E") || h.startsWith("72"))) { id = h.substring(0, 3); h = h.substring(3); }
+            if (vinId != null && id != null && !id.equals(vinId)) continue;     // ignora tramas de otras ECU (7ED negativo, etc.)
             if (h.startsWith("10")) h = h.length() > 4 ? h.substring(4) : "";    // primer frame ISO-TP
             else if (h.length() >= 2 && h.charAt(0) == '2') h = h.substring(2);  // frames consecutivos
             data.append(h);
