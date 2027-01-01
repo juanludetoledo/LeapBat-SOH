@@ -356,6 +356,8 @@ public final class Obd implements LectorBat {
         return b;
     }
 
+    @Override public String comando(String cmd, int ms) throws Exception { return manda(cmd, ms); }
+
     private String manda(String cmd, int msTimeout) throws Exception {
         out.write((cmd + "\r").getBytes()); out.flush();
         StringBuilder s = new StringBuilder();

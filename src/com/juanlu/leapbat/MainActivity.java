@@ -37,6 +37,8 @@ public class MainActivity extends Activity {
     private Tarea tarea;
     private String informe = "";
     private volatile LectorBat vivo;          // conexión OBD abierta que se reutiliza entre lecturas
+    private final Object lockObd = new Object();   // serializa el acceso al socket OBD (modo avanzado)
+    private volatile boolean termParar = false;    // pide parar un barrido/lista/espía del terminal avanzado
     private volatile String histClave = "";   // adaptador OBD actual (clave del histórico de envejecimiento)
     private volatile String devVivo;              // "mac;tipo" de la conexión viva
     private volatile boolean quiereObd;           // modo despertar: seguir reintentando hasta conectar
@@ -322,6 +324,8 @@ public class MainActivity extends Activity {
     static final String URL_UPD = "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/update.json";
     // La API de GitHub no pasa por el CDN de 5 min de raw: así la nueva versión se ve al instante.
     static final String URL_UPD_API = "https://api.github.com/repos/juanludetoledo/LeapBat-SOH/contents/update.json";
+    // Tanda de comandos del barrido avanzado: se baja del repo para poder cambiarla sin sacar APK nueva.
+    static final String URL_BARRIDO = "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/barrido.txt";
     private volatile String dlUrl, dlNombre;
 
     @Override protected void onActivityResult(int q, int r, Intent i) {
@@ -897,6 +901,71 @@ public class MainActivity extends Activity {
                     } catch (Exception e2) {}
                 }
             } });
+        }
+
+        // ================= MODO AVANZADO / TERMINAL (solo administrador) =================
+
+        /** Ejecuta una lista de comandos (uno por línea) en la conexión viva y manda cada respuesta a la web. */
+        @JavascriptInterface public void terminalLista(final String texto) {
+            termParar = false;
+            new Thread(new Runnable() { @Override public void run() {
+                LectorBat o = vivo;
+                if (o == null) { aJs("{\"t\":\"term\",\"cmd\":\"\",\"resp\":\"" + jsonEsc("\u2014 SIN CONEXION: conectate antes en la pestana OBD \u2014") + "\"}"); aJs("{\"t\":\"termfin\",\"n\":0}"); return; }
+                String[] ls = texto.split("\\r?\\n");
+                int n = 0;
+                for (String ln : ls) {
+                    if (termParar) break;
+                    String c = ln.trim();
+                    if (c.isEmpty() || c.startsWith("#") || c.startsWith("//")) continue;
+                    String r; long t0 = System.currentTimeMillis();
+                    try { synchronized (lockObd) { r = o.comando(c, 6000); } }
+                    catch (Exception e) { r = "ERROR: " + (e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName()); }
+                    long ms = System.currentTimeMillis() - t0;
+                    aJs("{\"t\":\"term\",\"cmd\":\"" + jsonEsc(c) + "\",\"resp\":\"" + jsonEsc(r) + "\",\"ms\":" + ms + "}");
+                    n++;
+                }
+                aJs("{\"t\":\"termfin\",\"n\":" + n + "}");
+            } }).start();
+        }
+
+        /** Modo espía: escucha pasiva del bus (ATMA) por rondas, para capturar lo que piden el Autel u otros. */
+        @JavascriptInterface public void terminalEspia(final int segundos, final String protocolo) {
+            termParar = false;
+            new Thread(new Runnable() { @Override public void run() {
+                LectorBat o = vivo;
+                if (o == null) { aJs("{\"t\":\"term\",\"cmd\":\"\",\"resp\":\"" + jsonEsc("\u2014 SIN CONEXION: conectate antes en la pestana OBD \u2014") + "\"}"); aJs("{\"t\":\"termfin\",\"n\":0}"); return; }
+                String sp = (protocolo == null || protocolo.isEmpty()) ? "ATSP6" : protocolo;
+                String[] prep = { "ATE0", "ATL0", "ATS1", "ATH1", "ATCAF0", sp };
+                try {
+                    synchronized (lockObd) {
+                        for (String p : prep) { if (termParar) break; String r = o.comando(p, 3000); aJs("{\"t\":\"term\",\"cmd\":\"" + jsonEsc(p) + "\",\"resp\":\"" + jsonEsc(r) + "\"}"); }
+                        int total = Math.max(1, segundos), chunk = 5;
+                        for (int done = 0; done < total && !termParar; done += chunk) {
+                            int w = Math.min(chunk, total - done) * 1000;
+                            String r; try { r = o.comando("ATMA", w + 1500); } catch (Exception e) { r = "ERROR: " + e.getMessage(); }
+                            aJs("{\"t\":\"term\",\"cmd\":\"ATMA +" + (done + chunk) + "s\",\"resp\":\"" + jsonEsc(r) + "\"}");
+                            try { o.comando("ATI", 900); } catch (Exception e) {} // corta el monitor
+                        }
+                    }
+                } catch (Exception e) { aJs("{\"t\":\"term\",\"cmd\":\"\",\"resp\":\"" + jsonEsc("ERROR: " + e.getMessage()) + "\"}"); }
+                aJs("{\"t\":\"termfin\",\"n\":0}");
+            } }).start();
+        }
+
+        @JavascriptInterface public void terminalParar() { termParar = true; }
+
+        /** Baja del repo la última tanda de comandos del barrido (para añadir pruebas sin sacar APK nueva). */
+        @JavascriptInterface public String barridoRemoto() {
+            try {
+                java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(URL_BARRIDO).openConnection();
+                c.setInstanceFollowRedirects(true); c.setConnectTimeout(12000); c.setReadTimeout(20000);
+                c.connect();
+                if (c.getResponseCode() != 200) return "";
+                java.io.BufferedReader br = new java.io.BufferedReader(new java.io.InputStreamReader(c.getInputStream(), "UTF-8"));
+                StringBuilder s = new StringBuilder(); String ln; while ((ln = br.readLine()) != null) s.append(ln).append("\n");
+                br.close(); c.disconnect();
+                return s.toString();
+            } catch (Exception e) { return ""; }
         }
 
         /** Escanea adaptadores BLE cercanos (pide permiso de ubicación si hace falta). */

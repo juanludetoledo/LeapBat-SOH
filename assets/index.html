@@ -127,5 +127,19 @@ dl div{display:flex;justify-content:space-between;border-bottom:1px solid var(--
 <div class="don"><div><img src="qr-kofi.svg" alt="QR Ko-fi"><button data-u="kofi">Ko-fi</button><span class="nota">ko-fi.com/juanludetoledo</span></div><div><img src="qr-paypal.svg" alt="QR PayPal"><button data-u="paypal">PayPal</button><span class="nota">paypal.me/Juanludetoledo</span></div></div><p id="nonav" role="status"></p><section><h2 data-t="actt"></h2><p class="nota" data-t="actn"></p><button id="bUp" data-t="actb"></button> <button id="bUpD" hidden></button> <button id="bUpI" class="pri" hidden></button> <button id="bFile" data-t="instfile"></button><p class="nota" id="upr"></p></section>
 <section><h2 data-t="sdk"></h2><p class="nota" data-t="sdkn"></p><button id="bSdk" data-t="sdkb"></button><pre id="sdkr"></pre></section>
 <section><h2 data-t="sis"></h2><dl id="ls"></dl></section></div>
+<div id="ad" class="est" hidden>
+<h2 data-t="admtit"></h2>
+<p class="nota" id="admaviso" style="background:var(--avb,var(--av));color:var(--avt);border-radius:.6rem;padding:.7rem 1rem;line-height:1.5" data-t="admaviso"></p>
+<p class="nota" data-t="admconx"></p>
+<div class="acc" style="margin:.6rem 0"><button class="pri" id="adBar" data-t="admbar"></button> <button class="pri" id="adEspia" data-t="admespia"></button> <button id="adStop" class="pri" data-t="admstop" hidden></button></div>
+<p class="nota" data-t="admrap"></p>
+<div class="acc" id="adRap" style="flex-wrap:wrap;gap:.35rem;margin:.3rem 0 .6rem"></div>
+<div style="display:flex;gap:.4rem;margin:.5rem 0;flex-wrap:wrap;align-items:center"><input id="adCmd" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ATSH722 / 2201F2 / 1003…" style="flex:1;min-width:10rem;padding:.7rem .8rem;border-radius:12px;border:1px solid var(--l);background:var(--c);color:var(--t);font-size:1rem"><button class="pri" id="adSend" data-t="admenv"></button></div>
+<p class="nota" data-t="admlistan"></p>
+<textarea id="adList" rows="4" spellcheck="false" autocapitalize="characters" placeholder="ATSH722&#10;1003&#10;2201F2&#10;2201F5" style="width:100%;box-sizing:border-box;padding:.7rem .8rem;border-radius:12px;border:1px solid var(--l);background:var(--c);color:var(--t);font-size:.95rem;font-family:monospace"></textarea>
+<div class="acc" style="margin:.5rem 0"><button id="adRun" data-t="admlista"></button> <button id="adRemoto" data-t="admremoto"></button></div>
+<div class="acc" style="margin:.5rem 0"><button id="adShare" data-t="logcomp"></button> <button id="adClr" data-t="loglim"></button></div>
+<pre id="adLog" style="max-height:48vh;overflow:auto;white-space:pre-wrap;font-size:12px;line-height:1.5"></pre>
+</div>
 </div>
 <script src="textos.js"></script><script src="app.js"></script></body></html>

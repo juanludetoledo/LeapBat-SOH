@@ -285,6 +285,8 @@ public final class ObdBle implements LectorBat {
     private void drena() { while (rx.poll() != null) { /* descarta */ } }
 
     /** Envía un comando y espera su respuesta completa (hasta el prompt '>'), de forma secuencial. */
+    @Override public String comando(String cmd, int ms) throws Exception { return manda(cmd, ms); }
+
     private String manda(String cmd, int msTimeout) throws Exception {
         drena();
         byte[] datos = (cmd + "\r").getBytes();

@@ -116,6 +116,8 @@ public final class ObdWifi implements LectorBat {
 
     @Override public void testerPresent() { try { manda("3E00", 1500); } catch (Exception e) {} }
 
+    @Override public String comando(String cmd, int ms) throws Exception { return manda(cmd, ms); }
+
     private String manda(String cmd, int msTimeout) throws Exception {
         out.write((cmd + "\r").getBytes()); out.flush();
         StringBuilder s = new StringBuilder();
