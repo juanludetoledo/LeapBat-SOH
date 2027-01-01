@@ -1,11 +1,11 @@
 {
-  "codigo": 81,
-  "version": "0.81",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.81.apk",
+  "codigo": 82,
+  "version": "0.82",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.82.apk",
   "notas": {
-    "es": "Bateria 12V con color (verde 12-15V, rojo fuera). Temp. exterior en Resumen: si el coche no la da (0), usa la ambiente real del OBD. El recuadro de bateria en Resumen ahora se pone verde como en OBD.",
-    "en": "12V battery now color-coded (green 12-15V, red outside). Outside temp in Summary falls back to the real OBD ambient when the car reports 0. The battery hero in Summary now turns green like in OBD.",
-    "pt": "Bateria 12V com cor (verde 12-15V, vermelho fora). Temp. exterior no Resumo usa a ambiente real do OBD quando o carro da 0. O cartao da bateria no Resumo fica verde como no OBD.",
-    "zh": "12V 电瓶加入颜色(12-15V 绿色,超出红色)。概览的室外温度在车辆显示 0 时改用 OBD 实测环境温度。概览电池卡现在像 OBD 一样变绿。"
+    "es": "En coches con SOH (como el B05) el recuadro grande del Resumen muestra el SOH y ademas el nivel de bateria del momento con su barra, siempre, venga del modo 22 o del PID estandar. En coches sin SOH (C10) sigue mostrando la carga en grande.",
+    "en": "On cars with SOH (like the B05) the Summary hero shows SOH plus the current battery level with its bar, always. On cars without SOH (C10) it keeps showing the charge big.",
+    "pt": "Em carros com SOH (como o B05) o cartao grande do Resumo mostra o SOH e tambem o nivel de bateria atual com a barra. Em carros sem SOH (C10) continua a mostrar a carga em grande.",
+    "zh": "在支持 SOH 的车型(如 B05)上,概览大卡同时显示 SOH 和当前电量及电量条。在不支持的车型(C10)上继续大号显示电量。"
   }
 }

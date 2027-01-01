@@ -148,7 +148,7 @@ function saludHero(){
  var soh=v.soh!=null?num(v.soh,1)+' %':'\u2013',sub='';
  if(v.d!=null)sub+='<span class="hdet">'+T('hdif').replace('{d}',v.d)+'</span>';
  if(OB.cvMin!=null&&OB.cvMax!=null)sub+='<span class="hcel">'+T('celdas2')+' '+num(OB.cvMin,3)+'\u2013'+num(OB.cvMax,3)+' V</span>';
- if(OB.socUser!=null)sub+='<span class="hsoc">'+T('carga')+' '+num(OB.socUser,1)+' %</span>'+bateria(OB.socUser,VCLS[v.n],ov('current')>0.3);
+ var sbv=socBat();if(sbv!=null)sub+='<span class="hsoc">'+T('carga')+' '+num(sbv,1)+' %</span>'+bateria(sbv,VCLS[v.n],ov('current')>0.3);
  return '<div class="hero '+VCLS[v.n]+'"><div class="hsoh"><span class="t">'+T('hsalud')+'</span><b>'+soh+'</b></div><div class="hinfo"><span class="vbadge">'+T(VTXT[v.n])+'</span>'+sub+'</div></div>'}
 function celdasVista(){
  if(OB.cvMin==null&&OB.cvMax==null)return '<p class="nota">'+T('hsin2')+'</p>';
