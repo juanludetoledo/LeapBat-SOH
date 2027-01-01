@@ -1,11 +1,11 @@
 {
-  "codigo": 75,
-  "version": "0.75",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.75.apk",
+  "codigo": 76,
+  "version": "0.76",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.76.apk",
   "notas": {
-    "es": "VIN mas robusto y ahora se refresca al momento en el Resumen. Modelo: muestra el nombre comercial (B05) con el codigo interno del coche en pequenito. Celda media: si no la da el coche, media real de max/min marcada como estimada. Temp. media: media real entre la maxima y la minima.",
-    "en": "More robust VIN, now refreshed instantly in the Summary. Model: shows the commercial name (B05) with the car internal code in small. Cell average: if the car does not give it, real max/min average marked as estimated. Avg temp: real average of max and min.",
-    "pt": "VIN mais robusto e atualizado na hora no Resumo. Modelo: nome comercial (B05) com o codigo interno em pequeno. Celula media e temp. media: media real de max/min.",
-    "zh": "VIN 更稳健并在摘要中即时刷新。型号:显示商用名称(B05)并以小字显示内部代码。电芯均值/温度均值:取最大/最小的真实平均值。"
+    "es": "Detalles: quita el Leapmotor redundante al lado del VIN y arregla el parentesis de Celda media (ahora pone (est.) arriba y el valor limpio, se ve bien tambien en movil).",
+    "en": "Polish: removes the redundant Leapmotor next to the VIN and fixes the Cell average parenthesis (now (est.) in the label and a clean value, looks good on mobile too).",
+    "pt": "Detalhes: remove o Leapmotor redundante ao lado do VIN e corrige o parentese da Celula media.",
+    "zh": "细节:移除 VIN 旁多余的 Leapmotor,修复电芯均值的括号显示。"
   }
 }
