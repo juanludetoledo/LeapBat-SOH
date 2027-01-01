@@ -386,7 +386,9 @@ public final class Obd implements LectorBat {
     @Override public String comando(String cmd, int ms) throws Exception { return manda(cmd, ms); }
 
     @Override public String leeVin() {
-        try { manda("ATSH7DF", 800); String r = manda("0902", 2500);
+        try {
+            manda("ATCAF1", 500); manda("ATH1", 500); manda("ATS1", 500);   // formateo auto ON: ensambla el multi-frame del VIN
+            manda("ATSH7DF", 600); String r = manda("0902", 2500);
             try { manda("ATSH" + cabecera, 500); } catch (Exception e) {}
             return parseVin(r);
         } catch (Exception e) { return null; }
