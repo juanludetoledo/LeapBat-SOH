@@ -6,7 +6,7 @@ ORD=['soh','soc','vpack','ipack','cmax','cmin','cavg','ncmax','ncmin'].concat(CA
 GRA=['soc','auton','pot','tamb','vel'],
 LOC={es:'es-ES',en:'en-GB',pt:'pt-PT',zh:'zh-CN'},NOM={es:'Español',en:'English',pt:'Português',zh:'中文'};
 var SIS=window.App?JSON.parse(App.sistema()):{version:'–',codigo:'–',paquete:'–',equipo:'–',android:'–',webview:'–'};
-var D={},C=null,CC=null,UP=null,BT=null,OB={},H=[],lang='es',est={c:'listo'},demo=false,corriendo=false,cuando=null,acabada=false,pag='res',abierto={},noche=false;
+var D={},C=null,CC=null,UP=null,BT=null,OB={},H=[],lang='es',est={c:'listo'},demo=false,corriendo=false,cuando=null,acabada=false,pag='res',abierto={},noche=false,temaModo='auto';
 var LOG=[];var autoG=false;
 function logln(s){var d=new Date();var hh=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2);LOG.push('['+hh+'] '+s);if(LOG.length>600)LOG.shift();var p=$('diag');if(p){p.textContent=LOG.join('\n');p.scrollTop=p.scrollHeight}}
 var $=function(i){return document.getElementById(i)},T=function(k){return TXT[lang][k]};
@@ -28,7 +28,7 @@ function pinta(){
  document.documentElement.lang=lang;medida();
  [].forEach.call(document.querySelectorAll('[data-t]'),function(e){e.textContent=T(e.getAttribute('data-t'))});
  $('idi').innerHTML=Object.keys(NOM).map(function(i){return '<button data-i="'+i+'" class="'+(i===lang?'on':'')+'" aria-pressed="'+(i===lang)+'">'+NOM[i]+'</button>'}).join('');
- $('tema').textContent=T(noche?'claro':'oscuro');
+ $('tema').textContent=T('tema_'+temaModo);
  var q=$('sel').value||'delta';$('sel').innerHTML=GRA.map(function(k){return '<option value="'+k+'"'+(k===q?' selected':'')+'>'+nom(k)+'</option>'}).join('');
  $('ver').textContent=SIS.version;modelo();
  pagina();sistema();estado();datos();if(typeof pintaUlt==='function')pintaUlt()}
@@ -83,8 +83,8 @@ function modelo(){var m=modeloActual(),a=auto();$('bC').textContent=T('coche')+'
  $('mMod').innerHTML=bt('m','',T('auto')+': '+(a||T('nid')),!MOD,'an')+Object.keys(GAMA).map(function(x){return bt('m',x,x,MOD===x)}).join('')+bt('m','?',T('otro'),MOD==='?');
  $('secBat').hidden=!GAMA[m];$('mBat').innerHTML=GAMA[m]?GAMA[m].map(function(x){return bt('b',x,nbat(x),BAT_KWH===x)}).join('')+bt('b','',T('nose'),kwh()===null):''}
 function guarda(){if(window.App)App.ponCoche(MOD+';'+BAT_KWH);modelo();sistema();datos()}
-var ODEC={soh:1,sohLeg:1,tambObd:0,socUser:1,socAvg:1,socMin:1,socMax:1,vpack:1,current:1,cvMax:3,cvMin:3,cvAvg:3,tMax:0,tMin:0,tAvg:0,tInlet:0,tOutlet:0,v12:1,remEner:0,delta:0},
-OUNID={soh:'%',sohLeg:'%',tambObd:'\u00b0C',socUser:'%',socAvg:'%',socMin:'%',socMax:'%',vpack:'V',current:'A',cvMax:'V',cvMin:'V',cvAvg:'V',tMax:'\u00b0C',tMin:'\u00b0C',tAvg:'\u00b0C',tInlet:'\u00b0C',tOutlet:'\u00b0C',v12:'V',delta:'mV'};
+var ODEC={soh:1,sohLeg:1,socObd:1,tambObd:0,socUser:1,socAvg:1,socMin:1,socMax:1,vpack:1,current:1,cvMax:3,cvMin:3,cvAvg:3,tMax:0,tMin:0,tAvg:0,tInlet:0,tOutlet:0,v12:1,remEner:0,delta:0},
+OUNID={soh:'%',sohLeg:'%',socObd:'%',tambObd:'\u00b0C',socUser:'%',socAvg:'%',socMin:'%',socMax:'%',vpack:'V',current:'A',cvMax:'V',cvMin:'V',cvAvg:'V',tMax:'\u00b0C',tMin:'\u00b0C',tAvg:'\u00b0C',tInlet:'\u00b0C',tOutlet:'\u00b0C',v12:'V',delta:'mV'};
 function onom(k){return (TXT[lang].ob||{})[k]||k}
 function ov(k){return OB[k]==null?null:OB[k]}
 function otxt(k){var v=ov(k);return v==null?'\u2013':num(v,ODEC[k]||0)+(OUNID[k]?' '+OUNID[k]:'')}
@@ -102,9 +102,12 @@ function renderObd(){
  function card(k,big){var v=ov(k);return '<button class="'+(big?'g ':'')+col(k,v)+'"><span class="t">'+onom(k)+'</span><b>'+val2(k)+'</b></button>'}
  var sohv=ov('soh'),scls=col('soh',sohv);
  var bigCard=sohv!=null
-   ?'<button class="g '+scls+'"><span class="t">'+onom('soh')+'</span><b>'+num(sohv,1)+'<i>%</i></b>'+(nivelSalud()?'<span class="vsub">'+T(VTXT[nivelSalud().n])+'</span>':'')+bateria(ov('socUser'),scls,ov('current')>0.3)+'</button>'
-   :'<button class="g"><span class="t">'+onom('soh')+'</span><b style="font-size:.62em;opacity:.95;font-weight:700;line-height:1.35;margin-top:.3em">'+T('sohnc')+'</b></button>';
- $('obdtar').innerHTML=bigCard+card('socUser')+card('vpack')+card('current')+card('pot')+(ov('tAvg')!=null?card('tAvg'):card('tambObd'))+card('delta')+(sohv==null?'<p class="nota">'+T('sohncnota')+'</p>':'');
+   ?'<button class="g '+scls+'"><span class="t">'+onom('soh')+'</span><b>'+num(sohv,1)+'<i>%</i></b>'+(nivelSalud()?'<span class="vsub">'+T(VTXT[nivelSalud().n])+'</span>':'')+bateria(socBat(),scls,ov('current')>0.3)+'</button>'
+   :(OB.socObd!=null
+     ?'<button class="g c-ok"><span class="t">'+T('carga')+'</span><b>'+num(OB.socObd,1)+'<i>%</i></b><span class="vsub">'+T('cargaobd')+'</span>'+bateria(OB.socObd,'c-ok',ov('current')>0.3)+'</button>'
+     :'<button class="g"><span class="t">'+onom('soh')+'</span><b style="font-size:.62em;opacity:.95;font-weight:700;line-height:1.35;margin-top:.3em">'+T('sohnc')+'</b></button>');
+ var tarSoc=OB.socUser!=null?card('socUser'):(OB.socObd!=null&&sohv!=null?card('socObd'):'');
+ $('obdtar').innerHTML=bigCard+tarSoc+card('vpack')+card('current')+card('pot')+(ov('tAvg')!=null?card('tAvg'):card('tambObd'))+card('delta')+(sohv==null?'<p class="nota">'+T('sohncnota')+'</p>':'');
  function cn(k){return ov(k)==null?'':'<span class="x">'+T('celda')+' '+num(ov(k),0)+'</span>'}
  $('obdcel').innerHTML='<div class="tar"><button><span class="t">'+onom('cvMax')+'</span><b class="hi">'+otxt('cvMax')+'</b>'+cn('cvMaxIdx')+'</button><button><span class="t">'+onom('cvMin')+'</span><b class="lo">'+otxt('cvMin')+'</b>'+cn('cvMinIdx')+'</button><button><span class="t">'+onom('cvAvg')+'</span><b>'+otxt('cvAvg')+'</b></button><button><span class="t">'+onom('delta')+'</span><b>'+otxt('delta')+'</b></button></div>';
  $('obdls').innerHTML=['sohLeg','tambObd','socAvg','socMin','socMax','tMax','tMin','tInlet','tOutlet','remEner','v12'].map(function(k){return '<div><dt>'+onom(k)+'</dt><dd>'+otxt(k)+'</dd></div>'}).join('')}
@@ -118,9 +121,13 @@ function nivelSalud(){
  return {soh:soh,d:d,n:n}}
 var VCLS=['','bad','warn','ok','ok'],VTXT=['','vRev','vVig','vBuena','vExc'];
 function bateria(pct,cls,carga){var p=pct==null?0:Math.max(0,Math.min(100,pct));return '<div class="bat '+(cls||'c-ok')+'"><div class="batf" style="width:'+p+'%"></div>'+(pct!=null?'<span class="pc">'+Math.round(pct)+'%</span>':'')+(carga?'<span class="bolt">\u26a1</span>':'')+'</div>'}
+// Nivel de bateria a mostrar: el SoC del modo 22 (B05) si lo hay; si no, el del PID estandar 015B (C10/B10). Ambos son reales.
+function socBat(){return OB.socUser!=null?OB.socUser:(OB.socObd!=null?OB.socObd:null)}
 function saludHero(){
  var v=nivelSalud();
  if(!v){
+  var sb=socBat();
+  if(sb!=null)return '<div class="hero c-ok"><div class="hsoh"><span class="t">'+T('carga')+'</span><b>'+num(sb,1)+'<i> %</i></b></div><div class="hinfo"><span class="vbadge">'+T('tgen')+'</span><span class="hdet">'+T('cargaobd')+'</span><span class="hsoc">'+T('sohnc')+'</span>'+bateria(sb,'c-ok',ov('current')>0.3)+'</div></div>';
   if(OB&&Object.keys(OB).length>0)return '<div class="hero nc"><span class="t">'+T('hsalud')+'</span><b>'+T('sohnc')+'</b><span class="ncn">'+T('sohncnota')+'</span></div>';
   return '<div class="hero vacio"><b>'+T('hsin')+'</b><span>'+T('hsin2')+'</span></div>';
  }
@@ -148,7 +155,7 @@ function ejemplo(){limpia();demo=true;
  for(i=0;i<24;i++){var h={t:cuando-(23-i)*15000};h.soc=64.1-i*0.02;h.auton=312-i;h.pot=-4.2+2*Math.sin(i/3);h.tamb=14;h.vel=0;H.push(h)}
  est={c:'ejemplo'};estado();datos()}
 $('idi').onclick=function(e){var i=e.target.getAttribute('data-i');if(!i)return;lang=i;if(window.App)App.ponIdioma(i);pinta()};
-$('tema').onclick=function(){noche=!noche;if(window.App)App.ponTema(noche);pinta()};
+$('tema').onclick=function(){var o=['dia','noche','auto'];temaModo=o[(o.indexOf(temaModo)+1)%3];if(temaModo<0)temaModo='auto';if(window.App&&App.ponTemaModo){App.ponTemaModo(temaModo);noche=App.nocheActiva?App.nocheActiva():(temaModo==='noche')}else{noche=temaModo==='noche'||(temaModo==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}pinta()};
 $('nav').onclick=function(e){var p=e.target.getAttribute('data-p');if(!p)return;pag=p;abierto={};pagina();datos();sistema();$('nonav').textContent='';scrollTo(0,0)};
 // Botón atrás: primero vuelve al resumen y luego sale.
 function p2h(n){n=''+n;return n.length<2?'0'+n:n;}
@@ -219,4 +226,4 @@ function ir(p){pag=p;abierto={};pagina();datos();scrollTo(0,0)}
 $('bC').onclick=function(){ir('mo')};$('bO').onclick=function(){ir('res')};
 $('mMod').onclick=function(e){var m=e.target.getAttribute('data-m');if(m===null)return;if(m!==MOD)BAT_KWH='';MOD=m;guarda();if(!$('secBat').hidden)$('secBat').scrollIntoView({block:'nearest'})};
 $('mBat').onclick=function(e){var b=e.target.getAttribute('data-b');if(b===null)return;BAT_KWH=b;guarda()};
-(function(){if(window.App){var gu=(App.coche()||'').split(';');MOD=gu[0]==='?'||GAMA[gu[0]]?gu[0]:'';BAT_KWH=(gu[1]||'').replace('-4','');noche=App.tema()}var i=window.App?App.idioma():navigator.language.slice(0,2);lang=TXT[i]?i:'en';pinta()})();
+(function(){if(window.App){var gu=(App.coche()||'').split(';');MOD=gu[0]==='?'||GAMA[gu[0]]?gu[0]:'';BAT_KWH=(gu[1]||'').replace('-4','');temaModo=App.temaModo?App.temaModo():'auto';noche=App.nocheActiva?App.nocheActiva():(App.tema?App.tema():false)}var i=window.App?App.idioma():navigator.language.slice(0,2);lang=TXT[i]?i:'en';pinta()})();

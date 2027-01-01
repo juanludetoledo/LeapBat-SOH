@@ -192,16 +192,16 @@ public final class Obd implements LectorBat {
 
     /** Lee valores OBD legislados (funcional 7DF): SOH (015B) y temp. ambiente (0146). */
     public double[] leeLegislado(Paso log) {
-        double soh = Double.NaN, tamb = Double.NaN;
+        double soh = Double.NaN, tamb = Double.NaN, soc = Double.NaN;
         try {
             manda("ATSH7DF", 1500);
             String r1 = manda("015B", 2500); if (log != null) log.linea("015B SOH -> " + r1);
-            Integer a = byteTras(r1, "415B"); if (a != null) soh = sohDe015B(a);
+            Integer a = byteTras(r1, "415B"); if (a != null) { soh = sohDe015B(a); soc = socEstandar015B(a); }
             String r2 = manda("0146", 2500); if (log != null) log.linea("0146 temp -> " + r2);
             Integer t = byteTras(r2, "4146"); if (t != null) tamb = t - 40;
             manda("ATSH" + cabecera, 1500);
         } catch (Exception e) { }
-        return new double[]{soh, tamb};
+        return new double[]{soh, tamb, soc};
     }
 
     /** Mantiene viva la sesión de diagnóstico (tester present). */
@@ -239,6 +239,12 @@ public final class Obd implements LectorBat {
      *  el filtro anti-invento lo descarta y la pantalla muestra "—" en vez de un número inventado. */
     public static double sohDe015B(int raw) {
         return raw * (96.25 / 165.0);
+    }
+
+    /** PID estandar 0x5B (nivel de bateria / SoC): formula OFICIAL OBD-II A*100/255.
+     *  Sin calibraciones ni inventos: es el % tal cual lo manda el coche, el mismo que lee cualquier OBD. */
+    public static double socEstandar015B(int raw) {
+        return raw * 100.0 / 255.0;
     }
 
     /** Protocolos OBD2 del ELM327 a probar (CAN primero, que es lo de Leapmotor; 0 = búsqueda automática).

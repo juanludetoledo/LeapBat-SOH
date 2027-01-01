@@ -87,7 +87,7 @@ public class MainActivity extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         web = new WebView(this);
-        aplicaTema(getPreferences(0).getBoolean("noche", false));
+        aplicaTema(nocheEfectiva());
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setAllowContentAccess(false);
         web.getSettings().setTextZoom(100);
@@ -191,6 +191,28 @@ public class MainActivity extends Activity {
         quiereObd = false;
         quiereAuto = false;
         cierraVivo();
+    }
+
+    /** Modo de tema elegido por el usuario: "dia", "noche" o "auto". Migra el interruptor viejo ("noche" booleano). */
+    private String modoTema() {
+        android.content.SharedPreferences p = getPreferences(0);
+        if (p.contains("tema")) return p.getString("tema", "auto");
+        // El que habia encendido la noche la conserva; el resto pasa a automatico (coge el dia/noche del coche).
+        return p.getBoolean("noche", false) ? "noche" : "auto";
+    }
+
+    /** El coche (head-unit) cambia el modo noche del SISTEMA al anochecer: en "auto" seguimos eso. */
+    private boolean sistemaEsNoche() {
+        int m = getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK;
+        return m == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    /** Noche efectiva segun el modo elegido (auto = lo que diga el coche/sistema). */
+    private boolean nocheEfectiva() {
+        String t = modoTema();
+        if ("noche".equals(t)) return true;
+        if ("dia".equals(t)) return false;
+        return sistemaEsNoche();
     }
 
     private void aplicaTema(boolean noche) {
@@ -454,6 +476,9 @@ public class MainActivity extends Activity {
         double[] leg = o.leeLegislado(log);
         // El 015B NO es un SOH fiable (salvo el B05 por modo 22, que ya va en "soh"): no lo mostramos como SOH.
         emiteObd("tambObd", leg[1], hay);
+        // Nivel de bateria (SoC) por el PID estandar 015B (A*100/255): dato REAL del coche, el mismo que lee cualquier OBD.
+        // Sirve sobre todo en C10/B10 (que capan el modo 22): al menos se ve el nivel de bateria desde el movil, sin SOH ni celdas.
+        if (leg.length > 2) emiteObd("socObd", leg[2], hay);
         // Histórico de envejecimiento: SOLO si hay SOH real. Nunca inventa (ver Historial.java).
         Double soh = vals.get("soh");
         if (soh != null) {
@@ -487,7 +512,7 @@ public class MainActivity extends Activity {
         if (("soh".equals(clave) || "sohLeg".equals(clave)) && (v < 40 || v > 105)) return Double.NaN;        // SOH real nunca > 100%
         if ("tambObd".equals(clave) && (v <= -40 || v > 80)) return Double.NaN;                               // -40 = sin dato
         if (("tMax".equals(clave) || "tMin".equals(clave) || "tAvg".equals(clave)) && (v <= -40 || v > 90)) return Double.NaN;
-        if (("socUser".equals(clave) || "socAvg".equals(clave) || "socMin".equals(clave) || "socMax".equals(clave)) && (v < 0 || v > 100)) return Double.NaN;
+        if (("socUser".equals(clave) || "socAvg".equals(clave) || "socMin".equals(clave) || "socMax".equals(clave) || "socObd".equals(clave)) && (v < 0 || v > 100)) return Double.NaN;
         if (("cvMax".equals(clave) || "cvMin".equals(clave) || "cvAvg".equals(clave)) && (v < 1.0 || v > 5.0)) return Double.NaN;
         if ("vpack".equals(clave) && (v < 50 || v > 1000)) return Double.NaN;
         return v;
@@ -1087,6 +1112,18 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void ponTema(final boolean noche) {
             getPreferences(0).edit().putBoolean("noche", noche).apply();
             runOnUiThread(new Runnable() { @Override public void run() { aplicaTema(noche); } });
+        }
+
+        /** Modo de tema elegido: "dia" / "noche" / "auto". */
+        @JavascriptInterface public String temaModo() { return modoTema(); }
+
+        /** Noche efectiva ahora mismo (resuelve "auto" con el dia/noche del coche). Para que la web pinte bien. */
+        @JavascriptInterface public boolean nocheActiva() { return nocheEfectiva(); }
+
+        @JavascriptInterface public void ponTemaModo(final String modo) {
+            String m = ("dia".equals(modo) || "noche".equals(modo)) ? modo : "auto";
+            getPreferences(0).edit().putString("tema", m).apply();
+            runOnUiThread(new Runnable() { @Override public void run() { aplicaTema(nocheEfectiva()); } });
         }
 
         @JavascriptInterface public String ultObd() { return getPreferences(0).getString("ultObd", ""); }

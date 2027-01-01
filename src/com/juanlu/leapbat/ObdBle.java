@@ -238,16 +238,16 @@ public final class ObdBle implements LectorBat {
 
     /** Lee valores OBD legislados (funcional 7DF) que SÍ pasan la pasarela: SOH (015B) y temp. ambiente (0146). */
     public double[] leeLegislado(Obd.Paso log) {
-        double soh = Double.NaN, tamb = Double.NaN;
+        double soh = Double.NaN, tamb = Double.NaN, soc = Double.NaN;
         try {
             manda("ATSH7DF", 1500);
             String r1 = manda("015B", 2500); if (log != null) log.linea("015B SOH -> " + r1);
-            Integer a = Obd.byteTras(r1, "415B"); if (a != null) soh = Obd.sohDe015B(a);
+            Integer a = Obd.byteTras(r1, "415B"); if (a != null) { soh = Obd.sohDe015B(a); soc = Obd.socEstandar015B(a); }
             String r2 = manda("0146", 2500); if (log != null) log.linea("0146 temp -> " + r2);
             Integer t = Obd.byteTras(r2, "4146"); if (t != null) tamb = t - 40;
             manda("ATSH" + cabecera, 1500);
         } catch (Exception e) { /* sin legislado */ }
-        return new double[]{soh, tamb};
+        return new double[]{soh, tamb, soc};
     }
 
     /** Mantiene viva la sesión de diagnóstico (tester present). */

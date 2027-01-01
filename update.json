@@ -1,11 +1,11 @@
 {
-  "codigo": 67,
-  "version": "0.67",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.67.apk",
+  "codigo": 68,
+  "version": "0.68",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.68.apk",
   "notas": {
-    "es": "Conexión del adaptador OBD más rápida y fiable: tiempos de espera más cortos, un segundo intento rápido antes del modo lento, y un RESCATE automático por Bluetooth clásico. Si la cara BLE del adaptador (p. ej. IOS-Vlink) no engancha, la app busca el MISMO adaptador por clásico (Android-Vlink), lo conecta y lo recuerda, para que la próxima vez entre directo. Nada cambia en la lectura de datos.",
-    "en": "Faster, more reliable OBD adapter connection: shorter timeouts, a second quick attempt before the slow mode, and an automatic classic-Bluetooth RESCUE. If the adapter's BLE side (e.g. IOS-Vlink) won't catch, the app looks for the SAME adapter over classic (Android-Vlink), connects and remembers it, so next time it connects straight away. Data reading is unchanged.",
-    "pt": "Ligação do adaptador OBD mais rápida e fiável: tempos de espera mais curtos, uma segunda tentativa rápida antes do modo lento, e um RESGATE automático por Bluetooth clássico. Se a face BLE do adaptador (ex. IOS-Vlink) não apanhar, a app procura o MESMO adaptador por clássico (Android-Vlink), liga e memoriza, para que da próxima vez ligue logo. A leitura de dados mantém-se.",
-    "zh": "OBD 适配器连接更快更稳:超时更短,进入慢速模式前先做一次快速重试,并增加经典蓝牙自动救援。如果适配器的 BLE 端(如 IOS-Vlink)连不上,应用会以经典蓝牙方式查找同一个适配器(Android-Vlink),连接并记住它,下次直接连上。数据读取不变。"
+    "es": "Ahora ves el NIVEL DE BATERÍA real desde el móvil en cualquier coche (C10, B10…), aunque no haya SOH ni celdas. Se lee del PID estándar 015B (fórmula oficial OBD A×100/255), el mismo dato que da cualquier lector: es el valor tal cual lo manda el coche, sin cálculos ni inventos. El SOH real sigue solo por modo 22 (B05). Además, el tema ahora es Día / Noche / Automático (el automático sigue el día/noche del coche). La conexión del adaptador no cambia.",
+    "en": "You now see the real BATTERY LEVEL from the phone on any car (C10, B10…), even with no SOH or cells. It is read from the standard PID 015B (official OBD formula A×100/255), the same value any reader gives: the number exactly as the car sends it, no maths or guesswork. Real SOH is still mode 22 only (B05). The theme is now Day / Night / Automatic (automatic follows the car's day/night). Adapter connection is unchanged.",
+    "pt": "Agora vês o NÍVEL DE BATERIA real a partir do telemóvel em qualquer carro (C10, B10…), mesmo sem SOH nem células. Lê-se do PID padrão 015B (fórmula oficial OBD A×100/255), o mesmo valor que dá qualquer leitor: o número tal como o carro o envia, sem cálculos nem invenções. O SOH real continua só por modo 22 (B05). Além disso, o tema agora é Dia / Noite / Automático (o automático segue o dia/noite do carro). A ligação do adaptador não muda.",
+    "zh": "现在无需在车内,用手机即可在任意车型(C10、B10…)看到真实的电量水平,即使没有 SOH 或电芯数据。该数值读取自标准 PID 015B(官方 OBD 公式 A×100/255),与任何诊断仪一致:就是车辆发送的原始数值,没有任何计算或臆造。真实 SOH 仍仅通过模式 22 获取(B05)。此外,主题现支持 白天 / 夜间 / 自动(自动会跟随车辆的昼夜模式)。适配器连接方式不变。"
   }
 }
