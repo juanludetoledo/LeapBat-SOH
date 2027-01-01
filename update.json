@@ -1,11 +1,11 @@
 {
-  "codigo": 82,
-  "version": "0.82",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.82.apk",
+  "codigo": 83,
+  "version": "0.83",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.83.apk",
   "notas": {
-    "es": "En coches con SOH (como el B05) el recuadro grande del Resumen muestra el SOH y ademas el nivel de bateria del momento con su barra, siempre, venga del modo 22 o del PID estandar. En coches sin SOH (C10) sigue mostrando la carga en grande.",
-    "en": "On cars with SOH (like the B05) the Summary hero shows SOH plus the current battery level with its bar, always. On cars without SOH (C10) it keeps showing the charge big.",
-    "pt": "Em carros com SOH (como o B05) o cartao grande do Resumo mostra o SOH e tambem o nivel de bateria atual com a barra. Em carros sem SOH (C10) continua a mostrar a carga em grande.",
-    "zh": "在支持 SOH 的车型(如 B05)上,概览大卡同时显示 SOH 和当前电量及电量条。在不支持的车型(C10)上继续大号显示电量。"
+    "es": "Rediseno moderno de las tarjetas: mas profundidad y jerarquia, el recuadro de bateria como protagonista, barra con brillo y el color con sentido (verde=bien, ambar=vigilar, rojo=mal) solo donde hay estado. Mismos datos, se lee mejor.",
+    "en": "Modern card redesign: more depth and hierarchy, the battery hero as the star, glossy bar, and meaningful color (green/amber/red) only where there is a status. Same data, easier to read.",
+    "pt": "Redesenho moderno dos cartoes: mais profundidade e hierarquia, o cartao da bateria como protagonista, barra com brilho e cor com sentido (verde/ambar/vermelho) so onde ha estado.",
+    "zh": "卡片现代化改版:更有层次和立体感,电池卡为主角,电量条带光泽,颜色仅在有状态处表示含义(绿/琥珀/红)。"
   }
 }

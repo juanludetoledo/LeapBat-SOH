@@ -106,6 +106,41 @@ dl div{display:flex;justify-content:space-between;border-bottom:1px solid var(--
 .hero.ok .hsoh b{color:var(--ok)}
 .hero .hbat{width:7rem;flex:none}
 @media(max-width:760px){.hero .hbat{width:5rem}}
+
+/* ============ Refresco visual v0.83 — moderno, el estado manda el color ============ */
+:root{--cg:rgba(36,190,110,.30);--cy:rgba(226,150,20,.26);--cr:rgba(236,72,72,.32)}
+.noche{--cg:rgba(73,217,135,.32);--cy:rgba(255,180,70,.24);--cr:rgba(255,107,107,.34)}
+body{font-family:system-ui,'Roboto','Segoe UI','Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums}
+/* Etiqueta discreta, numero protagonista (sin mayusculas, que cansan) */
+.tar .t{color:var(--s);font-weight:600;letter-spacing:.005em}
+.tar b{font-weight:800;letter-spacing:-.015em}
+.tar i{opacity:.72}
+/* Tarjetas neutras: tranquilas, con filo fino y una elevacion muy sutil */
+.tar button{border:1px solid var(--l);border-radius:1rem;box-shadow:0 1px 2px rgba(0,0,0,.10)}
+.tar button:active{transform:translateY(1px)}
+.tar button:focus-visible{outline:2px solid var(--info);outline-offset:2px}
+/* Tarjetas con ESTADO: color con sentido, barra lateral y un halo tenue del propio color */
+.tar .c-ok{border-color:transparent;box-shadow:inset .4rem 0 0 var(--ok),0 2px 14px -5px var(--cg)}
+.tar .c-warn{border-color:transparent;box-shadow:inset .4rem 0 0 var(--warn),0 2px 14px -5px var(--cy)}
+.tar .c-bad{border-color:transparent;box-shadow:inset .4rem 0 0 var(--bad),0 2px 14px -5px var(--cr)}
+.tar .c-charge{border-color:transparent;box-shadow:inset .4rem 0 0 var(--ok),0 2px 14px -5px var(--cg)}
+.tar .c-draw{border-color:transparent;box-shadow:inset .4rem 0 0 var(--warn),0 2px 14px -5px var(--cy)}
+.tar .c-info{border-color:transparent;box-shadow:inset .4rem 0 0 var(--info),0 2px 14px -5px rgba(10,116,218,.22)}
+/* El HEROE es el protagonista: mas radio y un halo segun su estado */
+.tar .g{border-radius:1.2rem}
+.tar .g b{letter-spacing:-.025em}
+.tar .g.c-ok{box-shadow:inset .5rem 0 0 var(--ok),0 8px 30px -10px var(--cg)}
+.tar .g.c-warn{box-shadow:inset .5rem 0 0 var(--warn),0 8px 30px -10px var(--cy)}
+.tar .g.c-bad{box-shadow:inset .5rem 0 0 var(--bad),0 8px 30px -10px var(--cr)}
+.hero{border-radius:1.2rem}
+.hero.c-ok{box-shadow:0 8px 30px -10px var(--cg)}
+.hero.warn{box-shadow:0 8px 30px -10px var(--cy);border-left-color:var(--warn)}
+.hero.bad{box-shadow:0 8px 30px -10px var(--cr);border-left-color:var(--bad)}
+/* Barra de bateria: mas alta y con brillo, que es la firma visual (es una app de bateria) */
+.bat{height:1.75rem;border-width:.15rem;border-radius:.55rem}
+.bat .batf{border-radius:.4rem;background-image:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 62%)}
+/* Respeta el "menos movimiento" del sistema */
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div id="lado"><header><h1>LeapBat-SOH<small id="ver"></small></h1><div class="bar"><span id="idi"></span><button id="tema"></button></div></header>
 <nav id="nav"><button data-p="res" data-t="resumen"></button><button data-p="ce" data-t="tabcel"></button><button data-p="env" data-t="tabenv"></button><button data-p="av" data-t="avanz"></button><button data-p="ob" data-t="tabobd"></button><button data-p="ac" data-t="acerca"></button></nav></div>
