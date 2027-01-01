@@ -1,11 +1,11 @@
 {
-  "codigo": 74,
-  "version": "0.74",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.74.apk",
+  "codigo": 75,
+  "version": "0.75",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.75.apk",
   "notas": {
-    "es": "VIN al fin OK: el coche intercalaba una respuesta del BMS entre las tramas del VIN y el decodificador la mezclaba; ahora solo coge las tramas del que responde el VIN. Muestra el bastidor e identifica el coche.",
-    "en": "VIN finally OK: the car interleaved a BMS reply between the VIN frames and the decoder mixed it in; now it only takes the VIN responder frames. Shows the VIN and identifies the car.",
-    "pt": "VIN finalmente OK: o carro intercalava uma resposta do BMS entre as tramas do VIN; agora so usa as do respondente do VIN.",
-    "zh": "VIN 终于正常:车辆在 VIN 帧之间插入了 BMS 回复,现在只取 VIN 响应方的帧。"
+    "es": "VIN mas robusto y ahora se refresca al momento en el Resumen. Modelo: muestra el nombre comercial (B05) con el codigo interno del coche en pequenito. Celda media: si no la da el coche, media real de max/min marcada como estimada. Temp. media: media real entre la maxima y la minima.",
+    "en": "More robust VIN, now refreshed instantly in the Summary. Model: shows the commercial name (B05) with the car internal code in small. Cell average: if the car does not give it, real max/min average marked as estimated. Avg temp: real average of max and min.",
+    "pt": "VIN mais robusto e atualizado na hora no Resumo. Modelo: nome comercial (B05) com o codigo interno em pequeno. Celula media e temp. media: media real de max/min.",
+    "zh": "VIN 更稳健并在摘要中即时刷新。型号:显示商用名称(B05)并以小字显示内部代码。电芯均值/温度均值:取最大/最小的真实平均值。"
   }
 }

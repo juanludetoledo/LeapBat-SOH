@@ -250,7 +250,7 @@ public final class Obd implements LectorBat {
     /** Decodifica el VIN (bastidor) de la respuesta al 0902 (modo 09, multi-frame ASCII). Devuelve null si no es valido. */
     public static String parseVin(String resp) {
         if (resp == null) return null;
-        String[] lineas = resp.split("[\\r\\n]+");
+        String[] lineas = resp.split("[\\s]+");   // separa por salto de línea (\r) o espacios, sea cual sea el formato
         // El coche puede intercalar respuestas de otras ECU (p. ej. el BMS 7ED con un "7F 09 22" negativo)
         // entre las tramas del VIN. Nos quedamos SOLO con el id CAN que responde al VIN (el del primer frame con 4902).
         String vinId = null;
