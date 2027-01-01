@@ -1,11 +1,11 @@
 {
-  "codigo": 83,
-  "version": "0.83",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.83.apk",
+  "codigo": 84,
+  "version": "0.84",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.84.apk",
   "notas": {
-    "es": "Rediseno moderno de las tarjetas: mas profundidad y jerarquia, el recuadro de bateria como protagonista, barra con brillo y el color con sentido (verde=bien, ambar=vigilar, rojo=mal) solo donde hay estado. Mismos datos, se lee mejor.",
-    "en": "Modern card redesign: more depth and hierarchy, the battery hero as the star, glossy bar, and meaningful color (green/amber/red) only where there is a status. Same data, easier to read.",
-    "pt": "Redesenho moderno dos cartoes: mais profundidade e hierarquia, o cartao da bateria como protagonista, barra com brilho e cor com sentido (verde/ambar/vermelho) so onde ha estado.",
-    "zh": "卡片现代化改版:更有层次和立体感,电池卡为主角,电量条带光泽,颜色仅在有状态处表示含义(绿/琥珀/红)。"
+    "es": "Identidad nueva: logo con rayo, gradiente energia verde-menta en el boton principal y la pestana activa, con brillo. Mas vivo y con caracter pero elegante. Cabecera, idiomas, pestanas y botones renovados.",
+    "en": "New identity: bolt logo, green-mint energy gradient on the main button and active tab, with glow. Livelier and bolder but still elegant. Header, languages, tabs and buttons refreshed.",
+    "pt": "Nova identidade: logo com raio, gradiente energia verde-menta no botao principal e separador ativo, com brilho. Mais vivo mas elegante.",
+    "zh": "全新标识:闪电标志,主按钮与当前标签采用绿薄荷能量渐变并带光晕。更鲜活有个性,依然优雅。"
   }
 }
