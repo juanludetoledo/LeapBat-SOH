@@ -1,11 +1,11 @@
 {
-  "codigo": 84,
-  "version": "0.84",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.84.apk",
+  "codigo": 85,
+  "version": "0.85",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.85.apk",
   "notas": {
-    "es": "Identidad nueva: logo con rayo, gradiente energia verde-menta en el boton principal y la pestana activa, con brillo. Mas vivo y con caracter pero elegante. Cabecera, idiomas, pestanas y botones renovados.",
-    "en": "New identity: bolt logo, green-mint energy gradient on the main button and active tab, with glow. Livelier and bolder but still elegant. Header, languages, tabs and buttons refreshed.",
-    "pt": "Nova identidade: logo com raio, gradiente energia verde-menta no botao principal e separador ativo, com brilho. Mais vivo mas elegante.",
-    "zh": "全新标识:闪电标志,主按钮与当前标签采用绿薄荷能量渐变并带光晕。更鲜活有个性,依然优雅。"
+    "es": "El color de marca pasa a azul electrico (logo, pestana activa, boton principal) para no confundirse con el verde, que ahora es solo senal de estado OK (celdas, bateria, 12V). Azul = marca, verde/ambar/rojo = estado.",
+    "en": "Brand color is now electric blue (logo, active tab, main button) so it no longer mixes with green, which now only signals OK status. Blue = brand, green/amber/red = status.",
+    "pt": "A cor da marca passa a azul eletrico (logo, separador ativo, botao principal) para nao se confundir com o verde, que agora so indica estado OK.",
+    "zh": "品牌色改为电光蓝(标志、当前标签、主按钮),与表示 OK 状态的绿色区分开。蓝=品牌,绿/琥珀/红=状态。"
   }
 }

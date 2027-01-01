@@ -143,11 +143,11 @@ body{font-family:system-ui,'Roboto','Segoe UI','Helvetica Neue',Arial,sans-serif
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* ============ v0.84 — IDENTIDAD: gradiente "energia", logo, nav y CTA con caracter ============ */
-:root{--g1:#0e9e6e;--energia:linear-gradient(120deg,#0e9e6e,#13c098 55%,#1cc9bd);--gtxt:#04271c}
-.noche{--g1:#17db8a;--energia:linear-gradient(120deg,#17db8a,#22e2b8 55%,#31e7d0);--gtxt:#04271c}
+:root{--g1:#0d5bf5;--energia:linear-gradient(120deg,#0d5bf5,#1d7cff 55%,#2b92ff);--gtxt:#ffffff}
+.noche{--g1:#2e8bff;--energia:linear-gradient(120deg,#1e63ff,#2e8bff 55%,#3aa0ff);--gtxt:#ffffff}
 .noche{--f:#0a0f14}
-/* Fondo con un leve halo de energia arriba, da profundidad sin molestar */
-body{background-image:radial-gradient(1200px 380px at 12% -8%,rgba(34,226,184,.10),transparent 70%)}
+/* Fondo con un leve halo azul arriba, da profundidad sin molestar */
+body{background-image:radial-gradient(1200px 380px at 12% -8%,rgba(46,139,255,.12),transparent 70%)}
 /* Cabecera con logomark */
 header h1{display:flex;align-items:center;gap:.55rem;font-size:1.55rem;font-weight:800;letter-spacing:-.02em;margin-right:1rem}
 .logo{width:2.15rem;height:2.15rem;border-radius:.62rem;background:var(--energia);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;box-shadow:0 5px 16px -5px var(--g1)}
@@ -155,7 +155,7 @@ header h1{display:flex;align-items:center;gap:.55rem;font-size:1.55rem;font-weig
 .marca{background:var(--energia);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 h1 small#ver{font-weight:600;opacity:.6;-webkit-text-fill-color:initial}
 /* Idioma activo: chip de acento (no el blanco soso) */
-.bar .on{background:var(--a);color:var(--at);border-color:transparent;font-weight:700}
+.bar .on{background:var(--energia);color:var(--gtxt);border-color:transparent;font-weight:700}
 #tema{font-weight:600}
 /* NAV: pestana activa rellena con el gradiente energia y un brillo */
 #nav button{border-radius:.8rem;transition:transform .08s ease,box-shadow .2s,background .2s}
@@ -169,7 +169,7 @@ h1 small#ver{font-weight:600;opacity:.6;-webkit-text-fill-color:initial}
 /* Botones secundarios: filo fino y un pelin mas de radio, que acompanen */
 .acc>button:not(.pri),#bBt,#bClas,#bWifi,#bCel,#bDesc{border-radius:.8rem}
 </style></head><body>
-<div id="lado"><header><h1><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z" fill="#04271c"/></svg></span><span class="marca">LeapBat-SOH</span><small id="ver"></small></h1><div class="bar"><span id="idi"></span><button id="tema"></button></div></header>
+<div id="lado"><header><h1><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z" fill="#ffffff"/></svg></span><span class="marca">LeapBat-SOH</span><small id="ver"></small></h1><div class="bar"><span id="idi"></span><button id="tema"></button></div></header>
 <nav id="nav"><button data-p="res" data-t="resumen"></button><button data-p="ce" data-t="tabcel"></button><button data-p="env" data-t="tabenv"></button><button data-p="av" data-t="avanz"></button><button data-p="ob" data-t="tabobd"></button><button data-p="ac" data-t="acerca"></button></nav></div>
 <div id="cont">
 <button id="updav" style="display:none;width:100%;border:0;margin:0 0 12px;padding:16px 18px;border-radius:14px;background:#00b3a4;color:#04302c;font-weight:800;font-size:21px;line-height:1.35;text-align:left;cursor:pointer"></button>
