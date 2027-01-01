@@ -287,6 +287,13 @@ public final class ObdBle implements LectorBat {
     /** Envía un comando y espera su respuesta completa (hasta el prompt '>'), de forma secuencial. */
     @Override public String comando(String cmd, int ms) throws Exception { return manda(cmd, ms); }
 
+    @Override public String leeVin() {
+        try { manda("ATSH7DF", 800); String r = manda("0902", 2500);
+            try { manda("ATSH" + cabecera, 500); } catch (Exception e) {}
+            return Obd.parseVin(r);
+        } catch (Exception e) { return null; }
+    }
+
     private String manda(String cmd, int msTimeout) throws Exception {
         drena();
         byte[] datos = (cmd + "\r").getBytes();

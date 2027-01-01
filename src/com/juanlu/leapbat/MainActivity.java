@@ -483,6 +483,8 @@ public class MainActivity extends Activity {
         // Nivel de bateria (SoC) por el PID estandar 015B (A*100/255): dato REAL del coche, el mismo que lee cualquier OBD.
         // Sirve sobre todo en C10/B10 (que capan el modo 22): al menos se ve el nivel de bateria desde el movil, sin SOH ni celdas.
         if (leg.length > 2) emiteObd("socObd", leg[2], hay);
+        // VIN (bastidor) por el 0902: dato REAL del coche. Identifica el coche desde el movil. Si no lo da, no se muestra.
+        try { String vin = o.leeVin(); if (vin != null && vin.length() >= 11) { aJs("{\"t\":\"obd\",\"k\":\"vin\",\"v\":\"" + jsonEsc(vin) + "\"}"); hay[0]++; } } catch (Exception e) {}
         // Histórico de envejecimiento: SOLO si hay SOH real. Nunca inventa (ver Historial.java).
         Double soh = vals.get("soh");
         if (soh != null) {
@@ -965,6 +967,24 @@ public class MainActivity extends Activity {
                 StringBuilder s = new StringBuilder(); String ln; while ((ln = br.readLine()) != null) s.append(ln).append("\n");
                 br.close(); c.disconnect();
                 return s.toString();
+            } catch (Exception e) { return ""; }
+        }
+
+        /** Sube el log a un pastebin (paste.rs) y devuelve la URL corta, para compartirlo desde el coche sin apps. */
+        @JavascriptInterface public String subeLog(final String texto) {
+            try {
+                java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL("https://paste.rs/").openConnection();
+                c.setRequestMethod("POST"); c.setDoOutput(true);
+                c.setConnectTimeout(12000); c.setReadTimeout(20000);
+                c.setRequestProperty("Content-Type", "text/plain; charset=utf-8");
+                OutputStream o = c.getOutputStream(); o.write(texto.getBytes("UTF-8")); o.flush(); o.close();
+                int code = c.getResponseCode();
+                java.io.InputStream is = (code >= 200 && code < 300) ? c.getInputStream() : c.getErrorStream();
+                java.io.BufferedReader br = new java.io.BufferedReader(new java.io.InputStreamReader(is, "UTF-8"));
+                StringBuilder s = new StringBuilder(); String ln; while ((ln = br.readLine()) != null) s.append(ln);
+                br.close(); c.disconnect();
+                String url = s.toString().trim();
+                return url.startsWith("http") ? url : "";
             } catch (Exception e) { return ""; }
         }
 

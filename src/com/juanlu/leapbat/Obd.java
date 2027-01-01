@@ -247,6 +247,33 @@ public final class Obd implements LectorBat {
         return raw * 100.0 / 255.0;
     }
 
+    /** Decodifica el VIN (bastidor) de la respuesta al 0902 (modo 09, multi-frame ASCII). Devuelve null si no es valido. */
+    public static String parseVin(String resp) {
+        if (resp == null) return null;
+        String[] lineas = resp.split("[\\r\\n]+");
+        StringBuilder data = new StringBuilder();
+        for (String ln : lineas) {
+            String h = ln.replaceAll("[^0-9A-Fa-f]", "").toUpperCase();
+            if (h.length() < 4) continue;
+            if (h.startsWith("7E") || h.startsWith("72")) h = h.substring(3);   // id CAN 11 bits (ATH1)
+            if (h.startsWith("10")) h = h.length() > 4 ? h.substring(4) : "";    // primer frame ISO-TP
+            else if (h.length() >= 2 && h.charAt(0) == '2') h = h.substring(2);  // frames consecutivos
+            data.append(h);
+        }
+        String d = data.toString();
+        int i = d.indexOf("490201");
+        if (i >= 0) i += 6; else { i = d.indexOf("4902"); if (i < 0) return null; i += 4; }
+        StringBuilder vin = new StringBuilder();
+        for (int k = 0; k < 17; k++) {
+            int p = i + k * 2; if (p + 2 > d.length()) break;
+            int c; try { c = Integer.parseInt(d.substring(p, p + 2), 16); } catch (Exception e) { return null; }
+            if (c < 0x20 || c > 0x7E) break;
+            vin.append((char) c);
+        }
+        String v = vin.toString().trim();
+        return v.length() >= 11 ? v : null;
+    }
+
     /** Protocolos OBD2 del ELM327 a probar (CAN primero, que es lo de Leapmotor; 0 = búsqueda automática).
      *  6=CAN 11b/500k · 7=CAN 29b/500k · 8=CAN 11b/250k · 9=CAN 29b/250k · 0=auto · 3/4/5=ISO/KWP. */
     public static final String[] PROTOCOLOS = {"6","7","8","9","0","3","4","5"};
@@ -357,6 +384,13 @@ public final class Obd implements LectorBat {
     }
 
     @Override public String comando(String cmd, int ms) throws Exception { return manda(cmd, ms); }
+
+    @Override public String leeVin() {
+        try { manda("ATSH7DF", 800); String r = manda("0902", 2500);
+            try { manda("ATSH" + cabecera, 500); } catch (Exception e) {}
+            return parseVin(r);
+        } catch (Exception e) { return null; }
+    }
 
     private String manda(String cmd, int msTimeout) throws Exception {
         out.write((cmd + "\r").getBytes()); out.flush();

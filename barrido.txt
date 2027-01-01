@@ -63,6 +63,17 @@ ATSH722
 2201C0
 2201DD
 
+# DIDs REALES de la app (confirmados en el B05): F2=SOH, F1=SoC, FE=pack, A1/A2=celdas, A5/A6=temps, EE/EF=soc celda, B2=corriente
+2201F1
+2201FE
+2201A1
+2201A2
+2201A5
+2201A6
+2201EE
+2201EF
+2201B2
+
 ATSH720
 1003
 22022A

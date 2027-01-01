@@ -38,6 +38,8 @@ function datos(){
  $('bS').disabled=$('bD').disabled=$('bE').disabled=corriendo;$('bS').style.opacity=$('bD').style.opacity=$('bE').style.opacity=corriendo?.4:1;
  $('tar').innerHTML=tarjeta('soc',{n:T('carga')})+tarjeta('auton',{})+tarjeta('pot',{})+tarjeta('tamb',{})+tarjeta('modelo',{});
  $('hero').innerHTML=saludHero();
+ var vb=$('vinbox');
+ if(vb){if(OB.vin){var v=(''+OB.vin).replace(/[^A-Za-z0-9]/g,'');var id=idCoche(v);vb.style.display='';vb.innerHTML=T('vin')+': <b>'+v+'</b>'+(id?' \u00b7 '+T('cocheid')+': <b>'+id+'</b>':'')}else if(Object.keys(OB).length>0){vb.style.display='';vb.textContent=T('vin')+': '+T('vinno')}else{vb.style.display='none'}}
  if(pag==='env')renderEnv();
  if(OB.cvMax!=null&&OB.cvMin!=null)OB.delta=(OB.cvMax-OB.cvMin)*1000;
  $('cel').innerHTML=celdasVista();$('celn').textContent='';$('ccraw').textContent='';
@@ -123,6 +125,8 @@ var VCLS=['','bad','warn','ok','ok'],VTXT=['','vRev','vVig','vBuena','vExc'];
 function bateria(pct,cls,carga){var p=pct==null?0:Math.max(0,Math.min(100,pct));return '<div class="bat '+(cls||'c-ok')+'"><div class="batf" style="width:'+p+'%"></div>'+(pct!=null?'<span class="pc">'+Math.round(pct)+'%</span>':'')+(carga?'<span class="bolt">\u26a1</span>':'')+'</div>'}
 // Nivel de bateria a mostrar: el SoC del modo 22 (B05) si lo hay; si no, el del PID estandar 015B (C10/B10). Ambos son reales.
 function socBat(){return OB.socUser!=null?OB.socUser:(OB.socObd!=null?OB.socObd:null)}
+// Identifica el fabricante por el WMI del VIN (estándar ISO, no es invento). Solo lo que es seguro.
+function idCoche(v){if(!v)return'';var w=(''+v).toUpperCase().slice(0,3);var M={'LFZ':'Leapmotor','LFP':'Leapmotor'};return M[w]||''}
 function saludHero(){
  var v=nivelSalud();
  if(!v){
@@ -224,7 +228,7 @@ if($('bLogX'))$('bLogX').onclick=function(){LOG=[];var p=$('diag');if(p)p.textCo
 var adminOn=false;try{adminOn=localStorage.getItem('adminOn')==='1'}catch(_){}
 var ADLOG=[];
 var ADRAP=['ATZ','ATE0','ATSP6','ATSP7','ATSH7DF','ATSH722','ATSH720','ATSH7E5','0100','015B','0146','1003','3E00','2201F2','22015B','ATMA'];
-var ADBAR=['ATZ','ATE0','ATL0','ATS1','ATH1','ATSP6','0100','0120','0140','0160','0180','01A0','01C0','01E0','0101','0105','010C','010D','0111','011F','0121','0131','0142','0146','015B','015C','0165','0166','0900','0902','0904','090A','ATSH7E0','1003','22015B','2201F2','2201F5','2201A3','ATSH722','1003','2201F2','2201F5','2201F6','2201F7','2201F8','2201F9','2201A3','2201A4','2201C0','2201DD','ATSH720','1003','22022A','ATSH784','1003','2201F2','ATSH7DF'].join('\n');
+var ADBAR=['ATZ','ATE0','ATL0','ATS1','ATH1','ATSP6','0100','0120','0140','0160','0180','01A0','01C0','01E0','0101','0105','010C','010D','0111','011F','0121','0131','0142','0146','015B','015C','0165','0166','0900','0902','0904','090A','ATSH7E0','1003','22015B','2201F2','2201F5','2201A3','ATSH722','1003','2201F2','2201F5','2201F6','2201F7','2201F8','2201F9','2201A3','2201A4','2201C0','2201DD','2201F1','2201FE','2201A1','2201A2','2201A5','2201A6','2201EE','2201EF','2201B2','ATSH720','1003','22022A','ATSH784','1003','2201F2','ATSH7DF'].join('\n');
 function admPinta(){var p=$('adLog');if(p){p.textContent=ADLOG.join('\n');p.scrollTop=p.scrollHeight}}
 function admAdd(l){ADLOG.push(l);if(ADLOG.length>4000)ADLOG.shift();admPinta()}
 function admTerm(e){if(e.cmd)admAdd('> '+e.cmd);admAdd((e.resp||'')+(e.ms?'   ('+e.ms+' ms)':''))}
@@ -243,7 +247,8 @@ function admUnlock(){adminOn=true;try{localStorage.setItem('adminOn','1')}catch(
  if($('adRun'))$('adRun').onclick=function(){admRun($('adList').value)};
  if($('adRemoto'))$('adRemoto').onclick=function(){if(!window.App||!App.barridoRemoto)return;admAdd('\u2026 '+T('admremoto'));var txt='';try{txt=App.barridoRemoto()}catch(_){}if(txt&&txt.trim()){admRun(txt)}else{admAdd(T('admremotono'));admRun(ADBAR)}};
  if($('adShare'))$('adShare').onclick=function(){if(window.App&&App.comparteTexto)App.comparteTexto(ADLOG.join('\n')||'(vacio)')};
- if($('adClr'))$('adClr').onclick=function(){ADLOG=[];admPinta()};
+ if($('adClr'))$('adClr').onclick=function(){ADLOG=[];admPinta();var el=$('adUrl');if(el)el.style.display='none'};
+ if($('adLink'))$('adLink').onclick=function(){if(!window.App||!App.subeLog){admAdd(T('admenlaceno'));return}admAdd('\u2026 '+T('admsubiendo'));var u='';try{u=App.subeLog(ADLOG.join('\n')||'(vacio)')}catch(_){}var el=$('adUrl');if(u){if(el){el.textContent=u;el.style.display='block';el.onclick=function(){try{window.open(u,'_blank')}catch(_){}}}admAdd(T('admenlace')+' '+u)}else{admAdd(T('admenlaceno'))}};
  if(adminOn)admNavBtn();
  var taps=0,last=0,v=$('ver');if(v)v.addEventListener('click',function(){var n=Date.now();if(n-last>2500)taps=0;last=n;if(++taps>=7){taps=0;admUnlock()}});
 })();
