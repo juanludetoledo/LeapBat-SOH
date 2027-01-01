@@ -483,6 +483,8 @@ public class MainActivity extends Activity {
         // Nivel de bateria (SoC) por el PID estandar 015B (A*100/255): dato REAL del coche, el mismo que lee cualquier OBD.
         // Sirve sobre todo en C10/B10 (que capan el modo 22): al menos se ve el nivel de bateria desde el movil, sin SOH ni celdas.
         if (leg.length > 2) emiteObd("socObd", leg[2], hay);
+        // Batería 12V por el PID estándar 0142 (voltaje del módulo): dato REAL en todos los modelos, también en el C10/B10 que capan el modo 22.
+        if (leg.length > 3 && vals.get("v12") == null) emiteObd("v12", leg[3], hay);
         // VIN (bastidor) por el 0902: dato REAL del coche. Identifica el coche desde el movil. Si no lo da, no se muestra.
         try { String vin = o.leeVin(log); if (vin != null && vin.length() >= 11) { aJs("{\"t\":\"obd\",\"k\":\"vin\",\"v\":\"" + jsonEsc(vin) + "\"}"); hay[0]++; } } catch (Exception e) {}
         // Histórico de envejecimiento: SOLO si hay SOH real. Nunca inventa (ver Historial.java).
@@ -521,6 +523,7 @@ public class MainActivity extends Activity {
         if (("socUser".equals(clave) || "socAvg".equals(clave) || "socMin".equals(clave) || "socMax".equals(clave) || "socObd".equals(clave)) && (v < 0 || v > 100)) return Double.NaN;
         if (("cvMax".equals(clave) || "cvMin".equals(clave) || "cvAvg".equals(clave)) && (v < 1.0 || v > 5.0)) return Double.NaN;
         if ("vpack".equals(clave) && (v < 50 || v > 1000)) return Double.NaN;
+        if ("v12".equals(clave) && (v < 5 || v > 16)) return Double.NaN;            // batería 12V plausible
         return v;
     }
 

@@ -1,4 +1,4 @@
-# Barrido avanzado LeapBat-SOH — lista de comandos que dispara el "BARRIDO TOTAL".
+# Barrido avanzado LeapBat-SOH — lista de comandos del "BARRIDO (última versión del repo)".
 # Juanlu puede pedir a Claude que cambie esta lista: la app se la baja del repo sin sacar APK nueva.
 # Las líneas que empiezan por # o // se ignoran. Un comando por línea.
 
@@ -20,7 +20,7 @@ ATSP6
 01C0
 01E0
 
-# --- PIDs legislados reales que interesan ---
+# --- PIDs legislados reales que interesan (incluye 0142 = batería 12V) ---
 0101
 0105
 010C
@@ -36,23 +36,29 @@ ATSP6
 0165
 0166
 
-# --- Modo 09 (info del vehículo) ---
+# --- Modo 09 (info del vehículo): VIN, calibración, nombre ECU, CVN... ---
 0900
 0902
 0904
+0906
+0908
 090A
+090B
+090C
+090D
 
-# --- Sesión extendida + DIDs por varias cabeceras (UDS modo 22) ---
-ATSH7E0
-1003
-22015B
-2201F2
-2201F5
-2201A3
-
+# --- DIDs REALES de la app (confirmados en B05): F2=SOH, F1=SoC, FE=pack, A1/A2=celdas, A5/A6=temps, EE/EF=soc celda, B2=corriente ---
 ATSH722
-1003
 2201F2
+2201F1
+2201FE
+2201A1
+2201A2
+2201A5
+2201A6
+2201EE
+2201EF
+2201B2
 2201F5
 2201F6
 2201F7
@@ -63,24 +69,75 @@ ATSH722
 2201C0
 2201DD
 
-# DIDs REALES de la app (confirmados en el B05): F2=SOH, F1=SoC, FE=pack, A1/A2=celdas, A5/A6=temps, EE/EF=soc celda, B2=corriente
-2201F1
-2201FE
-2201A1
-2201A2
-2201A5
-2201A6
-2201EE
-2201EF
-2201B2
-
-ATSH720
-1003
-22022A
-
-ATSH784
+# --- Sesiones diagnósticas antes del modo 22 (por si abren algo) ---
+ATSH722
+1001
+2201F2
+1002
+2201F2
 1003
 2201F2
+
+# --- Petición de SEMILLA de seguridad (para ver qué nivel pide el coche; no abre, pero informa) ---
+2701
+2703
+2705
+2709
+2711
+
+# --- Modo 22 FUNCIONAL (broadcast 7DF) por si el físico está capado ---
+ATSH7DF
+2201F2
+22015B
+2201F1
+
+# --- Más cabeceras para 2201F2 ---
+ATSH7E0
+2201F2
+ATSH7E1
+2201F2
+ATSH7E2
+2201F2
+ATSH7E3
+2201F2
+ATSH7E4
+2201F2
+ATSH7E5
+2201F2
+ATSH7E6
+2201F2
+ATSH7E7
+2201F2
+ATSH720
+2201F2
+22022A
+ATSH721
+2201F2
+ATSH723
+2201F2
+ATSH724
+2201F2
+ATSH726
+2201F2
+ATSH730
+2201F2
+ATSH740
+2201F2
+ATSH760
+2201F2
+ATSH784
+2201F2
+
+# --- Intento en CAN de 29 bits (poco probable en Leap 11-bit, pero por no dejar duda) ---
+ATSP7
+ATCAF1
+ATSH18DB33F1
+2201F2
+22015B
+ATSP6
+
+# --- Códigos de avería (DTC) ---
+03
 
 # --- Volver a difusión ---
 ATSH7DF
