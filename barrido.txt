@@ -1,16 +1,20 @@
-# Barrido avanzado LeapBat-SOH — lista de comandos del "BARRIDO (última versión del repo)".
+# Barrido avanzado LeapBat-SOH — lista del "BARRIDO (última versión del repo)".
 # Juanlu puede pedir a Claude que cambie esta lista: la app se la baja del repo sin sacar APK nueva.
 # Las líneas que empiezan por # o // se ignoran. Un comando por línea.
+# v2 (ene-2027): preparado para MAPEAR UN MODELO NUEVO (p.ej. B03X) y sacar el máximo en una sola lectura.
 
-# --- Init del adaptador ---
+# --- Init del adaptador (timing adaptativo + timeout largo para capturar multi-frame entero) ---
 ATZ
 ATE0
 ATL0
 ATS1
 ATH1
+ATAT1
+ATSTFF
 ATSP6
 
-# --- Mapas de PIDs soportados (modo 01) ---
+# --- Mapas de PIDs soportados (modo 01): nos dicen EXACTAMENTE qué datos estándar expone el coche ---
+ATSH7DF
 0100
 0120
 0140
@@ -20,8 +24,9 @@ ATSP6
 01C0
 01E0
 
-# --- PIDs legislados reales que interesan (incluye 0142 = batería 12V) ---
+# --- PIDs legislados reales de interés (incluye 0142 = batería 12V, 015B = carga, 0146 = temp) ---
 0101
+0104
 0105
 010C
 010D
@@ -33,10 +38,12 @@ ATSP6
 0146
 015B
 015C
+0162
 0165
 0166
+0168
 
-# --- Modo 09 (info del vehículo): VIN, calibración, nombre ECU, CVN... ---
+# --- Modo 09 (identidad del vehículo): VIN, calibración, CVN, nombre de la ECU ---
 0900
 0902
 0904
@@ -48,6 +55,7 @@ ATSP6
 090D
 
 # --- DIDs REALES de la app (confirmados en B05): F2=SOH, F1=SoC, FE=pack, A1/A2=celdas, A5/A6=temps, EE/EF=soc celda, B2=corriente ---
+# --- Si el B03X NO capa el modo 22 (al contrario que el C10), AQUÍ saldrían SOH y celdas ---
 ATSH722
 2201F2
 2201F1
@@ -69,6 +77,129 @@ ATSH722
 2201C0
 2201DD
 
+# --- DIDs ESTÁNDAR UDS de identificación (suelen leerse SIN seguridad: nº pieza, versión SW/HW, serie, nombre ECU) ---
+# --- Oro para identificar el BMS del B03X aunque el modo 22 fabricante esté capado ---
+ATSH722
+22F190
+22F18C
+22F187
+22F188
+22F189
+22F18A
+22F18B
+22F191
+22F192
+22F193
+22F194
+22F195
+22F197
+22F19E
+22F1A0
+22F1A1
+22F1A2
+22F180
+22F186
+
+# --- DESCUBRIMIENTO: barrido del rango 2201 A0–FF en la cabecera del BMS (722) ---
+# --- Por no dejar duda: captura CUALQUIER DID de batería que el B03X exponga, aunque no lo conozcamos ---
+ATSH722
+2201A0
+2201A1
+2201A2
+2201A3
+2201A4
+2201A5
+2201A6
+2201A7
+2201A8
+2201A9
+2201AA
+2201AB
+2201AC
+2201AD
+2201AE
+2201AF
+2201B0
+2201B1
+2201B2
+2201B3
+2201B4
+2201B5
+2201B6
+2201B7
+2201B8
+2201B9
+2201BA
+2201BB
+2201BC
+2201BD
+2201BE
+2201BF
+2201C0
+2201C1
+2201C2
+2201C3
+2201C4
+2201C5
+2201C6
+2201C7
+2201C8
+2201C9
+2201CA
+2201CB
+2201CC
+2201CD
+2201CE
+2201CF
+2201D0
+2201D1
+2201D2
+2201D3
+2201D4
+2201D5
+2201D6
+2201D7
+2201D8
+2201D9
+2201DA
+2201DB
+2201DC
+2201DD
+2201DE
+2201DF
+2201E0
+2201E1
+2201E2
+2201E3
+2201E4
+2201E5
+2201E6
+2201E7
+2201E8
+2201E9
+2201EA
+2201EB
+2201EC
+2201ED
+2201EE
+2201EF
+2201F0
+2201F1
+2201F2
+2201F3
+2201F4
+2201F5
+2201F6
+2201F7
+2201F8
+2201F9
+2201FA
+2201FB
+2201FC
+2201FD
+2201FE
+2201FF
+
 # --- Sesiones diagnósticas antes del modo 22 (por si abren algo) ---
 ATSH722
 1001
@@ -78,7 +209,7 @@ ATSH722
 1003
 2201F2
 
-# --- Petición de SEMILLA de seguridad (para ver qué nivel pide el coche; no abre, pero informa) ---
+# --- Petición de SEMILLA de seguridad (para ver qué nivel pide el coche; informa, no abre) ---
 2701
 2703
 2705
@@ -91,7 +222,7 @@ ATSH7DF
 22015B
 2201F1
 
-# --- Más cabeceras para 2201F2 ---
+# --- Más cabeceras para 2201F2 (por si el BMS del B03X está en otra dirección) ---
 ATSH7E0
 2201F2
 ATSH7E1
@@ -110,7 +241,6 @@ ATSH7E7
 2201F2
 ATSH720
 2201F2
-22022A
 ATSH721
 2201F2
 ATSH723
@@ -127,6 +257,14 @@ ATSH760
 2201F2
 ATSH784
 2201F2
+ATSH7A5
+2201F2
+ATSH7B5
+2201F2
+ATSH7C5
+2201F2
+ATSH7D5
+2201F2
 
 # --- Intento en CAN de 29 bits (poco probable en Leap 11-bit, pero por no dejar duda) ---
 ATSP7
@@ -136,8 +274,10 @@ ATSH18DB33F1
 22015B
 ATSP6
 
-# --- Códigos de avería (DTC) ---
+# --- Códigos de avería (DTC): almacenados, pendientes y permanentes ---
 03
+07
+0A
 
 # --- Volver a difusión ---
 ATSH7DF
