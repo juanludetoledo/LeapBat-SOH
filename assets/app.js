@@ -39,7 +39,7 @@ function pagina(){['res','ce','env','av','ob','ac','mo','ad'].forEach(function(p
 function datos(){
  $('ej').hidden=!demo;if(!est.err)$('bDx').hidden=true;$('bL').hidden=corriendo;$('bP').hidden=!corriendo;$('bL').textContent=T(cuando&&!demo?'otravez':'leer');
  $('bS').disabled=$('bD').disabled=$('bE').disabled=corriendo;$('bS').style.opacity=$('bD').style.opacity=$('bE').style.opacity=corriendo?.4:1;
- $('tar').innerHTML=tarjeta('soc',{n:T('carga')})+tarjeta('auton',{})+tarjeta('pot',{})+tarjeta('tamb',{})+cardModelo();
+ $('tar').innerHTML=tarjeta('soc',{n:T('carga')})+tarjeta('auton',{})+tarjeta('pot',{})+tarjeta('tamb',{})+(ov('v12')!=null?'<button><span class="t">'+onom('v12')+'</span><b>'+num(ov('v12'),1)+'<i>V</i></b></button>':'')+cardModelo();
  $('hero').innerHTML=saludHero();
  var vb=$('vinbox');
  if(vb){if(OB.vin){var v=(''+OB.vin).replace(/[^A-Za-z0-9]/g,'');vb.style.display='';vb.innerHTML=T('vin')+': <b>'+v+'</b>'}else if(Object.keys(OB).length>0){vb.style.display='';vb.textContent=T('vin')+': '+T('vinno')}else{vb.style.display='none'}}

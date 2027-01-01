@@ -1,11 +1,11 @@
 {
-  "codigo": 79,
-  "version": "0.79",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.79.apk",
+  "codigo": 80,
+  "version": "0.80",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.80.apk",
   "notas": {
-    "es": "Arreglada la bateria auxiliar 12V: el PID 0142 es un valor de 2 bytes y antes solo se leia 1 byte, por eso no aparecia. Ahora muestra bien la tension (~13V) como tarjeta en la pestana OBD, en todos los modelos.",
-    "en": "Fixed the 12V auxiliary battery: PID 0142 is a 2-byte value and only 1 byte was being read, so it never appeared. Now it shows the voltage (~13V) as a card in the OBD tab, on all models.",
-    "pt": "Corrigida a bateria auxiliar 12V: o PID 0142 e um valor de 2 bytes e antes so se lia 1 byte. Agora mostra a tensao (~13V) como cartao no separador OBD.",
-    "zh": "修复 12V 辅助电池:PID 0142 是 2 字节值,之前只读取 1 字节。现在在 OBD 标签页以卡片显示电压(约 13V)。"
+    "es": "La bateria 12V ahora sale como tarjeta bonita tanto en Resumen como en OBD (junto a carga, potencia, etc.), con nombre claro Bateria 12V.",
+    "en": "The 12V battery now shows as a proper card in both Summary and OBD (next to charge, power, etc.), clearly named 12V battery.",
+    "pt": "A bateria 12V aparece agora como cartao no Resumo e no OBD, com nome claro Bateria 12V.",
+    "zh": "12V 电瓶现在在概览和 OBD 中均以卡片显示,名称清晰。"
   }
 }
