@@ -1,11 +1,11 @@
 {
-  "codigo": 77,
-  "version": "0.77",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.77.apk",
+  "codigo": 78,
+  "version": "0.78",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.78.apk",
   "notas": {
-    "es": "Nuevo dato en todos los modelos (coche y movil): BATERIA 12V, leida por el PID estandar 0142 (voltaje del modulo). Sale tambien en el C10/B10 que capan el modo 22. Ademas, el barrido y el Barrido del repo llevan muchas mas pruebas (sesiones diagnosticas, peticion de semilla de seguridad, modo 22 funcional, mas cabeceras, intento en 29 bits, DTCs) para exprimir al maximo.",
-    "en": "New value in all models (car and phone): 12V BATTERY, read from standard PID 0142 (module voltage). Also shows on C10/B10 that block mode 22. The sweep now also includes many more probes (diagnostic sessions, security seed request, functional mode 22, more headers, 29-bit attempt, DTCs).",
-    "pt": "Novo dado em todos os modelos: BATERIA 12V pelo PID padrao 0142. O varrimento leva muitas mais provas (sessoes, pedido de semente de seguranca, modo 22 funcional, mais cabecalhos, 29 bits, DTCs).",
-    "zh": "所有车型(车机和手机)新增数据:12V 电池,通过标准 PID 0142 读取。扫描新增更多探测(诊断会话、安全种子请求、功能寻址模式22、更多报头、29位尝试、故障码)。"
+    "es": "La bateria auxiliar 12V (PID 0142) ahora sale como tarjeta visible arriba en la pestana OBD y con nombre claro: Bateria auxiliar (12V). Antes estaba al final de la lista y no se veia bien.",
+    "en": "The 12V auxiliary battery (PID 0142) now shows as a visible card at the top of the OBD tab with a clear name: Auxiliary battery (12V).",
+    "pt": "A bateria auxiliar 12V (PID 0142) aparece agora como cartao visivel no topo do separador OBD, com nome claro.",
+    "zh": "12V 辅助电池(PID 0142)现在作为可见卡片显示在 OBD 标签页顶部,名称清晰。"
   }
 }
