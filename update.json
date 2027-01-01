@@ -1,11 +1,11 @@
 {
-  "codigo": 80,
-  "version": "0.80",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.80.apk",
+  "codigo": 81,
+  "version": "0.81",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.81.apk",
   "notas": {
-    "es": "La bateria 12V ahora sale como tarjeta bonita tanto en Resumen como en OBD (junto a carga, potencia, etc.), con nombre claro Bateria 12V.",
-    "en": "The 12V battery now shows as a proper card in both Summary and OBD (next to charge, power, etc.), clearly named 12V battery.",
-    "pt": "A bateria 12V aparece agora como cartao no Resumo e no OBD, com nome claro Bateria 12V.",
-    "zh": "12V 电瓶现在在概览和 OBD 中均以卡片显示,名称清晰。"
+    "es": "Bateria 12V con color (verde 12-15V, rojo fuera). Temp. exterior en Resumen: si el coche no la da (0), usa la ambiente real del OBD. El recuadro de bateria en Resumen ahora se pone verde como en OBD.",
+    "en": "12V battery now color-coded (green 12-15V, red outside). Outside temp in Summary falls back to the real OBD ambient when the car reports 0. The battery hero in Summary now turns green like in OBD.",
+    "pt": "Bateria 12V com cor (verde 12-15V, vermelho fora). Temp. exterior no Resumo usa a ambiente real do OBD quando o carro da 0. O cartao da bateria no Resumo fica verde como no OBD.",
+    "zh": "12V 电瓶加入颜色(12-15V 绿色,超出红色)。概览的室外温度在车辆显示 0 时改用 OBD 实测环境温度。概览电池卡现在像 OBD 一样变绿。"
   }
 }

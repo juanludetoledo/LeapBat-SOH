@@ -27,6 +27,10 @@ function fila(k){return '<button data-k="'+k+'" aria-expanded="'+(abierto.f===k)
 // Tarjeta de modelo: nombre comercial (B05, elegido o autodetectado) y, si el coche da un código interno (A03), debajo en pequeño.
 function cardModelo(){var f=modeloActual(),d=D.modelo&&D.modelo.s?D.modelo.s:'',nombre=f||d||null,sub=(f&&d&&f!==d)?T('modint')+' '+d:'';
  return '<button data-k="modelo" aria-expanded="'+(abierto.t==='modelo')+'"><span class="t">'+nom('modelo')+'</span><b>'+(nombre||'\u2013')+'</b>'+(sub?'<span class="x">'+sub+'</span>':'')+'</button>'+(abierto.t==='modelo'?'<p class="ex">'+T('e').modelo+'</p>':'')}
+// Color de la bateria 12V: verde 12-15V (ok), ambar 12-12,2 (flojeando), rojo <12 o >15 (mal/sobretension)
+function clsV12(v){return v==null?'':((v<12||v>15)?'c-bad':(v<12.2?'c-warn':'c-ok'))}
+// Temp. exterior: usa la del coche; si no la da (0 o nada) y el OBD trae la ambiente real (0146), muestra esa
+function cardTamb(){var tc=val('tamb');if((tc==null||tc===0)&&OB.tambObd!=null){return '<button data-k="tamb" aria-expanded="'+(abierto.t==='tamb')+'"><span class="t">'+nom('tamb')+'</span><b>'+num(OB.tambObd,0)+'<i>'+lee('tamb')+'</i></b></button>'+(abierto.t==='tamb'?'<p class="ex">'+T('e').tamb+'</p>':'')}return tarjeta('tamb',{})}
 function pinta(){
  document.documentElement.lang=lang;medida();
  [].forEach.call(document.querySelectorAll('[data-t]'),function(e){e.textContent=T(e.getAttribute('data-t'))});
@@ -39,7 +43,7 @@ function pagina(){['res','ce','env','av','ob','ac','mo','ad'].forEach(function(p
 function datos(){
  $('ej').hidden=!demo;if(!est.err)$('bDx').hidden=true;$('bL').hidden=corriendo;$('bP').hidden=!corriendo;$('bL').textContent=T(cuando&&!demo?'otravez':'leer');
  $('bS').disabled=$('bD').disabled=$('bE').disabled=corriendo;$('bS').style.opacity=$('bD').style.opacity=$('bE').style.opacity=corriendo?.4:1;
- $('tar').innerHTML=tarjeta('soc',{n:T('carga')})+tarjeta('auton',{})+tarjeta('pot',{})+tarjeta('tamb',{})+(ov('v12')!=null?'<button><span class="t">'+onom('v12')+'</span><b>'+num(ov('v12'),1)+'<i>V</i></b></button>':'')+cardModelo();
+ $('tar').innerHTML=tarjeta('soc',{n:T('carga')})+tarjeta('auton',{})+tarjeta('pot',{})+cardTamb()+(ov('v12')!=null?'<button class="'+clsV12(ov('v12'))+'"><span class="t">'+onom('v12')+'</span><b>'+num(ov('v12'),1)+'<i>V</i></b></button>':'')+cardModelo();
  $('hero').innerHTML=saludHero();
  var vb=$('vinbox');
  if(vb){if(OB.vin){var v=(''+OB.vin).replace(/[^A-Za-z0-9]/g,'');vb.style.display='';vb.innerHTML=T('vin')+': <b>'+v+'</b>'}else if(Object.keys(OB).length>0){vb.style.display='';vb.textContent=T('vin')+': '+T('vinno')}else{vb.style.display='none'}}
@@ -100,6 +104,7 @@ function renderObd(){
   if(k==='current'||k==='pot')return v>0.3?'c-charge':(v<-0.3?'c-draw':'');
   if(k==='tMax'||k==='tMin'||k==='tAvg'||k==='tambObd')return v>=45?'c-bad':(v>=38?'c-warn':(v<=2?'c-info':'c-ok'));
   if(k==='delta')return v>50?'c-bad':(v>25?'c-warn':'c-ok');
+  if(k==='v12')return (v<12||v>15)?'c-bad':(v<12.2?'c-warn':'c-ok');
   if(k==='soh')return v<85?'c-bad':(v<92?'c-warn':'c-ok');
   if(k==='socUser'||k==='socMin'||k==='socMax'||k==='socAvg')return v<15?'c-bad':(v<30?'c-warn':'c-ok');
   if(k==='cvMax'||k==='cvMin'||k==='cvAvg'||k==='vpack')return 'c-info';return ''}
