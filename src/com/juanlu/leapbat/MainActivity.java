@@ -484,7 +484,7 @@ public class MainActivity extends Activity {
         // Sirve sobre todo en C10/B10 (que capan el modo 22): al menos se ve el nivel de bateria desde el movil, sin SOH ni celdas.
         if (leg.length > 2) emiteObd("socObd", leg[2], hay);
         // VIN (bastidor) por el 0902: dato REAL del coche. Identifica el coche desde el movil. Si no lo da, no se muestra.
-        try { String vin = o.leeVin(); if (vin != null && vin.length() >= 11) { aJs("{\"t\":\"obd\",\"k\":\"vin\",\"v\":\"" + jsonEsc(vin) + "\"}"); hay[0]++; } } catch (Exception e) {}
+        try { String vin = o.leeVin(log); if (vin != null && vin.length() >= 11) { aJs("{\"t\":\"obd\",\"k\":\"vin\",\"v\":\"" + jsonEsc(vin) + "\"}"); hay[0]++; } } catch (Exception e) {}
         // Histórico de envejecimiento: SOLO si hay SOH real. Nunca inventa (ver Historial.java).
         Double soh = vals.get("soh");
         if (soh != null) {

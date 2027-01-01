@@ -1,11 +1,11 @@
 {
-  "codigo": 72,
-  "version": "0.72",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.72.apk",
+  "codigo": 73,
+  "version": "0.73",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.73.apk",
   "notas": {
-    "es": "El BASTIDOR (VIN) ahora se lee en la lectura normal por OBD (replica la secuencia del barrido que sí funciona). Igual que v0.71 en lo demas.",
-    "en": "The VIN is now read in the normal OBD read (replicates the sweep sequence that works). Otherwise same as v0.71.",
-    "pt": "O CHASSI (VIN) agora e lido na leitura normal por OBD. De resto igual a v0.71.",
-    "zh": "车架号(VIN)现在可在正常 OBD 读取中读取。其余与 v0.71 相同。"
+    "es": "El VIN ahora SI se lee en la lectura normal: sube los tiempos del adaptador (ATAT1 + timeout maximo) para que lleguen las 3 tramas del 0902, y luego restaura el modo rapido normal. El 0902 aparece en el registro de OBD. Igual que v0.72 en lo demas.",
+    "en": "The VIN now reads in the normal read: it raises the adapter timing (ATAT1 + max timeout) so the 3 frames of 0902 arrive, then restores normal fast mode. 0902 now shows in the OBD log. Otherwise same as v0.72.",
+    "pt": "O VIN agora e lido na leitura normal: sobe os tempos do adaptador para receber as 3 tramas do 0902 e depois restaura o modo rapido. De resto igual a v0.72.",
+    "zh": "VIN 现在能在正常读取中读取:提高适配器超时以接收 0902 的 3 帧,然后恢复正常快速模式。其余与 v0.72 相同。"
   }
 }

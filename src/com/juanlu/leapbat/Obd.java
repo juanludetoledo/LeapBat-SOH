@@ -385,13 +385,15 @@ public final class Obd implements LectorBat {
 
     @Override public String comando(String cmd, int ms) throws Exception { return manda(cmd, ms); }
 
-    @Override public String leeVin() {
+    @Override public String leeVin(Paso log) {
         try {
-            // Replica EXACTA del barrido que sí saca el VIN: re-asigna protocolo (deja el broadcast 7DF limpio) y formateo auto ON.
-            manda("ATE0", 400); manda("ATL0", 400); manda("ATS1", 400); manda("ATH1", 400); manda("ATCAF1", 400);
-            manda("ATSP6", 600);
-            String r = manda("0902", 2500);
-            try { manda("ATSH" + cabecera, 500); } catch (Exception e) {}   // restaura la cabecera del BMS para la conexión viva
+            // El VIN (0902) son 3 tramas con control de flujo. La lectura normal deja ATAT0+ATST19 (rapido y seco),
+            // que corta el multi-frame. Subimos los tiempos y ponemos broadcast; luego restauramos el estado normal.
+            manda("ATSH7DF", 400); manda("ATCAF1", 400); manda("ATAT1", 400); manda("ATSTFF", 400);
+            String r = manda("0902", 3000);
+            if (log != null) log.linea("0902 VIN -> " + r);
+            manda("ATAT0", 300); manda("ATST19", 300);                       // restaura timing rapido de la lectura normal
+            try { manda("ATSH" + cabecera, 400); } catch (Exception e) {}    // restaura la cabecera del BMS
             return parseVin(r);
         } catch (Exception e) { return null; }
     }

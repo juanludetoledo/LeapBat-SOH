@@ -12,6 +12,6 @@ public interface LectorBat {
     /** Envia un comando en bruto (AT o PID) y devuelve la respuesta cruda. Solo para el modo avanzado/terminal. */
     String comando(String cmd, int ms) throws Exception;
     /** Lee el VIN (bastidor) por el 0902 (modo 09 legislado). Devuelve null si el coche no lo da. */
-    String leeVin();
+    String leeVin(Obd.Paso log);
     void cerrar();
 }
