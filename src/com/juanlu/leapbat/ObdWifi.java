@@ -120,9 +120,11 @@ public final class ObdWifi implements LectorBat {
 
     @Override public String leeVin() {
         try {
-            manda("ATCAF1", 500); manda("ATH1", 500); manda("ATS1", 500);   // formateo auto ON: ensambla el multi-frame del VIN
-            manda("ATSH7DF", 600); String r = manda("0902", 2500);
-            try { manda("ATSH" + cabecera, 500); } catch (Exception e) {}
+            // Replica EXACTA del barrido que sí saca el VIN: re-asigna protocolo (deja el broadcast 7DF limpio) y formateo auto ON.
+            manda("ATE0", 400); manda("ATL0", 400); manda("ATS1", 400); manda("ATH1", 400); manda("ATCAF1", 400);
+            manda("ATSP6", 600);
+            String r = manda("0902", 2500);
+            try { manda("ATSH" + cabecera, 500); } catch (Exception e) {}   // restaura la cabecera del BMS para la conexión viva
             return Obd.parseVin(r);
         } catch (Exception e) { return null; }
     }

@@ -1,11 +1,11 @@
 {
-  "codigo": 71,
-  "version": "0.71",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.71.apk",
+  "codigo": 72,
+  "version": "0.72",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.72.apk",
   "notas": {
-    "es": "Arregla la lectura del BASTIDOR (VIN) en la lectura normal: ahora ensambla bien las tramas del 0902 y muestra el VIN e identifica el coche. Igual que la v0.70 en lo demas.",
-    "en": "Fixes the VIN reading in the normal read: it now assembles the 0902 frames correctly and shows the VIN and identifies the car. Otherwise same as v0.70.",
-    "pt": "Corrige a leitura do CHASSI (VIN) na leitura normal: agora monta bem as tramas do 0902 e mostra o VIN e identifica o carro. De resto igual a v0.70.",
-    "zh": "修复正常读取时的车架号(VIN)读取:现在能正确组装 0902 的数据帧并显示 VIN 并识别车辆。其余与 v0.70 相同。"
+    "es": "El BASTIDOR (VIN) ahora se lee en la lectura normal por OBD (replica la secuencia del barrido que sí funciona). Igual que v0.71 en lo demas.",
+    "en": "The VIN is now read in the normal OBD read (replicates the sweep sequence that works). Otherwise same as v0.71.",
+    "pt": "O CHASSI (VIN) agora e lido na leitura normal por OBD. De resto igual a v0.71.",
+    "zh": "车架号(VIN)现在可在正常 OBD 读取中读取。其余与 v0.71 相同。"
   }
 }
