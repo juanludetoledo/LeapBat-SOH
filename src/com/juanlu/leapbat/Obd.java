@@ -190,6 +190,15 @@ public final class Obd implements LectorBat {
         try { return Integer.parseInt(h.substring(k + pref.length(), k + pref.length() + 2), 16); } catch (Exception e) { return null; }
     }
 
+    // Igual que byteTras pero lee 2 bytes (4 hex) despues del prefijo: para valores de 16 bits como la tension 12V (0142)
+    public static Integer byteTras2(String resp, String pref) {
+        if (resp == null) return null;
+        String h = resp.toUpperCase().replaceAll("[^0-9A-F]", "");
+        int k = h.indexOf(pref);
+        if (k < 0 || k + pref.length() + 4 > h.length()) return null;
+        try { return Integer.parseInt(h.substring(k + pref.length(), k + pref.length() + 4), 16); } catch (Exception e) { return null; }
+    }
+
     /** Lee valores OBD legislados (funcional 7DF): SOH (015B) y temp. ambiente (0146). */
     public double[] leeLegislado(Paso log) {
         double soh = Double.NaN, tamb = Double.NaN, soc = Double.NaN, v12 = Double.NaN;
@@ -200,7 +209,7 @@ public final class Obd implements LectorBat {
             String r2 = manda("0146", 2500); if (log != null) log.linea("0146 temp -> " + r2);
             Integer t = byteTras(r2, "4146"); if (t != null) tamb = t - 40;
             String r3 = manda("0142", 2500); if (log != null) log.linea("0142 12V -> " + r3);
-            Integer mv = byteTras(r3, "4142"); if (mv != null) v12 = mv / 1000.0;   // batería 12V (voltaje del módulo), PID estándar
+            Integer mv = byteTras2(r3, "4142"); if (mv != null) v12 = mv / 1000.0;   // batería 12V (voltaje del módulo), PID estándar
             manda("ATSH" + cabecera, 1500);
         } catch (Exception e) { }
         return new double[]{soh, tamb, soc, v12};

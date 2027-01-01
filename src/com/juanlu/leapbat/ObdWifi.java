@@ -105,7 +105,7 @@ public final class ObdWifi implements LectorBat {
             String r2 = manda("0146", 2500); if (log != null) log.linea("0146 temp -> " + r2);
             Integer t = Obd.byteTras(r2, "4146"); if (t != null) tamb = t - 40;
             String r3 = manda("0142", 2500); if (log != null) log.linea("0142 12V -> " + r3);
-            Integer mv = Obd.byteTras(r3, "4142"); if (mv != null) v12 = mv / 1000.0;
+            Integer mv = Obd.byteTras2(r3, "4142"); if (mv != null) v12 = mv / 1000.0;
             manda("ATSH" + cabecera, 1500);
         } catch (Exception e) {}
         return new double[]{soh, tamb, soc, v12};
