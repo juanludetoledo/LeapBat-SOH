@@ -1,11 +1,11 @@
 {
-  "codigo": 86,
-  "version": "0.86",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.86.apk",
+  "codigo": 87,
+  "version": "0.87",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.87.apk",
   "notas": {
-    "es": "Soporte B03X (aviso foro aleman, a confirmar): el pack se lee tambien por A0 (el B05 sigue en FE, intacto). Se capturan en crudo A3/A4 (n. celda) y 023F (energia) para confirmar su escala con una lectura real antes de mostrarlos. No se ha quitado nada de lo anterior.",
-    "en": "B03X support (from German forum, to be confirmed): pack voltage also read via A0 (B05 keeps FE, untouched). A3/A4 (cell numbers) and 023F (energy) captured raw to confirm scaling before display. Nothing removed.",
-    "pt": "Suporte B03X (a confirmar): tensao do pack tambem por A0 (B05 mantem FE). A3/A4 e 023F capturados em bruto. Nada foi removido.",
-    "zh": "B03X 支持(待确认):电池组电压也通过 A0 读取(B05 保持 FE 不变)。A3/A4 与 023F 原始捕获以待确认刻度。未移除任何内容。"
+    "es": "El Barrido del repo ahora fuerza bajar SIEMPRE la ultima version (rompe-cache), antes GitHub cacheaba y bajaba una lista vieja e incompleta. Importante para el B03X.",
+    "en": "The repo Sweep now always forces the latest version (cache-buster); GitHub was caching an old, incomplete list. Important for the B03X.",
+    "pt": "O Varrimento do repo forca sempre a ultima versao (anti-cache); o GitHub estava a servir uma lista antiga. Importante para o B03X.",
+    "zh": "仓库扫描现在强制获取最新版本(防缓存);此前 GitHub 缓存了旧的不完整列表。对 B03X 很重要。"
   }
 }

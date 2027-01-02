@@ -975,8 +975,10 @@ public class MainActivity extends Activity {
         /** Baja del repo la última tanda de comandos del barrido (para añadir pruebas sin sacar APK nueva). */
         @JavascriptInterface public String barridoRemoto() {
             try {
-                java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(URL_BARRIDO).openConnection();
+                // Rompe-caché: GitHub/CDN cachea el raw; con ?cb=<tiempo> y no-cache forzamos bajar SIEMPRE la última versión.
+                java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(URL_BARRIDO + "?cb=" + System.currentTimeMillis()).openConnection();
                 c.setInstanceFollowRedirects(true); c.setConnectTimeout(12000); c.setReadTimeout(20000);
+                c.setUseCaches(false); c.setRequestProperty("Cache-Control", "no-cache"); c.setRequestProperty("Pragma", "no-cache");
                 c.connect();
                 if (c.getResponseCode() != 200) return "";
                 java.io.BufferedReader br = new java.io.BufferedReader(new java.io.InputStreamReader(c.getInputStream(), "UTF-8"));
