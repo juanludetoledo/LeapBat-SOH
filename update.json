@@ -1,11 +1,11 @@
 {
-  "codigo": 88,
-  "version": "0.88",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.88.apk",
+  "codigo": 89,
+  "version": "0.89",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.89.apk",
   "notas": {
-    "es": "El barrido ya NO depende de la descarga del repo: lleva la lista COMPLETA (298 comandos, con 22F190, A0-FF y energia 023F) metida dentro. Antes, si fallaba la descarga, corria una lista vieja de 111. Ahora corre la completa siempre.",
-    "en": "The sweep no longer depends on the repo download: the FULL list (298 commands incl. 22F190, A0-FF, 023F) is now built in. Before, a failed download ran an old 111 list. Now the full one always runs.",
-    "pt": "O varrimento ja nao depende do download do repo: a lista COMPLETA (298) esta embutida. Antes, um download falhado corria uma lista antiga de 111.",
-    "zh": "扫描不再依赖仓库下载:完整列表(298 条,含 22F190、A0-FF、023F)已内置。此前下载失败会运行旧的 111 条列表。"
+    "es": "Arreglado el barrido de verdad: ahora corre SIEMPRE la lista completa interna (298 comandos) salvo que el repo traiga una version nueva confirmada. Antes fallaba (corria 1 comando undefined o una lista vieja). El boton Leer por OBD no cambia.",
+    "en": "Sweep fixed for real: now always runs the full built-in list (298) unless the repo serves a confirmed new version. Before it failed (ran 1 undefined command or an old list).",
+    "pt": "Varrimento corrigido: corre sempre a lista completa interna (298) salvo versao nova confirmada do repo.",
+    "zh": "扫描已真正修复:现在始终运行完整内置列表(298 条),除非仓库提供确认的新版本。"
   }
 }
