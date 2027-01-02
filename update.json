@@ -1,11 +1,11 @@
 {
-  "codigo": 85,
-  "version": "0.85",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.85.apk",
+  "codigo": 86,
+  "version": "0.86",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.86.apk",
   "notas": {
-    "es": "El color de marca pasa a azul electrico (logo, pestana activa, boton principal) para no confundirse con el verde, que ahora es solo senal de estado OK (celdas, bateria, 12V). Azul = marca, verde/ambar/rojo = estado.",
-    "en": "Brand color is now electric blue (logo, active tab, main button) so it no longer mixes with green, which now only signals OK status. Blue = brand, green/amber/red = status.",
-    "pt": "A cor da marca passa a azul eletrico (logo, separador ativo, botao principal) para nao se confundir com o verde, que agora so indica estado OK.",
-    "zh": "品牌色改为电光蓝(标志、当前标签、主按钮),与表示 OK 状态的绿色区分开。蓝=品牌,绿/琥珀/红=状态。"
+    "es": "Soporte B03X (aviso foro aleman, a confirmar): el pack se lee tambien por A0 (el B05 sigue en FE, intacto). Se capturan en crudo A3/A4 (n. celda) y 023F (energia) para confirmar su escala con una lectura real antes de mostrarlos. No se ha quitado nada de lo anterior.",
+    "en": "B03X support (from German forum, to be confirmed): pack voltage also read via A0 (B05 keeps FE, untouched). A3/A4 (cell numbers) and 023F (energy) captured raw to confirm scaling before display. Nothing removed.",
+    "pt": "Suporte B03X (a confirmar): tensao do pack tambem por A0 (B05 mantem FE). A3/A4 e 023F capturados em bruto. Nada foi removido.",
+    "zh": "B03X 支持(待确认):电池组电压也通过 A0 读取(B05 保持 FE 不变)。A3/A4 与 023F 原始捕获以待确认刻度。未移除任何内容。"
   }
 }

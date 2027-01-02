@@ -477,6 +477,19 @@ public class MainActivity extends Activity {
             double vv = validaObd(p.clave, v);
             if (!Double.isNaN(vv)) vals.put(p.clave, vv);
         }
+        // --- EXTRAS B03X (aviso foro aleman; ADITIVO: no toca el perfil B05/C10). Solo si el modo 22 respondio, para no ralentizar el C10. ---
+        boolean hayM22 = vals.get("soh") != null || vals.get("socUser") != null || vals.get("cvMax") != null;
+        if (hayM22) {
+            // El B03X pone la tension de pack en A0 (el B05 la tiene en FE). Solo si FE no dio pack; filtrado por rango plausible.
+            if (vals.get("vpack") == null) {
+                double va0 = o.lee(new Obd.P("vpack", "2201A0", 3, 0, false, 1, 1000, "V"), log);
+                if (!Double.isNaN(validaObd("vpack", va0))) { emiteObd("vpack", va0, hay); vals.put("vpack", va0); }
+            }
+            // A3/A4 (n. de celda min/max) y 023F (energia): se LEEN y quedan en el log (captura en crudo). No se muestran con escala adivinada.
+            o.lee(new Obd.P("celMinN", "2201A3", 2, 0, false, 1, 1, ""), log);
+            o.lee(new Obd.P("celMaxN", "2201A4", 2, 0, false, 1, 1, ""), log);
+            o.lee(new Obd.P("enerKwh", "22023F", 2, 0, false, 1, 1, ""), log);
+        }
         double[] leg = o.leeLegislado(log);
         // El 015B NO es un SOH fiable (salvo el B05 por modo 22, que ya va en "soh"): no lo mostramos como SOH.
         emiteObd("tambObd", leg[1], hay);
