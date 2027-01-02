@@ -1,11 +1,11 @@
 {
-  "codigo": 87,
-  "version": "0.87",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.87.apk",
+  "codigo": 88,
+  "version": "0.88",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.88.apk",
   "notas": {
-    "es": "El Barrido del repo ahora fuerza bajar SIEMPRE la ultima version (rompe-cache), antes GitHub cacheaba y bajaba una lista vieja e incompleta. Importante para el B03X.",
-    "en": "The repo Sweep now always forces the latest version (cache-buster); GitHub was caching an old, incomplete list. Important for the B03X.",
-    "pt": "O Varrimento do repo forca sempre a ultima versao (anti-cache); o GitHub estava a servir uma lista antiga. Importante para o B03X.",
-    "zh": "仓库扫描现在强制获取最新版本(防缓存);此前 GitHub 缓存了旧的不完整列表。对 B03X 很重要。"
+    "es": "El barrido ya NO depende de la descarga del repo: lleva la lista COMPLETA (298 comandos, con 22F190, A0-FF y energia 023F) metida dentro. Antes, si fallaba la descarga, corria una lista vieja de 111. Ahora corre la completa siempre.",
+    "en": "The sweep no longer depends on the repo download: the FULL list (298 commands incl. 22F190, A0-FF, 023F) is now built in. Before, a failed download ran an old 111 list. Now the full one always runs.",
+    "pt": "O varrimento ja nao depende do download do repo: a lista COMPLETA (298) esta embutida. Antes, um download falhado corria uma lista antiga de 111.",
+    "zh": "扫描不再依赖仓库下载:完整列表(298 条,含 22F190、A0-FF、023F)已内置。此前下载失败会运行旧的 111 条列表。"
   }
 }
