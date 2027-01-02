@@ -32,6 +32,7 @@ public final class ObdWifi implements LectorBat {
     private InputStream in;
     private OutputStream out;
     private String cabecera = "722";
+    public boolean sesionBms = false;  // este modelo exige abrir sesion (1003) antes del modo 22 (p.ej. B03X)
     private boolean detectado = false;
 
     /** Prueba las IP:puerto típicas y devuelve la primera que acepta conexión TCP, o null. */
@@ -84,11 +85,23 @@ public final class ObdWifi implements LectorBat {
             manda("ATSP" + sp, 600);
             String h = Obd.autoCabecera(lec, log);
             manda("ATSH" + (h != null ? (cabecera = h) : "722"), 1000);
+            sesionBms = (h != null) && Obd.sesionDetectada;
+        } catch (Exception e) {}
+    }
+
+    @Override public void abreSesion(Obd.Paso log) {
+        if (!sesionBms) return;
+        try {
+            manda("ATSH" + cabecera, 400);
+            String r = manda("1003", 1200);
+            manda("3E00", 500);
+            if (log != null) log.linea("Sesion extendida (1003) -> " + r);
         } catch (Exception e) {}
     }
 
     @Override public double lee(Obd.P p, Obd.Paso log) {
         try {
+            if (sesionBms) { try { manda("3E00", 300); } catch (Exception e) {} }  // tester present: mantiene viva la sesion entre DIDs
             String r = manda(p.did, 2500);
             if (log != null) log.linea(p.did + " -> " + r);
             Double raw = Obd.parseTodo(r, "62" + p.did.substring(2), p.signo);

@@ -9,6 +9,8 @@ public interface LectorBat {
     void escaneaCeldas(Obd.Paso log);
     /** Detecta la cabecera del BMS de este coche y adapta las lecturas (se hace una vez por conexión). */
     void autodetecta(Obd.Paso log);
+    /** Abre sesion extendida (1003) + tester present en la cabecera del BMS, si este modelo lo exige (p.ej. B03X). No hace nada si no hace falta. */
+    void abreSesion(Obd.Paso log);
     /** Envia un comando en bruto (AT o PID) y devuelve la respuesta cruda. Solo para el modo avanzado/terminal. */
     String comando(String cmd, int ms) throws Exception;
     /** Lee el VIN (bastidor) por el 0902 (modo 09 legislado). Devuelve null si el coche no lo da. */

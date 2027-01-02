@@ -468,6 +468,7 @@ public class MainActivity extends Activity {
     /** Lee todos los parámetros de la batería por la conexión dada. */
     private void leeTodo(LectorBat o, Obd.Paso log, int[] hay) {
         o.autodetecta(log);   // detecta el BMS del modelo y adapta la cabecera (una vez por conexión)
+        o.abreSesion(log);    // si el modelo lo exige (B03X), abre sesion extendida 1003 + tester present antes de leer
         int i = 0;
         java.util.HashMap<String,Double> vals = new java.util.HashMap<>();
         for (Obd.P p : Obd.PARAMS) {

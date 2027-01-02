@@ -94,6 +94,7 @@ public final class Obd implements LectorBat {
 
     private BluetoothSocket sock;
     private String cabecera = "722";   // cabecera del BMS; se autodetecta por modelo
+    public boolean sesionBms = false;  // este modelo exige abrir sesion (1003) antes del modo 22 (p.ej. B03X)
     private boolean detectado = false;
     private InputStream in;
     private OutputStream out;
@@ -320,22 +321,34 @@ public final class Obd implements LectorBat {
         return "6";
     }
 
-    /** Prueba cada cabecera hasta que el BMS responda a modo 22 (2201F2 SoH o 2201F1 SoC). Devuelve la que funciona, o null. */
+    /** Lo pone autoCabecera: true si la cabecera encontrada necesito abrir sesion (1003) para responder al modo 22 (p.ej. B03X). */
+    public static boolean sesionDetectada = false;
+    private static boolean hexTiene(String r, String aguja) { return r != null && r.toUpperCase().replaceAll("[^0-9A-F]", "").contains(aguja); }
+
+    /** Prueba cada cabecera hasta que el BMS responda a modo 22 (2201F2 SoH o 2201F1 SoC). Devuelve la que funciona, o null.
+     *  Si con la cabecera no responde en seco, prueba a abrir sesion extendida (1003) + tester present y reintenta: algunos modelos (B03X) lo exigen. */
     public static String autoCabecera(Lector l, Paso log) {
+        sesionDetectada = false;
         if (log != null) log.linea("Detectando el BMS del coche (probando cabeceras)\u2026");
         for (String h : CABECERAS) {
             try {
                 l.cmd("ATSH" + h, 700);
                 String r = l.cmd("2201F2", 1400);
-                String hex = r.toUpperCase().replaceAll("[^0-9A-F]", "");
-                boolean ok = hex.contains("6201F2");
+                boolean ok = hexTiene(r, "6201F2");
+                boolean sesion = false;
                 if (!ok) {
                     String r2 = l.cmd("2201F1", 1400);
-                    String hex2 = r2.toUpperCase().replaceAll("[^0-9A-F]", "");
-                    if (hex2.contains("6201F1")) { ok = true; r = r2; }
+                    if (hexTiene(r2, "6201F1")) { ok = true; r = r2; }
                 }
-                if (log != null) log.linea("Cabecera " + h + " -> " + (ok ? "\u00a1RESPONDE! " : "no \u00b7 ") + r);
-                if (ok) { if (log != null) log.linea("BMS encontrado en la cabecera " + h); return h; }
+                if (!ok) {
+                    // Reintento con sesion: abrir sesion extendida + tester present y volver a pedir (B03X y similares)
+                    l.cmd("1003", 1400); l.cmd("3E00", 700);
+                    String r3 = l.cmd("2201F2", 1400);
+                    if (hexTiene(r3, "6201F2")) { ok = true; sesion = true; r = r3; }
+                    else { String r4 = l.cmd("2201F1", 1400); if (hexTiene(r4, "6201F1")) { ok = true; sesion = true; r = r4; } }
+                }
+                if (log != null) log.linea("Cabecera " + h + " -> " + (ok ? (sesion ? "\u00a1RESPONDE con sesion! " : "\u00a1RESPONDE! ") : "no \u00b7 ") + r);
+                if (ok) { sesionDetectada = sesion; if (log != null) log.linea("BMS encontrado en la cabecera " + h + (sesion ? " (requiere sesion 1003)" : "")); return h; }
             } catch (Exception e) {}
         }
         if (log != null) log.linea("Ninguna cabecera respondi\u00f3 a modo 22 (este modelo puede bloquearlo, como el C10).");
@@ -356,6 +369,18 @@ public final class Obd implements LectorBat {
             manda("ATSP" + sp, 600);
             String h = autoCabecera(lec, log);
             manda("ATSH" + (h != null ? (cabecera = h) : "722"), 1000);
+            sesionBms = (h != null) && sesionDetectada;
+        } catch (Exception e) {}
+    }
+
+    /** Abre sesion extendida (1003) + tester present en la cabecera del BMS. Solo actua si este modelo lo exige. */
+    public void abreSesion(Paso log) {
+        if (!sesionBms) return;
+        try {
+            manda("ATSH" + cabecera, 400);
+            String r = manda("1003", 1200);
+            manda("3E00", 500);
+            if (log != null) log.linea("Sesion extendida (1003) -> " + r);
         } catch (Exception e) {}
     }
 
@@ -367,6 +392,7 @@ public final class Obd implements LectorBat {
     /** Lee un parámetro: devuelve el valor ya escalado, o NaN si no hay respuesta válida. */
     public double lee(P p, Paso log) {
         try {
+            if (sesionBms) { try { manda("3E00", 300); } catch (Exception e) {} }  // tester present: mantiene viva la sesion entre DIDs
             String r = manda(p.did, 2500);
             if (log != null) log.linea(p.did + " -> " + r);
             Double raw = parseTodo(r, "62" + p.did.substring(2), p.signo);

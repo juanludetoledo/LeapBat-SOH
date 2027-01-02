@@ -1,11 +1,11 @@
 {
-  "codigo": 89,
-  "version": "0.89",
-  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.89.apk",
+  "codigo": 90,
+  "version": "0.90",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/LeapBat-SOH/main/apk/LeapBat-SOH-v0.90.apk",
   "notas": {
-    "es": "Arreglado el barrido de verdad: ahora corre SIEMPRE la lista completa interna (298 comandos) salvo que el repo traiga una version nueva confirmada. Antes fallaba (corria 1 comando undefined o una lista vieja). El boton Leer por OBD no cambia.",
-    "en": "Sweep fixed for real: now always runs the full built-in list (298) unless the repo serves a confirmed new version. Before it failed (ran 1 undefined command or an old list).",
-    "pt": "Varrimento corrigido: corre sempre a lista completa interna (298) salvo versao nova confirmada do repo.",
-    "zh": "扫描已真正修复:现在始终运行完整内置列表(298 条),除非仓库提供确认的新版本。"
+    "es": "Soporte B03X automatico: la app detecta el BMS en su cabecera real (7E5/7ED) y ABRE SESION (1003 + tester present) antes del modo 22, que es lo que pedia ese modelo. Asi, en el B03X basta con Leer por OBD para ver SoH, SoC, pack (A0), celdas, temps y corriente. Lo intenta en cualquier coche (C10 incluido). El B05 sigue igual (no necesita sesion). No se ha quitado nada.",
+    "en": "Automatic B03X support: the app finds the BMS on its real header (7E5/7ED) and OPENS a session (1003 + tester present) before Mode 22. On the B03X just press Read by OBD. Tried on any car incl. C10. B05 unchanged.",
+    "pt": "Suporte B03X automatico: deteta o BMS em 7E5/7ED e abre sessao (1003 + tester present) antes do modo 22. No B03X basta Ler por OBD. B05 na muda.",
+    "zh": "自动支持 B03X:在真实报头(7E5/7ED)找到 BMS,并在模式 22 前开启会话(1003+tester present)。B03X 直接读取即可。B05 不变。"
   }
 }

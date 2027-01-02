@@ -200,6 +200,22 @@ ATSH722
 2201FE
 2201FF
 
+# --- B03X: el BMS responde en 7E5 (resp 7ED) y exige abrir sesion antes del modo 22 ---
+ATSH7E5
+1003
+3E00
+2201F2
+2201F1
+2201A0
+2201A1
+2201A2
+2201A3
+2201A4
+2201A5
+2201A6
+2201B2
+22023F
+
 # --- GRUPO 02 (aviso foro alemán B03X, coger con pinzas): energía 22023F y vecinos ---
 # --- Captura en crudo para confirmar la escala real antes de enseñarla en la app ---
 ATSH722

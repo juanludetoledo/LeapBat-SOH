@@ -52,6 +52,7 @@ public final class ObdBle implements LectorBat {
 
     private final Context ctx;
     private String cabecera = "722";   // cabecera del BMS; se autodetecta por modelo
+    public boolean sesionBms = false;  // este modelo exige abrir sesion (1003) antes del modo 22 (p.ej. B03X)
     private boolean detectado = false;
     private BluetoothGatt gatt;
     private BluetoothGattCharacteristic chWrite, chNotify;
@@ -257,6 +258,7 @@ public final class ObdBle implements LectorBat {
 
     public double lee(Obd.P p, Obd.Paso log) {
         try {
+            if (sesionBms) { try { manda("3E00", 300); } catch (Exception e) {} }  // tester present: mantiene viva la sesion entre DIDs
             String r = manda(p.did, 3000);
             if (log != null) log.linea(p.did + " -> " + r);
             Double raw = Obd.parseTodo(r, "62" + p.did.substring(2), p.signo);
@@ -274,6 +276,18 @@ public final class ObdBle implements LectorBat {
             manda("ATSP" + sp, 600);
             String h = Obd.autoCabecera(lec, log);
             manda("ATSH" + (h != null ? (cabecera = h) : "722"), 1000);
+            sesionBms = (h != null) && Obd.sesionDetectada;
+        } catch (Exception e) {}
+    }
+
+    /** Abre sesion extendida (1003) + tester present en la cabecera del BMS. Solo actua si este modelo lo exige (p.ej. B03X). */
+    public void abreSesion(Obd.Paso log) {
+        if (!sesionBms) return;
+        try {
+            manda("ATSH" + cabecera, 400);
+            String r = manda("1003", 1200);
+            manda("3E00", 500);
+            if (log != null) log.linea("Sesion extendida (1003) -> " + r);
         } catch (Exception e) {}
     }
 
